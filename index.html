@@ -141,7 +141,6 @@ a{color:inherit}
   width:min(100%, 350px);
   padding:10px;
 }
-/* Subtle offset editorial outline */
 .portrait-wrap::before{
   content:"";
   position:absolute;
@@ -172,7 +171,6 @@ a{color:inherit}
   width:100%;
   height:100%;
   object-fit:cover;
-  /* Tight crop on face + rust kurta, cutting out table plate & side clutter */
   object-position:50% 30%;
   transform:scale(1.15);
   transform-origin:50% 30%;
@@ -184,7 +182,6 @@ a{color:inherit}
   filter:contrast(1.05) saturate(.98) brightness(1.0);
 }
 
-/* Soft editorial vignette so the photo melts into the navy hero */
 .portrait-frame::after{
   content:"";
   position:absolute;
@@ -214,7 +211,6 @@ a{color:inherit}
   display:inline-block;
 }
 
-/* Fallback if portrait.jpg isn't uploaded yet */
 .portrait-frame.no-img{
   display:grid;
   place-items:center;
@@ -575,10 +571,10 @@ a{color:inherit}
         <div class="portrait-wrap">
           <div class="portrait-frame" id="portraitFrame">
             <img
-              src="portrait.jpg"
+              src="portrait.jpeg"
               alt="Shamik Vatsa"
               loading="eager"
-              onerror="this.style.display='none'; document.getElementById('portraitFrame').classList.add('no-img');"
+              onerror="if(this.dataset.fallback!=='1'){this.dataset.fallback='1';this.src='portrait.jpg';}else{this.style.display='none';document.getElementById('portraitFrame').classList.add('no-img');}"
             >
             <div class="portrait-caption">
               <span class="pin"><i></i> Delhi, India</span>
