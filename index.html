@@ -482,6 +482,23 @@ body.modal-open{overflow:hidden}
   .slide{min-height:0;animation:none}
   a{text-decoration:underline}
 }
+
+/* MPhil interactive help popover */
+.mphil-title-wrap{display:inline-flex;align-items:center;gap:10px;position:relative}
+.info-wrap{position:relative;display:inline-flex;align-items:center}
+.info-btn{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--accent);background:var(--paper);color:var(--accent);font-family:var(--serif);font-style:italic;font-weight:700;font-size:.86rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .15s ease,color .15s ease,transform .15s ease}
+.info-btn:hover,.info-btn:focus-visible,.info-wrap.open .info-btn{background:var(--accent);color:#fff;transform:scale(1.05)}
+.info-pop{position:absolute;top:calc(100% + 10px);left:0;width:330px;max-width:86vw;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:14px 16px;box-shadow:0 12px 30px rgba(17,35,46,.14);z-index:60;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .16s ease,transform .16s ease,visibility .16s ease;pointer-events:none;text-align:left}
+.info-wrap:hover .info-pop,.info-wrap:focus-within .info-pop,.info-wrap.open .info-pop{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.info-pop-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+.info-pop-h strong{font-size:.86rem;color:var(--ink)}
+.info-close{background:none;border:0;color:var(--muted);font-size:1.15rem;line-height:1;cursor:pointer;padding:0 2px}
+.info-close:hover{color:var(--ink)}
+.info-pop ul{margin:0;padding-left:16px;font-size:.81rem;line-height:1.48;color:var(--body)}
+.info-pop li{margin-bottom:5px}
+.info-pop li:last-child{margin-bottom:0}
+.info-pop b{color:var(--ink);font-weight:600}
+@media print{.info-wrap{display:none!important}}
 </style>
 </head>
 <body>
@@ -660,9 +677,26 @@ body.modal-open{overflow:hidden}
         <div class="sec-num">03</div>
         <div>
           <div class="sec-head-row">
-            <h2>MPhil Research</h2>
+            <div class="mphil-title-wrap">
+              <h2>MPhil Research</h2>
+              <div class="info-wrap" id="mphilInfoWrap">
+                <button type="button" class="info-btn" id="mphilInfoBtn" aria-label="How to use the interactive MPhil presentation" aria-expanded="false" aria-controls="mphilInfoPop">i</button>
+                <div class="info-pop" id="mphilInfoPop" role="dialog" aria-label="How to navigate the interactive MPhil deck">
+                  <div class="info-pop-h">
+                    <strong>How to use this presentation</strong>
+                    <button type="button" class="info-close" id="mphilInfoClose" aria-label="Close help">×</button>
+                  </div>
+                  <ul>
+                    <li><strong>Move through slides:</strong> Use <b>← Prev</b> / <b>Next →</b>, your keyboard arrow keys (<b>←</b> / <b>→</b>), or swipe on touchscreens.</li>
+                    <li><strong>Jump to a section:</strong> Click any part chip along the top bar to hop directly to that chapter.</li>
+                    <li><strong>Browse slides:</strong> Pick any slide from the left thumbnail list, or click <b>Overview</b> to see all slides in a grid (press <b>Esc</b> to close).</li>
+                    <li><strong>Focus view:</strong> Click <b>Full screen</b> to expand the presentation across your screen.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
-          <p>Interactive presentation of my MPhil dissertation: Understanding Political Communication of the 21st Century India — A Case Study of Election Manifestos and Twitter Data. Supervisor: Prof. Sangit Kumar Ragi.</p>
+          <p>Interactive presentation of my MPhil dissertation: Understanding Political Communication of the 21st Century India — A Case Study of Election Manifestos and Twitter Data.</p>
         </div>
       </div>
 
@@ -792,7 +826,7 @@ body.modal-open{overflow:hidden}
             <h3>Education &amp; Credentials</h3>
             <div class="edu-item">
               <b>MPhil in Political Science — University of Delhi (2021–2023)</b>
-              <span>Dissertation: <em>Political Communication of 21st-Century India: Election Manifestos and Twitter Data</em>. Supervisor: Prof. Sangit Kumar Ragi.</span>
+              <span>Dissertation: <em>Political Communication of 21st-Century India: Election Manifestos and Twitter Data</em>.</span>
             </div>
             <div class="edu-item">
               <b>MA in International Relations &amp; Area Studies — JNU (2018–2020)</b>
@@ -1275,7 +1309,7 @@ slides.push({
     <span class="sk">M.Phil. Dissertation Presentation</span>
     <h2>Understanding Political Communication of the 21st Century India: A Case Study of Election Manifestos and Twitter Data</h2>
     <div class="sm">
-      <span><strong>Supervisor:</strong> Prof. Sangit Kumar Ragi</span>
+      
       <span><strong>Submitted by:</strong> Shamik Vatsa</span>
     </div>
     <div class="cover-parts"><span>Part A · Manifestos</span><span>Part B · Twitter</span><span>Conclusion</span></div>
@@ -2295,6 +2329,26 @@ var pubs = [
 
   /* ---------------- OP-EDS AND ANALYSIS ---------------- */
   {
+    id:'mc-northeast-2024', type:'op', kind:'Op-ed & Analysis', year:'3 March 2023',
+    title:'Northeast results suggest BJP’s 2024 strategies are on track. Is the opposition serious about unity?',
+    short:'Northeast results suggest BJP’s 2024 strategies are on track',
+    venue:'Moneycontrol',
+    authors:'Shamik Vatsa',
+    note:'Opinion piece published in Moneycontrol on 3 March 2023. Full synopsis and key points are permanently archived below alongside the original link.',
+    url:'https://www.moneycontrol.com/news/opinion/northeast-results-suggest-bjps-2024-strategies-are-on-track-is-the-opposition-serious-about-unity-10194161.html',
+    linkLabel:'Read on Moneycontrol ↗',
+    hasSynopsis:true,
+    synopsis:'Examining the Tripura, Meghalaya, and Nagaland Assembly elections as a litmus test ahead of the 2024 general elections, the piece argues that the BJP’s “ally-and-engulf” strategy—forging alliances with smaller regional parties (such as AGP/BPF in Assam, IPFT in Tripura, NPP in Meghalaya, and NDPP in Nagaland), absorbing Congress leaders, leveraging the RSS cadre network, and highlighting initiatives like the Act East Policy and NESIDS—has cemented its grip in the Northeast, while the opposition struggles to build a cohesive united front.',
+    highlights:[
+      '2014–2019 expansion: Alliances and absorption of Congress leaders helped the BJP win Assam (60/121 seats), Manipur (21/60), Tripura (35/60), and Arunachal Pradesh (41/60), and expand into Meghalaya (NPP) and Nagaland (NDPP).',
+      '2019 Lok Sabha contrast: The BJP won 18 seats in the northeastern states compared with only 4 for the Congress, while TMC inroads and smaller opposition parties further split the anti-BJP vote.',
+      '2023 results as a mixed bag: The BJP retained power in Tripura and improved its vote share in Nagaland, while suffering a setback in Meghalaya—and faces separate challenges among youth in north and central India over unemployment and economic performance.',
+      'Opposition unity glimpses: Cites the Congress–CPI(M) alliance in Tripura (despite ground-level cadre friction), Congress’s Sagardighi bypoll win in West Bengal (with CPM abstaining), and the MVA’s Kasba Peth bypoll win in Pune as evidence that unity can challenge the BJP at the state level.'
+    ],
+    synopsisSource:'Archived from the full article text provided by the author (Moneycontrol, 3 March 2023).',
+    cite:'Vatsa, Shamik. “Northeast results suggest BJP’s 2024 strategies are on track. Is the opposition serious about unity?” <em>Moneycontrol</em>, 3 March 2023.'
+  },
+  {
     id:'mint-cinema-2023', type:'op', kind:'Op-ed & Analysis', year:'1 March 2023',
     title:'How politics is shaping stardom and cinema in India',
     short:'How politics is shaping stardom and cinema in India',
@@ -2353,26 +2407,6 @@ var pubs = [
     ],
     synopsisSource:'Archived from Mint (14 August 2022), YouGov–Mint–CPR Millennial Survey.',
     cite:'“India@75 survey: Modi the most popular PM ever, Nehru second.” <em>Mint</em>, 14 August 2022. With Rahul Verma.'
-  },
-  {
-    id:'mc-northeast-2024', type:'op', kind:'Op-ed & Analysis', year:'3 March 2023',
-    title:'Northeast results suggest BJP’s 2024 strategies are on track. Is the opposition serious about unity?',
-    short:'Northeast results suggest BJP’s 2024 strategies are on track',
-    venue:'Moneycontrol',
-    authors:'Shamik Vatsa',
-    note:'Opinion piece published in Moneycontrol on 3 March 2023. Full synopsis and key points are permanently archived below alongside the original link.',
-    url:'https://www.moneycontrol.com/news/opinion/northeast-results-suggest-bjps-2024-strategies-are-on-track-is-the-opposition-serious-about-unity-10194161.html',
-    linkLabel:'Read on Moneycontrol ↗',
-    hasSynopsis:true,
-    synopsis:'Examining the Tripura, Meghalaya, and Nagaland Assembly elections as a litmus test ahead of the 2024 general elections, the piece argues that the BJP’s “ally-and-engulf” strategy—forging alliances with smaller regional parties (such as AGP/BPF in Assam, IPFT in Tripura, NPP in Meghalaya, and NDPP in Nagaland), absorbing Congress leaders, leveraging the RSS cadre network, and highlighting initiatives like the Act East Policy and NESIDS—has cemented its grip in the Northeast, while the opposition struggles to build a cohesive united front.',
-    highlights:[
-      '2014–2019 expansion: Alliances and absorption of Congress leaders helped the BJP win Assam (60/121 seats), Manipur (21/60), Tripura (35/60), and Arunachal Pradesh (41/60), and expand into Meghalaya (NPP) and Nagaland (NDPP).',
-      '2019 Lok Sabha contrast: The BJP won 18 seats in the northeastern states compared with only 4 for the Congress, while TMC inroads and smaller opposition parties further split the anti-BJP vote.',
-      '2023 results as a mixed bag: The BJP retained power in Tripura and improved its vote share in Nagaland, while suffering a setback in Meghalaya—and faces separate challenges among youth in north and central India over unemployment and economic performance.',
-      'Opposition unity glimpses: Cites the Congress–CPI(M) alliance in Tripura (despite ground-level cadre friction), Congress’s Sagardighi bypoll win in West Bengal (with CPM abstaining), and the MVA’s Kasba Peth bypoll win in Pune as evidence that unity can challenge the BJP at the state level.'
-    ],
-    synopsisSource:'Archived from the full article text provided by the author (Moneycontrol, 3 March 2023).',
-    cite:'Vatsa, Shamik. “Northeast results suggest BJP’s 2024 strategies are on track. Is the opposition serious about unity?” <em>Moneycontrol</em>, 3 March 2023.'
   },
   {
     id:'mc-goa-2022', type:'op', kind:'Op-ed & Analysis', year:'21 March 2022',
@@ -2829,6 +2863,32 @@ qs('#yr').textContent = new Date().getFullYear();
 
 /* Handle initial hash */
 route();
+})();
+
+(function(){
+  var wrap = document.getElementById('mphilInfoWrap');
+  var btn = document.getElementById('mphilInfoBtn');
+  var cls = document.getElementById('mphilInfoClose');
+  if(!wrap || !btn) return;
+  function setOpen(v){
+    wrap.classList.toggle('open', v);
+    btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    setOpen(!wrap.classList.contains('open'));
+  });
+  if(cls) cls.addEventListener('click', function(e){
+    e.stopPropagation();
+    setOpen(false);
+    btn.blur();
+  });
+  document.addEventListener('click', function(e){
+    if(!wrap.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && wrap.classList.contains('open')) setOpen(false);
+  });
 })();
 </script>
 </body>
