@@ -290,6 +290,23 @@ button{font:inherit}
 .pub-meta-card a:hover{border-bottom-color:var(--accent)}
 .pub-cite-box{border-left:2px solid var(--accent2);background:#FBF8F3;padding:12px 16px;font-size:13px;line-height:1.55;color:var(--body)}
 .pub-cite-box strong{display:block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);margin-bottom:4px}
+.pub-archive{border:1px solid var(--line);background:#FCFBF9;padding:20px 22px}
+.pub-archive-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.pub-archive-h h3{font-family:var(--serif);font-size:19px;font-weight:500;margin:0;color:var(--ink)}
+.pub-badge{font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;padding:3px 8px;border:1px solid;font-weight:700}
+.pub-badge.verified{background:#EEF6F3;border-color:#9CC5B8;color:#1E4D4A}
+.pub-badge.empty{background:#FBF4E8;border-color:#E3C79A;color:#7A4A1E}
+.pub-badge.local{background:#F0F3FA;border-color:#B7C4E0;color:#274073}
+.pub-archive-text{font-size:14.5px;line-height:1.68;color:var(--body);margin:0 0 12px;white-space:pre-line}
+.pub-archive-list{margin:0 0 12px;padding-left:18px;font-size:14px;line-height:1.6;color:var(--body)}
+.pub-archive-list li{margin-bottom:5px}
+.pub-archive-src{font-size:11.5px;color:var(--muted);margin:8px 0 0;padding-top:10px;border-top:1px solid var(--line2)}
+.pub-archive-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pub-editor{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.pub-editor textarea{width:100%;min-height:140px;padding:11px 12px;border:1px solid var(--line);background:var(--paper);font:14px/1.6 var(--sans);color:var(--ink);resize:vertical}
+.row-badge{display:inline-block;margin-left:8px;font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;border:1px solid;vertical-align:middle;font-weight:700}
+.row-badge.verified{background:#EEF6F3;border-color:#9CC5B8;color:#1E4D4A}
+.row-badge.empty{background:#FBF4E8;border-color:#E3C79A;color:#7A4A1E}
 .pub-detail-actions{display:flex;flex-wrap:wrap;gap:10px;padding:18px 32px;border-top:1px solid var(--line);background:#FBF9F5}
 
 /* MODAL */
@@ -641,7 +658,7 @@ body.modal-open{overflow:hidden}
         <div class="sec-num">05</div>
         <div>
           <h2>Publications</h2>
-          <p>Reports, book chapter, op-eds and election analyses. Select any publication to view its bibliographic details, citation and a direct link to read the original article.</p>
+          <p>Reports, book chapter, op-eds and election analyses. Select any publication to view its on-site synopsis/backup, bibliographic details, citation and a direct link to read the original article.</p>
         </div>
       </div>
       <div class="pbar">
@@ -2023,8 +2040,10 @@ qs('#mbg .modal').addEventListener('keydown', function(e){
 
 /* ------------------------------------------------------------------
    PUBLICATIONS (verified against CV_ShamikVatsa.pdf)
-   Each entry stores exact CV metadata and external URL(s) only —
-   no unverified slides or fabricated links to the MPhil dissertation.
+   Each entry preserves real metadata, external URLs, and (where
+   publicly retrievable) a verified on-site synopsis and key findings.
+   For articles whose external host blocked automated access, users
+   can save their own backup text directly in the browser.
 ------------------------------------------------------------------ */
 var pubs = [
   /* ---------------- REPORTS AND MONOGRAPHS ---------------- */
@@ -2034,9 +2053,19 @@ var pubs = [
     short:'India’s Political Parties',
     venue:'Centre for Policy Research / Hanns Seidel Stiftung',
     authors:'Team report (Centre for Policy Research / Hanns Seidel Stiftung)',
-    note:'Published report available on the Hanns Seidel Stiftung India website. Use the link below to access the original publication.',
+    note:'Published report hosted by Hanns Seidel Stiftung India and Centre for Policy Research. An archived synopsis and direct download/publication link are kept below.',
     url:'https://india.hss.de/publications/indias-political-parties-pub2403/',
+    pdfUrl:'https://www.hss.de/publikationen/indias-political-parties-pub2403.pdf',
     linkLabel:'Read original report ↗',
+    hasSynopsis:true,
+    synopsis:'A comparative empirical report profiling India’s political parties and presenting results from a survey of experts on state politics. It examines how centralization and decentralization within parties affect India’s federal structure and voter choices between national and regional players, alongside party proliferation, survival across election cycles, organizational capacity, and decision-making structures.',
+    highlights:[
+      'Party proliferation varies sharply across states: the report documents large numbers of parties in Uttar Pradesh (618) and Bihar (431) compared with Himachal Pradesh (50).',
+      'Most parties do not survive beyond a single election cycle; only a small group—such as the INC and the Communist Party—have survived across the entire period since independence.',
+      'The BJP is described as a more cohesive organization gaining ground across states via frequent membership drives, frontal organizations, and centralized leadership, whereas the INC has weakened organizationally.',
+      'For both BJP and INC, proximity to top leadership remains central, reflecting concentration of decision-making among top political elites.'
+    ],
+    synopsisSource:'Archived from the Hanns Seidel Stiftung / Centre for Policy Research report PDF (2022).',
     cite:'India’s Political Parties: A Report Based on a Comprehensive Profile of Parties and a Survey of Experts on State Politics. Centre for Policy Research / Hanns Seidel Stiftung, 2022.'
   },
   {
@@ -2045,9 +2074,18 @@ var pubs = [
     short:'Promises That Matter to Indian Democracy',
     venue:'Centre for Policy Research, Politics Initiative',
     authors:'Team report',
-    note:'Team report published by the Centre for Policy Research, Politics Initiative. Use the link below to read the full original report on CPR’s website.',
+    note:'Team report published by the Centre for Policy Research, Politics Initiative. An archived synopsis is preserved below alongside the original link.',
     url:'https://cprindia.org/briefsreports/promises-that-matter-to-indian-democracy-a-study-of-election-manifestos-since-1952/',
     linkLabel:'Read original report ↗',
+    hasSynopsis:true,
+    synopsis:'Part of the India Manifesto Project (2022), this CPR report traces how deeply and structurally India’s polity, economy, and society have evolved since the first Lok Sabha election in 1952 by analysing national party election manifestos across domains including political systems, development and infrastructure, welfare, social fabric, economic planning, and national security.',
+    highlights:[
+      'Examines whether manifestos carry meaningful ideas, visions, and programmes before, during, and after elections—and how priorities shifted dramatically after 1991.',
+      'Documents the rise of environment and sustainability since the 1980s, as well as greater attention to urban issues as India’s electorate urbanized.',
+      'Compares party emphases across themes: BJP focuses more on physical infrastructure and INC on sustainability; welfare (agriculture, health, education) is popular across parties; economic planning discusses goals more often than inflation.',
+      'Notes that when manifestos address the social fabric in recent decades, they increasingly focus on caste and religion.'
+    ],
+    synopsisSource:'Archived from ThePrint’s edited excerpt of the September 2022 CPR report (4 October 2022).',
     cite:'Promises That Matter to Indian Democracy: A Study of Election Manifestos Since 1952. Centre for Policy Research, Politics Initiative, September 2022. Team report.'
   },
   {
@@ -2056,9 +2094,16 @@ var pubs = [
     short:'How Indians View India and the World',
     venue:'Centre for Policy Research and CVoter Foundation',
     authors:'Team report',
-    note:'Team report based on a CPR–CVoter survey, published by the Centre for Policy Research and CVoter Foundation. Use the link below to read the original report.',
+    note:'Team report based on a CPR–CVoter survey, published by the Centre for Policy Research and CVoter Foundation. A brief archived finding is preserved below.',
     url:'https://cprindia.org/briefsreports/how-indians-view-india-and-the-world/',
     linkLabel:'Read original report ↗',
+    hasSynopsis:true,
+    synopsis:'A joint Centre for Policy Research and CVoter Foundation survey report published in September 2022 examining how Indian citizens view domestic conditions—including employment and job preferences—and India’s place in the world.',
+    highlights:[
+      'On employment preferences, the report indicates a declining preference for government jobs relative to alternatives.',
+      'Self-employment or running one’s own business emerged as the clear favourite, selected by 47% of respondents as the desirable option (CPR–CVoter Survey 2022, p. 19).'
+    ],
+    synopsisSource:'Archived from published summary coverage of the CPR–CVoter Survey report (October 2022).',
     cite:'How Indians View India and the World: A Report Based on a CPR–CVoter Survey. Centre for Policy Research and CVoter Foundation, September 2022. Team report.'
   },
 
@@ -2072,9 +2117,16 @@ var pubs = [
     editors:'Edited by Mithilesh Kumar Jha and Kamal Nayan Choubey',
     doi:'10.4324/9781003434443-17',
     doiUrl:'https://doi.org/10.4324/9781003434443-17',
-    note:'Book chapter co-authored with Satakshi Malviya in the Routledge India edited volume Indian Politics and Political Processes: Ideas, Institutions and Practices (pages 277–295). Use the links below to view the book on Routledge or open the chapter via its DOI.',
+    note:'Chapter 13 (Section III: “Political Processes II: Contested Determinants of Indian Politics”) in the Routledge India edited volume Indian Politics and Political Processes: Ideas, Institutions and Practices (pages 277–295).',
     url:'https://www.routledge.com/Indian-Politics-and-Political-Processes-Ideas-Institutions-and-Practi/Kumar-Jha-Nayan-Choubey/p/book/9781032562148',
     linkLabel:'View book on Routledge ↗',
+    hasSynopsis:true,
+    synopsis:'Appearing as Chapter 13 in Section III (“Contested Determinants of Indian Politics”) of Indian Politics and Political Processes: Ideas, Institutions and Practices, this co-authored chapter examines how caste interacts with Indian politics over time. The edited volume as a whole explores the ideas, historical antecedents, continuities, and major post-2014 shifts shaping the Indian state and democracy.',
+    highlights:[
+      'Book identifiers: ISBN 978-1-032-49983-3 (hbk), 978-1-032-56214-8 (pbk), 978-1-003-43444-3 (ebk).',
+      'Direct chapter excerpt noted in publisher metadata: “Societal churnings are based on material exchange among individuals and communities that may additionally at times also gain social values.”'
+    ],
+    synopsisSource:'Archived from Routledge / Taylor & Francis metadata and volume preview (Aug 2023 / 2024).',
     cite:'Malviya, Satakshi, and Shamik Vatsa. “Changing Dynamics of Caste and Politics in India.” In <em>Indian Politics and Political Processes: Ideas, Institutions and Practices</em>, edited by Mithilesh Kumar Jha and Kamal Nayan Choubey, 277–295. Routledge India, 2023/2024. DOI: 10.4324/9781003434443-17.'
   },
 
@@ -2085,9 +2137,18 @@ var pubs = [
     short:'How politics is shaping stardom and cinema in India',
     venue:'Mint',
     authors:'With Rahul Verma',
-    note:'Opinion piece published in Mint on 1 March 2023. Read the original article directly on Mint using the link below.',
+    note:'Opinion piece published in Mint on 1 March 2023 drawing on the December 2022 YouGov–Mint–CPR Millennial Survey (n = 9,698). Key findings are archived below.',
     url:'https://www.livemint.com/news/india/howpoliticsisshaping-stardom-and-cinema-11677693197435.html',
     linkLabel:'Read on Mint ↗',
+    hasSynopsis:true,
+    synopsis:'Drawing on the December 2022 round of the biannual YouGov–Mint–CPR Millennial Survey (9,698 respondents, conducted prior to Pathaan’s release), the piece shows how political polarization in India has entered entertainment—shaping public attitudes toward both films and Bollywood stars, state intervention in cinema, nepotism, and film boycotts.',
+    highlights:[
+      'Overall actor favourability: Akshay Kumar (67% favourable, 22% unfavourable), Shah Rukh Khan (61% / 28%), Deepika Padukone (60% / 29%), and Kangana Ranaut (44% / 40%).',
+      'Partisan divide: Akshay Kumar’s approval jumped to 78% among BJP supporters (Kangana Ranaut reached 55% among BJP supporters), whereas Shah Rukh Khan (75%) and Deepika Padukone (72%) led among Congress supporters.',
+      '61% of respondents agreed the government should encourage important films—including political or historical ones—by making them tax-free; 60% viewed the film industry as monopolized by a few families (64% among BJP supporters and Tier 1 city respondents).',
+      'Film boycotts: 29% said they actively opposed a film or TV show in the past two years—41% among strong partisans versus 17% among weak partisans (22% in South India; roughly one-third elsewhere).'
+    ],
+    synopsisSource:'Archived from Mint (1 March 2023), YouGov–Mint–CPR Millennial Survey.',
     cite:'“How politics is shaping stardom and cinema in India.” <em>Mint</em>, 1 March 2023. With Rahul Verma.'
   },
   {
@@ -2096,9 +2157,18 @@ var pubs = [
     short:'India@75 survey: Modi the most popular PM ever, Nehru second',
     venue:'Mint',
     authors:'With Rahul Verma',
-    note:'Analysis published in Mint on 14 August 2022. Read the original article directly on Mint using the link below.',
+    note:'Analysis published in Mint on 14 August 2022 based on the YouGov–Mint–CPR Millennial Survey. Key findings are archived below.',
     url:'https://www.livemint.com/politics/news/india75-survey-modi-the-most-popular-pm-ever-nehru-second-11660480251959.html',
     linkLabel:'Read on Mint ↗',
+    hasSynopsis:true,
+    synopsis:'Analysing the India@75 round of the YouGov–Mint–CPR Millennial Survey, this piece reports that Prime Minister Narendra Modi ranks ahead of both contemporary leaders and predecessors since Independence as the most favoured prime minister, while highlighting the sharp split between BJP and non-BJP supporters.',
+    highlights:[
+      'One in four respondents (26%) picked Narendra Modi as their most favoured prime minister in Indian history, ahead of Jawaharlal Nehru in second place.',
+      'About 22% of respondents said they did not find any good qualities in Modi—rising to 32% among non-BJP supporters.',
+      'Even among non-BJP supporters, 18% rated Modi’s decisive leadership highly.',
+      'When respondents could select only one of five qualities, oratory skills received the lowest share (8%).'
+    ],
+    synopsisSource:'Archived from Mint (14 August 2022), YouGov–Mint–CPR Millennial Survey.',
     cite:'“India@75 survey: Modi the most popular PM ever, Nehru second.” <em>Mint</em>, 14 August 2022. With Rahul Verma.'
   },
   {
@@ -2107,9 +2177,11 @@ var pubs = [
     short:'Northeast results suggest BJP’s 2024 strategies are on track',
     venue:'Moneycontrol',
     authors:'Shamik Vatsa',
-    note:'Published on Moneycontrol. Visit the Moneycontrol author page linked below to locate and read the original article.',
+    note:'Published on Moneycontrol. Automated access to Moneycontrol was blocked, so no excerpt has been fabricated. Use the backup box below to store your original abstract or article text directly on this site.',
     url:'https://www.moneycontrol.com/author/shamik-vatsa-21301/',
     linkLabel:'Read on Moneycontrol (author page) ↗',
+    hasSynopsis:false,
+    synopsis:'',
     cite:'“Northeast results suggest BJP’s 2024 strategies are on track.” <em>Moneycontrol</em>. Author page: https://www.moneycontrol.com/author/shamik-vatsa-21301/.'
   },
   {
@@ -2118,9 +2190,11 @@ var pubs = [
     short:'Goa Polls Results: What truths are revealed about the electoral process?',
     venue:'Moneycontrol',
     authors:'With Nishant Ranjan',
-    note:'Election analysis published in Moneycontrol on 21 March 2022. Read the original article directly on Moneycontrol using the link below.',
+    note:'Election analysis published in Moneycontrol on 21 March 2022. Automated access to Moneycontrol was blocked, so no excerpt has been fabricated. Use the backup box below to store your original abstract or article text directly on this site.',
     url:'https://www.moneycontrol.com/news/business/goa-polls-results-what-truths-are-revealed-about-the-electoral-process-8255301.html',
     linkLabel:'Read on Moneycontrol ↗',
+    hasSynopsis:false,
+    synopsis:'',
     cite:'“Goa Polls Results: What truths are revealed about the electoral process?” <em>Moneycontrol</em>, 21 March 2022. With Nishant Ranjan.'
   },
   {
@@ -2129,9 +2203,11 @@ var pubs = [
     short:'Will AAP’s historic win in Punjab Assembly Elections make it a national party, or break it?',
     venue:'Moneycontrol',
     authors:'Shamik Vatsa',
-    note:'Election analysis published in Moneycontrol on 14 March 2022. Read the original article directly on Moneycontrol using the link below.',
+    note:'Election analysis published in Moneycontrol on 14 March 2022. Automated access to Moneycontrol was blocked, so no excerpt has been fabricated. Use the backup box below to store your original abstract or article text directly on this site.',
     url:'https://www.moneycontrol.com/news/politics/will-aaps-historic-win-in-punjab-assembly-elections-make-it-a-national-party-or-break-it-8221911.html',
     linkLabel:'Read on Moneycontrol ↗',
+    hasSynopsis:false,
+    synopsis:'',
     cite:'“Will AAP’s historic win in Punjab Assembly Elections make it a national party, or break it?” <em>Moneycontrol</em>, 14 March 2022.'
   },
   {
@@ -2140,9 +2216,11 @@ var pubs = [
     short:'Assembly Elections 2022 | Why you should take Exit Polls with a pinch of salt',
     venue:'Moneycontrol',
     authors:'With Nishant Ranjan',
-    note:'Election analysis published in Moneycontrol on 10 March 2022. Read the original article directly on Moneycontrol using the link below.',
+    note:'Election analysis published in Moneycontrol on 10 March 2022. Automated access to Moneycontrol was blocked, so no excerpt has been fabricated. Use the backup box below to store your original abstract or article text directly on this site.',
     url:'https://www.moneycontrol.com/news/politics/assembly-elections-2022-why-you-should-take-exit-polls-with-a-pinch-of-salt-8212731.html',
     linkLabel:'Read on Moneycontrol ↗',
+    hasSynopsis:false,
+    synopsis:'',
     cite:'“Assembly Elections 2022 | Why you should take Exit Polls with a pinch of salt.” <em>Moneycontrol</em>, 10 March 2022. With Nishant Ranjan.'
   },
   {
@@ -2151,9 +2229,11 @@ var pubs = [
     short:'Punjab elections 2022: Why haven’t strong parties emerged from farmers’ movements?',
     venue:'Moneycontrol',
     authors:'With Vaibhav Parik',
-    note:'Election analysis published in Moneycontrol on 21 February 2022. Read the original article directly on Moneycontrol using the link below.',
+    note:'Election analysis published in Moneycontrol on 21 February 2022. Automated access to Moneycontrol was blocked, so no excerpt has been fabricated. Use the backup box below to store your original abstract or article text directly on this site.',
     url:'https://www.moneycontrol.com/news/politics/punjab-elections-2022-why-havent-strong-parties-emerged-from-farmers-movements-even-after-three-decades-8141661.html',
     linkLabel:'Read on Moneycontrol ↗',
+    hasSynopsis:false,
+    synopsis:'',
     cite:'“Punjab elections 2022: Why haven’t strong parties emerged from farmers’ movements?” <em>Moneycontrol</em>, 21 February 2022. With Vaibhav Parik.'
   },
   {
@@ -2162,12 +2242,32 @@ var pubs = [
     short:'Uttarakhand Assembly Elections 2022: Why is the CM’s seat so slippery?',
     venue:'Moneycontrol',
     authors:'With Vaibhav Parik',
-    note:'Election analysis published in Moneycontrol on 15 February 2022. Read the original article directly on Moneycontrol using the link below.',
+    note:'Election analysis published in Moneycontrol on 15 February 2022. Automated access to Moneycontrol was blocked, so no excerpt has been fabricated. Use the backup box below to store your original abstract or article text directly on this site.',
     url:'https://www.moneycontrol.com/news/politics/uttarakhand-assembly-elections-why-is-the-cms-seat-so-slippery-8098161.html',
     linkLabel:'Read on Moneycontrol ↗',
+    hasSynopsis:false,
+    synopsis:'',
     cite:'“Uttarakhand Assembly Elections 2022: Why is the CM’s seat so slippery?” <em>Moneycontrol</em>, 15 February 2022. With Vaibhav Parik.'
   }
 ];
+
+/* ------------------------------------------------------------------
+   LOCAL BACKUP STORAGE HELPERS
+------------------------------------------------------------------ */
+function getSavedBackup(id){
+  try { return localStorage.getItem('sv_pub_backup_' + id) || ''; }
+  catch(e){ return ''; }
+}
+function setSavedBackup(id, txt){
+  try {
+    if(txt && txt.trim()) localStorage.setItem('sv_pub_backup_' + id, txt.trim());
+    else localStorage.removeItem('sv_pub_backup_' + id);
+    return true;
+  } catch(e){ return false; }
+}
+function escapeHTML(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
 
 /* ------------------------------------------------------------------
    PUBLICATIONS LIST + FILTERS
@@ -2188,12 +2288,17 @@ function renderPubs(){
   var list = pubs.filter(function(p){
     if(curType !== 'all' && p.type !== curType) return false;
     if(!term) return true;
-    return (p.title + ' ' + p.venue + ' ' + p.year + ' ' + p.kind + ' ' + (p.authors || '')).toLowerCase().indexOf(term) >= 0;
+    var extra = getSavedBackup(p.id);
+    return (p.title + ' ' + p.venue + ' ' + p.year + ' ' + p.kind + ' ' + (p.authors || '') + ' ' + (p.synopsis || '') + ' ' + extra).toLowerCase().indexOf(term) >= 0;
   });
   plist.innerHTML = list.map(function(p){
+    var saved = !!getSavedBackup(p.id);
+    var badge = (p.hasSynopsis || saved)
+      ? '<span class="row-badge verified">' + (saved ? 'Local backup' : 'Archived') + '</span>'
+      : '<span class="row-badge empty">Needs backup</span>';
     return '<a class="prow" href="#pub-' + p.id + '" data-id="' + p.id + '">' +
       '<div class="pkind">' + p.kind + '</div>' +
-      '<div class="pmain"><h3>' + p.title + '</h3><div class="pm">' + p.venue + ' · <b>' + p.year + '</b>' + (p.authors && p.authors !== 'Shamik Vatsa' ? ' · ' + p.authors : '') + '</div></div>' +
+      '<div class="pmain"><h3>' + p.title + badge + '</h3><div class="pm">' + p.venue + ' · <b>' + p.year + '</b>' + (p.authors && p.authors !== 'Shamik Vatsa' ? ' · ' + p.authors : '') + '</div></div>' +
       '<div class="parr">View details →</div>' +
     '</a>';
   }).join('') || '<div class="pempty">No publications match your search.</div>';
@@ -2218,6 +2323,25 @@ var origTop = qs('#origTop');
 var pubContent = qs('#pubContent');
 
 function buildPubDetail(p){
+  var savedText = getSavedBackup(p.id);
+  var hasAny = !!(savedText || p.hasSynopsis);
+  var badgeClass = savedText ? 'local' : (p.hasSynopsis ? 'verified' : 'empty');
+  var badgeLabel = savedText ? 'Personal backup (saved in browser)' : (p.hasSynopsis ? 'Archived synopsis' : 'Backup slot');
+
+  var archiveBody = '';
+  if(savedText){
+    archiveBody = '<p class="pub-archive-text">' + escapeHTML(savedText) + '</p>' +
+      '<p class="pub-archive-src">Displayed from your saved browser backup. To make it permanent in the HTML file for all visitors, copy it into the <code>pubs</code> entry for <code>' + p.id + '</code>.</p>';
+  } else if(p.hasSynopsis){
+    archiveBody = '<p class="pub-archive-text">' + p.synopsis + '</p>' +
+      (p.highlights && p.highlights.length
+        ? '<ul class="pub-archive-list">' + p.highlights.map(function(h){ return '<li>' + h + '</li>'; }).join('') + '</ul>'
+        : '') +
+      '<p class="pub-archive-src">' + (p.synopsisSource || '') + '</p>';
+  } else {
+    archiveBody = '<p class="pub-archive-text" style="color:var(--muted)">No archived excerpt is embedded for this Moneycontrol piece yet because the publisher blocked automated retrieval. Click “Add / edit backup” below to paste your own synopsis, abstract, or full text so it stays preserved here even if the external link goes offline.</p>';
+  }
+
   var metaCards =
     '<div class="pub-meta-card"><h4>Publication / Outlet</h4><p>' + p.venue + '</p></div>' +
     '<div class="pub-meta-card"><h4>Date / Year</h4><p>' + p.year + '</p></div>' +
@@ -2227,6 +2351,7 @@ function buildPubDetail(p){
 
   var actions =
     (p.url ? '<a class="btn" href="' + p.url + '" target="_blank" rel="noopener">' + (p.linkLabel || 'Read original ↗') + '</a>' : '') +
+    (p.pdfUrl ? '<a class="btn btn-ghost" href="' + p.pdfUrl + '" target="_blank" rel="noopener">Direct PDF ↗</a>' : '') +
     (p.doiUrl ? '<a class="btn btn-ghost" href="' + p.doiUrl + '" target="_blank" rel="noopener">Open DOI link ↗</a>' : '') +
     '<a class="btn btn-ghost" href="#publications">← Back to publications</a>';
 
@@ -2238,12 +2363,61 @@ function buildPubDetail(p){
         '<div class="pub-detail-meta"><span>' + p.venue + '</span>' + (p.authors ? '<span>' + p.authors + '</span>' : '') + '</div>' +
       '</div>' +
       '<div class="pub-detail-body">' +
+        '<section class="pub-archive">' +
+          '<div class="pub-archive-h">' +
+            '<h3>On-site synopsis &amp; archive</h3>' +
+            '<span class="pub-badge ' + badgeClass + '">' + badgeLabel + '</span>' +
+          '</div>' +
+          archiveBody +
+          '<div class="pub-archive-tools">' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="toggleBackupEdit">' + (savedText ? 'Edit backup text' : (hasAny ? 'Replace with full text / backup' : 'Add / edit backup')) + '</button>' +
+            (savedText ? '<button type="button" class="btn btn-ghost btn-sm" id="resetBackupBtn">Reset to default</button>' : '') +
+          '</div>' +
+          '<div class="pub-editor" id="backupEditor" hidden>' +
+            '<textarea id="backupInput" placeholder="Paste your original article synopsis, abstract, key findings, or full text here…"></textarea>' +
+            '<div class="pub-archive-tools">' +
+              '<button type="button" class="btn btn-sm" id="saveBackupBtn">Save backup</button>' +
+              '<button type="button" class="btn btn-ghost btn-sm" id="cancelBackupBtn">Cancel</button>' +
+            '</div>' +
+          '</div>' +
+        '</section>' +
         '<p class="pub-detail-note">' + p.note + '</p>' +
         '<div class="pub-detail-grid">' + metaCards + '</div>' +
         '<div class="pub-cite-box"><strong>Suggested Citation</strong>' + p.cite + '</div>' +
       '</div>' +
       '<div class="pub-detail-actions">' + actions + '</div>' +
     '</article>';
+
+  var ed = qs('#backupEditor');
+  var inp = qs('#backupInput');
+  var tBtn = qs('#toggleBackupEdit');
+  var sBtn = qs('#saveBackupBtn');
+  var cBtn = qs('#cancelBackupBtn');
+  var rBtn = qs('#resetBackupBtn');
+
+  tBtn.addEventListener('click', function(){
+    inp.value = getSavedBackup(p.id) || (p.hasSynopsis ? p.synopsis + (p.highlights && p.highlights.length ? '\n\n' + p.highlights.map(function(h){ return '• ' + h; }).join('\n') : '') : '');
+    ed.hidden = false;
+    inp.focus();
+  });
+  cBtn.addEventListener('click', function(){ ed.hidden = true; });
+  sBtn.addEventListener('click', function(){
+    if(setSavedBackup(p.id, inp.value)){
+      toast('Backup saved in browser');
+      buildPubDetail(p);
+      renderPubs();
+    } else {
+      toast('Could not save backup');
+    }
+  });
+  if(rBtn){
+    rBtn.addEventListener('click', function(){
+      setSavedBackup(p.id, '');
+      toast('Reverted to default archive');
+      buildPubDetail(p);
+      renderPubs();
+    });
+  }
 }
 
 function openPub(id){
