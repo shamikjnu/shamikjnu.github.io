@@ -8,6 +8,12 @@
 <meta property="og:title" content="Shamik Vatsa — Research &amp; Policy Portfolio">
 <meta property="og:description" content="Policy research, election analysis and programme coordination. MPhil in Political Science (University of Delhi), MA in International Relations (JNU).">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://shamikjnu.github.io/">
+<meta property="og:image" content="https://shamikjnu.github.io/portrait.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shamik Vatsa — Research &amp; Policy Portfolio">
+<meta name="twitter:description" content="Policy research, election analysis, MPhil dissertation deck and programme coordination.">
+<meta name="twitter:image" content="https://shamikjnu.github.io/portrait.jpeg">
 <meta name="theme-color" content="#F7F5F0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231E4D4A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23fff'%3ESV%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -411,11 +417,66 @@ body.modal-open{overflow:hidden}
   *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
   html{scroll-behavior:auto}
 }
+
+.btn-accent{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.btn-accent:hover{background:#7E452A;border-color:#7E452A}
+.pfallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;aspect-ratio:4/5;background:linear-gradient(160deg,var(--dark),var(--accent));color:#F7F5F0;font-family:var(--serif)}
+.pfallback span{font-size:3.2rem;font-weight:600;letter-spacing:.06em;line-height:1}
+.pfallback small{font-family:var(--sans);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.78}
+
+/* Featured Start Here strip */
+.pub-featured{margin:0 0 22px}
+.pub-featured-lbl{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin-bottom:10px}
+.pf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pf-card{display:flex;flex-direction:column;gap:8px;padding:18px 18px 16px;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;text-decoration:none;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.pf-card:nth-child(2){border-top-color:var(--accent2)}
+.pf-card:nth-child(3){border-top-color:var(--dark)}
+.pf-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(17,35,46,.07);border-color:var(--accent)}
+.pf-tag{font-size:.69rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pf-card h3{margin:0;font-family:var(--serif);font-size:1.12rem;line-height:1.28;color:var(--ink);font-weight:600}
+.pf-card p{margin:0;font-size:.86rem;line-height:1.5;color:var(--body);flex:1}
+.pf-cta{font-size:.79rem;font-weight:600;color:var(--accent);margin-top:4px}
+
+/* Interactive publication charts */
+.pub-viz{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 18px}
+.pv-card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.pv-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
+.pv-h span{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.pv-h small{font-size:.74rem;color:var(--muted)}
+.pv-bars{display:flex;flex-direction:column;gap:9px}
+.pv-row{display:grid;grid-template-columns:118px 1fr 28px;align-items:center;gap:10px;background:transparent;border:0;padding:3px 4px;border-radius:6px;cursor:pointer;text-align:left;transition:background .15s ease}
+.pv-row:hover{background:var(--line2)}
+.pv-row.active{background:rgba(30,77,74,.10)}
+.pv-row.active .pv-name{color:var(--accent);font-weight:600}
+.pv-name{font-size:.82rem;color:var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-track{height:10px;background:var(--line2);border-radius:99px;overflow:hidden;display:block}
+.pv-fill{display:block;height:100%;border-radius:99px;transition:width .35s ease}
+.pv-num{font-size:.8rem;font-weight:600;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+
+/* State analysis jump strip */
+.region-strip{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 18px;padding:11px 14px;background:var(--paper);border:1px solid var(--line2);border-radius:10px}
+.rs-lbl{font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.rs-chip{font-size:.79rem;font-weight:500;color:var(--accent);background:rgba(30,77,74,.06);border:1px solid rgba(30,77,74,.18);border-radius:999px;padding:4px 11px;text-decoration:none;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.rs-chip:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* Discreet local archive note */
+.pub-admin-note{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.pub-admin-note summary{cursor:pointer;font-size:.74rem;color:var(--muted);letter-spacing:.03em;list-style:none;display:inline-flex;align-items:center;gap:6px}
+.pub-admin-note summary::-webkit-details-marker{display:none}
+.pub-admin-note summary::before{content:'▸';font-size:.7rem;transition:transform .15s ease}
+.pub-admin-note[open] summary::before{transform:rotate(90deg)}
+.pub-admin-note summary:hover{color:var(--ink)}
+
+@media(max-width:860px){
+  .pf-grid,.pub-viz{grid-template-columns:1fr}
+}
 @media print{
-  .nav,.totop,.toast,.dctrl,.deck-parts,.thumbs,.mbg,.h-actions,.nav-cta{display:none!important}
-  body{background:#fff}
-  .hero{padding-top:24px}
-  .sec{padding:28px 0}
+  .nav,.totop,.toast,.dctrl,.deck-parts,.thumbs,.mbg,.h-actions,.nav-cta,.pbar,.pub-viz,.region-strip,.pub-admin-note{display:none!important}
+  body{background:#fff;font-size:11pt}
+  .hero{padding-top:18px}
+  .sec{padding:22px 0;page-break-inside:avoid}
+  .pf-grid{grid-template-columns:repeat(3,1fr)}
+  .pf-card{box-shadow:none;border-color:#ccc}
   .deck-b{grid-template-columns:1fr}
   .stage{padding:0}
   .slide{min-height:0;animation:none}
@@ -458,6 +519,7 @@ body.modal-open{overflow:hidden}
           <p class="bio">A companion portfolio to my CV showcasing my published research, election and policy analyses, MPhil dissertation deck, teaching, and field/programme management work. MPhil in Political Science (University of Delhi) and MA in International Relations &amp; Area Studies (JNU). Fluent in English and Hindi.</p>
           <div class="h-actions">
             <a class="btn" href="#publications">Explore publications ↓</a>
+            <a class="btn btn-accent" href="CV_ShamikVatsa.pdf" download>Download CV (PDF) ↓</a>
             <a class="btn btn-ghost" href="MPhil_Presentation_Shamik.pdf" target="_blank" rel="noopener">MPhil deck (PDF) ↗</a>
             <a class="btn btn-ghost" href="mailto:shyamikvatsa@gmail.com">Email me</a>
           </div>
@@ -475,7 +537,8 @@ body.modal-open{overflow:hidden}
         </div>
         <aside class="hero-side">
           <div class="pbox" id="pbox">
-            <img id="pimg" src="portrait.jpeg" alt="Shamik Vatsa" decoding="async">
+            <img id="pimg" src="portrait.jpeg" alt="Shamik Vatsa" decoding="async" onerror="this.style.display='none';var f=document.getElementById('pfallback');if(f)f.hidden=false;">
+            <div id="pfallback" class="pfallback" hidden aria-label="Shamik Vatsa initials"><span>SV</span><small>Shamik Vatsa</small></div>
             <div class="pcap"><span>Delhi, India</span><span>Portfolio</span></div>
             <button type="button" class="pbtn" id="pbtn">Load portrait.jpeg</button>
           </div>
@@ -532,6 +595,59 @@ body.modal-open{overflow:hidden}
           <p>Reports, book chapter, op-eds and election analyses. Select any publication to view its on-site synopsis/backup, bibliographic details, citation and a direct link to read the original article.</p>
         </div>
       </div>
+      <div class="pub-featured" aria-label="Featured publications">
+        <div class="pub-featured-lbl">Start here — selected highlights</div>
+        <div class="pf-grid">
+          <a class="pf-card" href="#pub-india-parties" data-id="india-parties">
+            <span class="pf-tag">Flagship Report · 2022</span>
+            <h3>India’s Political Parties</h3>
+            <p>Comprehensive profile of parties &amp; expert survey on state politics (CPR / Hanns Seidel Stiftung).</p>
+            <span class="pf-cta">Read synopsis &amp; PDF →</span>
+          </a>
+          <a class="pf-card" href="#pub-caste-politics-chapter" data-id="caste-politics-chapter">
+            <span class="pf-tag">Book Chapter · Routledge</span>
+            <h3>Changing Dynamics of Caste and Politics in India</h3>
+            <p>Peer-reviewed chapter in <em>Indian Politics and Political Processes</em> (pp. 277–295).</p>
+            <span class="pf-cta">View chapter details →</span>
+          </a>
+          <a class="pf-card" href="#pub-it-manipur-2022" data-id="it-manipur-2022">
+            <span class="pf-tag">Featured Analysis · India Today</span>
+            <h3>The BJP’s Manipur Expansion</h3>
+            <p>Defectors, decline of smaller players &amp; alliance-building from 2012 to 2022 (with Rahul Verma).</p>
+            <span class="pf-cta">Read full synopsis →</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pub-viz" aria-label="Publication breakdown charts">
+        <div class="pv-card">
+          <div class="pv-h">
+            <span>Output by type</span>
+            <small>Click a bar to filter</small>
+          </div>
+          <div class="pv-bars" id="pvTypeBars"></div>
+        </div>
+        <div class="pv-card">
+          <div class="pv-h">
+            <span>Output by year</span>
+            <small id="pvYearHint">Click a year to filter</small>
+          </div>
+          <div class="pv-bars" id="pvYearBars"></div>
+        </div>
+      </div>
+
+      <div class="region-strip" aria-label="2022–2023 election analyses by state">
+        <span class="rs-lbl">Jump to state analysis:</span>
+        <a class="rs-chip" href="#pub-mc-up-2022" data-id="mc-up-2022">Uttar Pradesh</a>
+        <a class="rs-chip" href="#pub-mc-exit-polls-2022" data-id="mc-exit-polls-2022">UP Exit Polls</a>
+        <a class="rs-chip" href="#pub-mc-aap-punjab-2022" data-id="mc-aap-punjab-2022">Punjab (AAP)</a>
+        <a class="rs-chip" href="#pub-mc-punjab-farmers-2022" data-id="mc-punjab-farmers-2022">Punjab (Farmers)</a>
+        <a class="rs-chip" href="#pub-mc-uttarakhand-2022" data-id="mc-uttarakhand-2022">Uttarakhand</a>
+        <a class="rs-chip" href="#pub-mc-goa-2022" data-id="mc-goa-2022">Goa</a>
+        <a class="rs-chip" href="#pub-it-manipur-2022" data-id="it-manipur-2022">Manipur</a>
+        <a class="rs-chip" href="#pub-mc-northeast-2024" data-id="mc-northeast-2024">Northeast</a>
+      </div>
+
       <div class="pbar">
         <div class="pfilters" id="pfilters">
           <button class="pfbtn active" data-type="all" data-label="All">All</button>
@@ -2422,10 +2538,75 @@ qsa('.pfbtn').forEach(function(b){
   b.innerHTML = b.dataset.label + ' <span class="n">' + n + '</span>';
 });
 
+var curYear = 'all';
+function pubYearBucket(p){
+  if(p.year.indexOf('2023/2024') >= 0) return '2023/24';
+  if(p.year.indexOf('2023') >= 0) return '2023';
+  if(p.year.indexOf('2022') >= 0) return '2022';
+  return p.year;
+}
+function renderPubViz(){
+  var tBox = qs('#pvTypeBars');
+  var yBox = qs('#pvYearBars');
+  if(!tBox || !yBox) return;
+  var total = pubs.length || 1;
+  var typeDefs = [
+    { key:'op', label:'Op-eds & Analysis', color:'var(--accent)' },
+    { key:'report', label:'Reports', color:'var(--accent2)' },
+    { key:'book', label:'Book chapter', color:'var(--dark)' }
+  ];
+  tBox.innerHTML = typeDefs.map(function(d){
+    var c = pubs.filter(function(p){ return p.type === d.key; }).length;
+    var pct = Math.round((c / total) * 100);
+    return '<button type="button" class="pv-row' + (curType === d.key ? ' active' : '') + '" data-vtype="' + d.key + '">' +
+      '<span class="pv-name">' + d.label + '</span>' +
+      '<span class="pv-track"><span class="pv-fill" style="width:' + pct + '%;background:' + d.color + '"></span></span>' +
+      '<span class="pv-num">' + c + '</span>' +
+    '</button>';
+  }).join('');
+  var yearDefs = ['2022','2023','2023/24'];
+  var yColors = { '2022':'var(--accent)', '2023':'var(--accent2)', '2023/24':'var(--dark)' };
+  yBox.innerHTML = yearDefs.map(function(yr){
+    var c = pubs.filter(function(p){ return pubYearBucket(p) === yr; }).length;
+    var pct = Math.round((c / total) * 100);
+    return '<button type="button" class="pv-row' + (curYear === yr ? ' active' : '') + '" data-vyear="' + yr + '">' +
+      '<span class="pv-name">' + yr + '</span>' +
+      '<span class="pv-track"><span class="pv-fill" style="width:' + pct + '%;background:' + (yColors[yr] || 'var(--accent)') + '"></span></span>' +
+      '<span class="pv-num">' + c + '</span>' +
+    '</button>';
+  }).join('');
+  var yh = qs('#pvYearHint');
+  if(yh) yh.textContent = curYear === 'all' ? 'Click a year to filter' : 'Filtered: ' + curYear + ' (click to clear)';
+}
+function syncTypeBtns(){
+  qsa('#pfilters .pfbtn').forEach(function(x){
+    x.classList.toggle('active', x.dataset.type === curType);
+  });
+}
+var tBarsEl = qs('#pvTypeBars');
+if(tBarsEl) tBarsEl.addEventListener('click', function(e){
+  var btn = e.target.closest('[data-vtype]');
+  if(!btn) return;
+  var k = btn.dataset.vtype;
+  curType = (curType === k) ? 'all' : k;
+  syncTypeBtns();
+  renderPubViz();
+  renderPubs();
+});
+var yBarsEl = qs('#pvYearBars');
+if(yBarsEl) yBarsEl.addEventListener('click', function(e){
+  var btn = e.target.closest('[data-vyear]');
+  if(!btn) return;
+  var yr = btn.dataset.vyear;
+  curYear = (curYear === yr) ? 'all' : yr;
+  renderPubViz();
+  renderPubs();
+});
 function renderPubs(){
   var term = (psearch.value || '').toLowerCase().trim();
   var list = pubs.filter(function(p){
     if(curType !== 'all' && p.type !== curType) return false;
+    if(curYear !== 'all' && pubYearBucket(p) !== curYear) return false;
     if(!term) return true;
     var extra = getSavedBackup(p.id);
     return (p.title + ' ' + p.venue + ' ' + p.year + ' ' + p.kind + ' ' + (p.authors || '') + ' ' + (p.synopsis || '') + ' ' + extra).toLowerCase().indexOf(term) >= 0;
@@ -2441,13 +2622,15 @@ function renderPubs(){
       '<div class="parr">View details →</div>' +
     '</a>';
   }).join('') || '<div class="pempty">No publications match your search.</div>';
-  pcount.textContent = 'Showing ' + list.length + ' of ' + pubs.length + ' publications';
+  var yNote = curYear !== 'all' ? ' · Year: ' + curYear : '';
+  pcount.textContent = 'Showing ' + list.length + ' of ' + pubs.length + ' publications' + yNote;
+  renderPubViz();
 }
 
 qs('#pfilters').addEventListener('click', function(e){
   var b = e.target.closest('.pfbtn');
   if(!b) return;
-  curType = b.dataset.type;
+  curType = b.dataset.type; if(curType === 'all') curYear = 'all';
   qsa('.pfbtn').forEach(function(x){ x.classList.toggle('active', x === b); });
   renderPubs();
 });
@@ -2508,17 +2691,20 @@ function buildPubDetail(p){
             '<span class="pub-badge ' + badgeClass + '">' + badgeLabel + '</span>' +
           '</div>' +
           archiveBody +
-          '<div class="pub-archive-tools">' +
-            '<button type="button" class="btn btn-ghost btn-sm" id="toggleBackupEdit">' + (savedText ? 'Edit backup text' : (hasAny ? 'Replace with full text / backup' : 'Add / edit backup')) + '</button>' +
-            (savedText ? '<button type="button" class="btn btn-ghost btn-sm" id="resetBackupBtn">Reset to default</button>' : '') +
-          '</div>' +
-          '<div class="pub-editor" id="backupEditor" hidden>' +
-            '<textarea id="backupInput" placeholder="Paste your original article synopsis, abstract, key findings, or full text here…"></textarea>' +
+          '<details class="pub-admin-note">' +
+            '<summary>Manage local archive copy</summary>' +
             '<div class="pub-archive-tools">' +
-              '<button type="button" class="btn btn-sm" id="saveBackupBtn">Save backup</button>' +
-              '<button type="button" class="btn btn-ghost btn-sm" id="cancelBackupBtn">Cancel</button>' +
+              '<button type="button" class="btn btn-ghost btn-sm" id="toggleBackupEdit">' + (savedText ? 'Edit backup text' : (hasAny ? 'Replace with full text / backup' : 'Add / edit backup')) + '</button>' +
+              (savedText ? '<button type="button" class="btn btn-ghost btn-sm" id="resetBackupBtn">Reset to default</button>' : '') +
             '</div>' +
-          '</div>' +
+            '<div class="pub-editor" id="backupEditor" hidden>' +
+              '<textarea id="backupInput" placeholder="Paste your original article synopsis, abstract, key findings, or full text here…"></textarea>' +
+              '<div class="pub-archive-tools">' +
+                '<button type="button" class="btn btn-sm" id="saveBackupBtn">Save backup</button>' +
+                '<button type="button" class="btn btn-ghost btn-sm" id="cancelBackupBtn">Cancel</button>' +
+              '</div>' +
+            '</div>' +
+          '</details>' +
         '</section>' +
         '<p class="pub-detail-note">' + p.note + '</p>' +
         '<div class="pub-detail-grid">' + metaCards + '</div>' +
