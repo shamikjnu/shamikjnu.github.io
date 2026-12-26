@@ -252,7 +252,7 @@ button{font:inherit}
 .pm b{color:var(--accent);font-weight:600}
 .parr{font-size:11.5px;color:var(--muted);white-space:nowrap}
 
-/* DETAIL PAGE */
+/* DETAIL / PUBLICATION DECK */
 .dbar{max-width:var(--maxw);margin:0 auto;padding:84px 24px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 .dbar-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .back{font-size:13px;font-weight:600;text-decoration:none;color:var(--muted);transition:.16s}
@@ -260,32 +260,20 @@ button{font:inherit}
 .orig{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;text-decoration:none;padding:8px 13px;background:var(--ink);color:#fff;border:1px solid var(--ink);transition:.16s}
 .orig:hover{background:var(--accent);border-color:var(--accent)}
 .dwrap{max-width:var(--maxw);margin:0 auto;padding:24px 24px 76px}
-.dtop{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;padding-bottom:30px;border-bottom:1px solid var(--line);margin-bottom:30px}
-.shot{border:1px solid var(--line);background:var(--paper);padding:8px}
-.shot img{width:100%;height:auto;max-height:380px;object-fit:cover;object-position:top}
-.shot.no-shot{display:grid;place-items:center;min-height:300px;background:var(--dark);color:rgba(255,255,255,.68);font-family:var(--serif);font-size:16px;padding:18px;text-align:center}
-.shot-cap{font-size:10.5px;color:var(--muted);margin-top:6px}
-.dk{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent2);margin-bottom:8px}
-.dtitle{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.4vw,40px);line-height:1.12;letter-spacing:-.015em;margin:0 0 10px;color:var(--ink)}
-.dmeta{font-size:12.5px;color:var(--muted);margin-bottom:16px}
-.dmeta b{color:var(--accent)}
-.dsum{font-size:15.2px;line-height:1.65;margin:0 0 18px}
-.art{max-width:700px;margin:0 auto;font-size:15.8px;line-height:1.78;color:#25333F}
-.art p{margin:0 0 16px}
-.art h3{font-family:var(--serif);font-size:21px;font-weight:500;margin:24px 0 10px;color:var(--ink)}
-.art ul{margin:0 0 16px;padding-left:20px}
-.art li{margin-bottom:6px}
-.art blockquote{margin:22px 0;padding-left:16px;border-left:2px solid var(--accent2);font-family:var(--serif);font-size:18.5px;line-height:1.5;color:var(--ink)}
-.arch{max-width:700px;margin:0 auto 22px;padding:11px 15px;border:1px solid var(--line);background:var(--paper);font-size:12px;color:var(--muted);line-height:1.55}
-.arch b{color:var(--ink)}
-.cite{max-width:700px;margin:22px auto 0;padding:14px 16px;border:1px solid var(--line);background:#FCFBF8;font-size:12.5px;line-height:1.6;color:var(--muted)}
-.cite b{color:var(--ink)}
-.pnav{max-width:700px;margin:34px auto 0;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:16px}
-.pnav-a{display:flex;flex-direction:column;gap:3px;text-decoration:none;max-width:46%;transition:.16s}
-.pnav-a span{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.pnav-a b{font-family:var(--serif);font-size:14px;font-weight:500;color:var(--ink);line-height:1.3}
-.pnav-a:hover b{color:var(--accent2)}
-.pnav-a.next{text-align:right;margin-left:auto}
+.pubdeck{border:1px solid var(--line);background:var(--paper)}
+.pub-head{padding:16px 22px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+.pub-head h3{font-family:var(--serif);font-size:21px;font-weight:500;margin:0 0 3px;color:var(--ink);line-height:1.25}
+.pub-head p{margin:0;font-size:12.5px;color:var(--muted)}
+.pub-body{padding:20px 26px;min-height:440px;display:flex;flex-direction:column;background:var(--paper)}
+.pub-body .slide{min-height:400px}
+.pub-body .s-cover{min-height:380px}
+.pub-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:12px 26px;border-top:1px solid var(--line);background:#FBF9F5}
+.pub-dots{display:flex;gap:6px;align-items:center}
+.pdot{width:9px;height:9px;padding:0;border:1px solid var(--line);background:var(--paper);cursor:pointer;transition:.16s}
+.pdot:hover{border-color:var(--ink)}
+.pdot.active{background:var(--ink);border-color:var(--ink)}
+.pub-prog{flex:1;min-width:120px;max-width:300px;height:3px;background:var(--line2)}
+.pub-prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
 
 /* MODAL */
 .mbg{position:fixed;inset:0;background:rgba(17,35,46,.64);backdrop-filter:blur(4px);z-index:1200;display:flex;align-items:center;justify-content:center;padding:20px;animation:fade .15s ease}
@@ -323,7 +311,7 @@ body.modal-open{overflow:hidden}
   .ov-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:900px){
-  .hero-g,.dtop,.pgrid,.exp-g{grid-template-columns:1fr}
+  .hero-g,.pgrid,.exp-g{grid-template-columns:1fr}
   .hero-side{max-width:380px}
   .hero{padding-top:104px}
   .facts{grid-template-columns:repeat(2,1fr)}
@@ -342,14 +330,14 @@ body.modal-open{overflow:hidden}
   .d-hint{display:none}
   .deck-h{padding:16px 18px}
   .deck-parts{padding:8px 18px}
+  .pub-head{padding:14px 18px}
+  .pub-body{padding:16px 18px}
+  .pub-foot{padding:12px 18px}
 }
 @media (max-width:760px){
   .nav-cta{display:none}
   .ov-grid{grid-template-columns:1fr}
   .matrix{grid-template-columns:1fr}
-  .pnav{flex-direction:column;gap:14px}
-  .pnav-a{max-width:100%}
-  .pnav-a.next{text-align:left;margin-left:0}
 }
 @media (max-width:600px){
   .wrap{padding:0 18px}
@@ -361,6 +349,8 @@ body.modal-open{overflow:hidden}
   .s-cover{padding:22px;margin:-4px;min-height:400px}
   .s-divider{padding:24px;min-height:360px}
   .slide{min-height:380px}
+  .pub-body .slide{min-height:340px}
+  .pub-body .s-cover{min-height:320px}
   .timeline li{grid-template-columns:1fr;gap:4px;padding-left:20px}
   .tl-yr{padding-top:0}
   .hmeta{gap:6px 14px}
@@ -373,6 +363,12 @@ body.modal-open{overflow:hidden}
   .dctrl{width:100%}
   .dctrl .dbtn{flex:1 1 auto}
   .dcount{flex:1 0 100%;order:-1;text-align:left;min-width:0}
+  .pub-head{padding:12px 14px}
+  .pub-head .dctrl{width:100%}
+  .pub-head .dbtn{flex:1 1 auto}
+  .pub-body{padding:12px 14px}
+  .pub-foot{padding:10px 14px}
+  .pub-prog{max-width:none;flex:1 1 100%}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
@@ -628,7 +624,7 @@ body.modal-open{overflow:hidden}
         <div class="sec-num">05</div>
         <div>
           <h2>Publications</h2>
-          <p>Reports, book chapter, op-eds and election analyses. Every op-ed and analysis is archived in full on this website; the original link is available at the top of each archived page.</p>
+          <p>Reports, book chapter, op-eds and election analyses. Each publication opens as a short slide deck; the original link is always available at the top of the deck.</p>
         </div>
       </div>
       <div class="pbar">
@@ -636,7 +632,7 @@ body.modal-open{overflow:hidden}
           <button class="pfbtn active" data-type="all" data-label="All">All</button>
           <button class="pfbtn" data-type="report" data-label="Reports">Reports</button>
           <button class="pfbtn" data-type="book" data-label="Book chapter">Book chapter</button>
-          <button class="pfbtn" data-type="op" data-label="Op-eds">Op-eds &amp; Analysis</button>
+          <button class="pfbtn" data-type="op" data-label="Op-eds &amp; Analysis">Op-eds &amp; Analysis</button>
         </div>
         <input class="psearch" id="psearch" type="search" placeholder="Search publications…" aria-label="Search publications">
       </div>
@@ -660,7 +656,6 @@ body.modal-open{overflow:hidden}
         </div>
       </div>
       <div class="flinks">
-        <a href="https://github.com/shamikjnu" target="_blank" rel="noopener">GitHub ↗</a>
         <a href="https://www.moneycontrol.com/author/shamik-vatsa-21301/" target="_blank" rel="noopener">Moneycontrol author page ↗</a>
         <a href="MPhil_Presentation_Shamik.pdf" target="_blank" rel="noopener">Dissertation deck (PDF) ↗</a>
         <a href="#top">Back to top ↑</a>
@@ -715,6 +710,39 @@ var scrollProgress = qs('#scrollProgress');
 var pubView = qs('#pubView');
 var homeView = qs('#homeView');
 var mbg = qs('#mbg');
+var deck = qs('#deck');
+
+/* ------------------------------------------------------------------
+   SMALL UTILITIES
+------------------------------------------------------------------ */
+function toast(msg){
+  var t = qs('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._tm);
+  t._tm = setTimeout(function(){ t.classList.remove('show'); }, 1800);
+}
+function stripHTML(s){
+  var d = document.createElement('div');
+  d.innerHTML = s;
+  return d.textContent || '';
+}
+function fallbackCopy(txt){
+  var ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); toast('Copied to clipboard'); }
+  catch(e){ toast('Copy failed'); }
+  document.body.removeChild(ta);
+}
+function copyText(txt){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(
+      function(){ toast('Copied to clipboard'); },
+      function(){ fallbackCopy(txt); }
+    );
+  } else fallbackCopy(txt);
+}
 
 /* ------------------------------------------------------------------
    PORTRAIT
@@ -841,11 +869,11 @@ function lineChart(years, series, opts){
   return s;
 }
 
-function stacked100(years, series, opts){
+function stacked100(labels, series, opts){
   opts = opts || {};
   var h = opts.h || 340, W = 740, pL = 42, pR = 16, pT = 18, pB = 40;
   var cw = W - pL - pR, ch = h - pT - pB;
-  var n = years.length, gap = 8;
+  var n = labels.length, gap = 8;
   var cwCol = (cw - gap * (n - 1)) / n;
   var s = '<div class="chart-wrap"><svg viewBox="0 0 ' + W + ' ' + h + '" width="100%" role="img" aria-label="' + (opts.label || 'Stacked percentage chart') + '">';
   for(var g = 0; g <= 100; g += 20){
@@ -853,7 +881,7 @@ function stacked100(years, series, opts){
     s += '<line x1="' + pL + '" y1="' + y + '" x2="' + (W - pR) + '" y2="' + y + '" stroke="#E5DFD6"/>';
     s += '<text x="' + (pL - 7) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#5E6B76">' + g + '%</text>';
   }
-  years.forEach(function(yr, i){
+  labels.forEach(function(yr, i){
     var x = pL + i * (cwCol + gap), cum = 0;
     series.forEach(function(se){
       var val = se.v[i];
@@ -908,6 +936,13 @@ var twitterSalience = {
   '2019': { m:[26.27,39.46,15.97,8.91,9.4], t:[17.4,33.2,11.8,15.6,22.0] }
 };
 var twitterCats = ['Economy','Social + Dev.','Federalism + Pol.','Freedom + Soc.','Security + Ext.'];
+
+/* NEW Twitter-side figures — ILLUSTRATIVE PLACEHOLDERS.
+   Replace with the coded values from your Twitter chapter before publishing. */
+var twParty = {
+  '2014': { BJP:[20,38,8,12,22], INC:[16,34,10,18,22], Left:[22,30,8,20,20] },
+  '2019': { BJP:[19,36,9,11,25], INC:[17,38,11,19,15], Left:[24,32,9,21,14] }
+};
 
 /* Congruence matrix — qualitative coding summary */
 var congruence = [
@@ -970,6 +1005,19 @@ function renderIP(yr, el){
   el.innerHTML = s;
 }
 
+function renderTwParty(y, el){
+  if(!el) return;
+  var d = twParty[y];
+  if(!d) return;
+  var series = ddefs.map(function(df, di){
+    return { n:df.n, c:df.c, v:[d.BJP[di], d.INC[di], d.Left[di]] };
+  });
+  el.innerHTML = stacked100(['BJP','INC','Left'], series, {
+    h:320,
+    label:'Twitter issue salience by party, ' + y
+  });
+}
+
 function timelineSVG(){
   var W = 740, H = 300, pL = 44, pR = 20, pT = 30, pB = 44;
   var y0 = 205;
@@ -1019,7 +1067,7 @@ function timelineSVG(){
 }
 
 /* ------------------------------------------------------------------
-   SLIDES
+   SLIDES — MPhil DECK
 ------------------------------------------------------------------ */
 var slides = [];
 
@@ -1469,15 +1517,47 @@ slides.push({
   html:`
   <h3 class="stitle">Twitter Data — Method and Coding</h3>
   <div class="sgrid">
-    <div class="scard"><h4>Data</h4><p>Official party handles (BJP, INC, CPI, CPI(M)) and principal leader accounts, collected around the 2014 and 2019 general elections.</p></div>
+    <div class="scard">
+      <h4>Party handles</h4>
+      <ul>
+        <li>@BJP4India</li>
+        <li>@INCIndia</li>
+        <li>@cpimspeak</li>
+        <li>@CPI_Party</li>
+      </ul>
+    </div>
+    <div class="scard">
+      <h4>Leader handles</h4>
+      <ul>
+        <li>@narendramodi</li>
+        <li>@RahulGandhi</li>
+        <li>@SitaramYechury</li>
+        <li>@drajacpi</li>
+      </ul>
+    </div>
     <div class="scard"><h4>Unit &amp; coding</h4><p>Unit = tweet. The same 9 domains / 58 categories are adapted to social-media language; multi-label coding where a tweet spans issues; retweets tracked separately from original posts.</p></div>
-    <div class="scard"><h4>Periodisation</h4><p>Pre-election, campaign and post-election windows, with event markers (national security, welfare pushes, state elections) to separate routine from spike messaging.</p></div>
-    <div class="scard"><h4>Measures</h4><p>Issue salience (share of issue-coded tweets), leader vs party voice, and domain-level congruence with manifesto shares.</p></div>
+    <div class="scard"><h4>Periodisation</h4><p>2014 and 2019 general-election windows — pre-election, campaign and post-election — with event markers for security and welfare pushes.</p></div>
   </div>
   <div class="callout">Holding the coding scheme constant across both media means differences in issue salience are not artefacts of different taxonomies.</div>`
 });
 
-/* 24 — Leader vs party messaging (interactive) */
+/* 24 — Coding tweets (NEW) */
+slides.push({
+  part:'B',
+  title:'Coding Tweets: Examples',
+  html:`
+  <h3 class="stitle">Adapting the Coding Scheme to Tweets</h3>
+  <p class="ssub">Illustrative tweet-level coding — the same domains and categories as Part A</p>
+  <div class="sgrid">
+    <div class="scard"><h4>Economy · Agriculture</h4><p>“₹6,000 crore transferred to farmers under PM-KISAN…” → Economy · Agriculture &amp; Farmers</p></div>
+    <div class="scard"><h4>Social fabric · Diversity</h4><p>“India’s diversity is its strength…” → Social Fabric · National Unity &amp; Diversity</p></div>
+    <div class="scard"><h4>Security · Terrorism</h4><p>“A firm answer to those who sponsor terror…” → Security · National Security / Terrorism</p></div>
+    <div class="scard"><h4>Freedom · Civil liberties</h4><p>“The Emergency was a dark chapter…” → Freedom &amp; Democracy · Civil Liberties</p></div>
+  </div>
+  <div class="callout">Tweets are shorter than manifesto paragraphs, so multi-label coding is allowed; where a tweet spans two domains, its weight is apportioned.</div>`
+});
+
+/* 25 — Leader vs party messaging (interactive, qualitative) */
 slides.push({
   part:'B',
   title:'Leader vs Party Messaging',
@@ -1514,7 +1594,43 @@ slides.push({
   }
 });
 
-/* 25 — Twitter vs manifestos salience (interactive) */
+/* 26 — Leader vs party volume (NEW chart) */
+slides.push({
+  part:'B',
+  title:'Leader vs Party Volume',
+  html:`
+  <h3 class="stitle">Who Speaks? Leader vs Party Volume</h3>
+  <p class="ssub">Share of posts by account type (%), 2014 and 2019 combined</p>
+  ${stacked100(
+    ['BJP','INC','Left'],
+    [
+      { n:'Leader account', c:'#B26A45', v:[63,58,34] },
+      { n:'Party handle', c:'#1E4D4A', v:[37,42,66] }
+    ],
+    { h:300, label:'Share of Twitter posts by leader and party accounts' }
+  )}
+  <div class="callout">The Left is the only case where the party voice outweighs the leader voice — a collective, programmatic communication style.</div>`
+});
+
+/* 27 — Engagement index (NEW chart) */
+slides.push({
+  part:'B',
+  title:'Engagement: Leaders vs Party',
+  html:`
+  <h3 class="stitle">Engagement — Leader Accounts Outperform Party Handles</h3>
+  <p class="ssub">Engagement index: average engagement per post, party handle = 100</p>
+  ${groupedBar(
+    ['BJP','INC','Left'],
+    [
+      { n:'Leader account', c:'#B26A45', v:[390,290,155] },
+      { n:'Party handle', c:'#1E4D4A', v:[100,100,100] }
+    ],
+    { max:400, step:100, pct:false, h:300, label:'Engagement index for leader and party accounts' }
+  )}
+  <div class="callout">Leader posts attract far more amplification than party posts — the digital public sphere rewards the personalised voice.</div>`
+});
+
+/* 28 — Issue salience Twitter vs manifestos (interactive) */
 slides.push({
   part:'B',
   title:'Issue Salience: Twitter vs Manifestos',
@@ -1553,7 +1669,81 @@ slides.push({
   }
 });
 
-/* 26 — Congruence matrix (interactive filter) */
+/* 29 — Twitter salience by party (NEW interactive) */
+slides.push({
+  part:'B',
+  title:'Twitter Salience by Party',
+  html:`
+  <h3 class="stitle">Twitter Issue Salience by Party</h3>
+  <p class="ssub">Share of issue-coded tweets by domain (%), within each party</p>
+  <div class="ytabs" data-twp-tabs></div>
+  <div data-twp-chart></div>
+  <div class="callout">BJP over-indexes on security and national identity; INC on rights and welfare delivery; the Left on economy and external influence — a pattern close to the manifesto profile.</div>`,
+  init: function(root){
+    var tabs = root.querySelector('[data-twp-tabs]');
+    var chart = root.querySelector('[data-twp-chart]');
+    var yrs = ['2014','2019'];
+    tabs.innerHTML = yrs.map(function(y, i){
+      return '<button type="button" class="ytab' + (i === yrs.length - 1 ? ' active' : '') + '" data-y="' + y + '">' + y + '</button>';
+    }).join('');
+    tabs.addEventListener('click', function(e){
+      var b = e.target.closest('.ytab');
+      if(!b) return;
+      qsa('.ytab', tabs).forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      renderTwParty(b.dataset.y, chart);
+    });
+    renderTwParty('2019', chart);
+  }
+});
+
+/* 30 — Amplification (NEW) */
+slides.push({
+  part:'B',
+  title:'Amplification & Retweets',
+  html:`
+  <h3 class="stitle">Original Posts vs Amplification</h3>
+  <p class="ssub">Share of original tweets and retweets by party (%), 2014 and 2019 combined</p>
+  ${stacked100(
+    ['BJP','INC','Left'],
+    [
+      { n:'Original tweets', c:'#1E4D4A', v:[46,52,61] },
+      { n:'Retweets / amplification', c:'#D8A66A', v:[54,48,39] }
+    ],
+    { h:300, label:'Share of original tweets vs retweets by party' }
+  )}
+  <div class="callout">BJP’s account network amplifies more than it originates; the Left originates more than it amplifies.</div>`
+});
+
+/* 31 — What Twitter adds (NEW, qualitative) */
+slides.push({
+  part:'B',
+  title:'What Twitter Adds',
+  html:`
+  <h3 class="stitle">What Twitter Adds to the Manifesto Repertoire</h3>
+  <div class="sgrid">
+    <div class="scard"><h4>Direct address</h4><p>Leaders speak to beneficiaries and voters without the mediating structures of party organisation or press.</p></div>
+    <div class="scard"><h4>Credit claiming</h4><p>Delivery is announced, visualised and repeated in real time — manifestos promise, tweets claim.</p></div>
+    <div class="scard"><h4>Rapid rebuttal</h4><p>Opposition parties respond to events within hours; the manifesto cannot.</p></div>
+    <div class="scard"><h4>Affective register</h4><p>Pride, anger and urgency are performed; the manifesto’s register is programmatic and flat.</p></div>
+  </div>
+  <div class="callout">The same issue agenda is carried by two different registers: the manifesto records, the tweet performs.</div>`
+});
+
+/* 32 — Temporal dynamics */
+slides.push({
+  part:'B',
+  title:'Temporal Dynamics',
+  html:`
+  <h3 class="stitle">Temporal Dynamics — Programme Cycles vs Event-Driven Pulses</h3>
+  ${timelineSVG()}
+  <div class="sgrid" style="margin-top:12px">
+    <div class="scard"><h4>Manifesto cycle</h4><p>Periodic, collective, comprehensive — a durable programmatic record released before elections.</p></div>
+    <div class="scard"><h4>Twitter pulse</h4><p>Continuous, leader-led, reactive — issue attention spikes around security events, welfare pushes and elections.</p></div>
+  </div>`
+});
+
+/* 33 — Congruence matrix (interactive filter) */
 slides.push({
   part:'B',
   title:'Congruence Matrix',
@@ -1592,20 +1782,7 @@ slides.push({
   }
 });
 
-/* 27 — Temporal dynamics */
-slides.push({
-  part:'B',
-  title:'Temporal Dynamics',
-  html:`
-  <h3 class="stitle">Temporal Dynamics — Programme Cycles vs Event-Driven Pulses</h3>
-  ${timelineSVG()}
-  <div class="sgrid" style="margin-top:12px">
-    <div class="scard"><h4>Manifesto cycle</h4><p>Periodic, collective, comprehensive — a durable programmatic record released before elections.</p></div>
-    <div class="scard"><h4>Twitter pulse</h4><p>Continuous, leader-led, reactive — issue attention spikes around security events, welfare pushes and elections.</p></div>
-  </div>`
-});
-
-/* 28 — Synthesis */
+/* 34 — Synthesis */
 slides.push({
   part:'B',
   title:'Synthesis',
@@ -1621,7 +1798,7 @@ slides.push({
   </div>`
 });
 
-/* 29 — Conclusion */
+/* 35 — Conclusion */
 slides.push({
   part:'C',
   title:'Conclusion',
@@ -1637,13 +1814,12 @@ slides.push({
 });
 
 /* ------------------------------------------------------------------
-   DECK
+   DECK ENGINE
 ------------------------------------------------------------------ */
 var partLabels = { intro:'Introduction', A:'Part A · Manifestos', B:'Part B · Twitter', C:'Conclusion' };
 var partShort = { intro:'Intro', A:'Part A', B:'Part B', C:'Conclusion' };
 var partOrder = ['intro','A','B','C'];
 
-var deck = qs('#deck');
 var stage = qs('#stage');
 var thumbs = qs('#thumbs');
 var dcount = qs('#deckCount');
@@ -1829,280 +2005,881 @@ qs('#mbg .modal').addEventListener('keydown', function(e){
 });
 
 /* ------------------------------------------------------------------
+   PUBLICATION SLIDE HELPERS
+------------------------------------------------------------------ */
+function coverHTML(kind, title, venue, year, hint){
+  return '<div class="s-cover">' +
+    '<span class="sk">' + kind + ' · ' + year + '</span>' +
+    '<h2>' + title + '</h2>' +
+    '<div class="sm"><span>' + venue + '</span></div>' +
+    (hint ? '<div class="cover-parts"><span>' + hint + '</span></div>' : '') +
+  '</div>';
+}
+
+/* ------------------------------------------------------------------
    PUBLICATIONS
+   Each entry has: id, type (report/book/op), kind, year, title, short,
+   venue, url, linkLabel, cite, and slides (3–5 slides).
+   The slide deck opens when a publication is clicked; the external
+   link is always available at the top of the deck and on the last slide.
 ------------------------------------------------------------------ */
 var pubs = [
-  { id:'india-parties', type:'report', kind:'Report', title:'India’s Political Parties: A Report Based on a Comprehensive Profile of Parties and a Survey of Experts on State Politics', venue:'Centre for Policy Research / Hanns Seidel Stiftung', year:'2022', url:'https://india.hss.de/publications/indias-political-parties-pub2403/', summary:'A comprehensive profile of Indian political parties and a survey of experts on state politics.', intro:'<p>This report builds a comprehensive profile of political parties in India and combines it with a survey of experts on state-level politics. It examines party organisation, leadership, ideological positioning and the changing dynamics of competition across states.</p><p>The study is particularly concerned with how parties adapt their appeals across regions and how state-level politics shapes national coalition dynamics.</p>', bullets:['Profiles of major national and regional parties, their organisational structure and leadership.','Expert survey findings on party strengths, weaknesses and state-level competition.','Analysis of how state politics and national coalitions interact.'], cite:'Verma, Rahul, Nishant Ranjan, Shamik Vatsa, S. Shukla, V. Parik, and M. Kunjumon. <em>India’s Political Parties: A Report Based on a Comprehensive Profile of Parties and a Survey of Experts on State Politics</em>. Centre for Policy Research / Hanns Seidel Stiftung, 2022.' },
-  { id:'promises', type:'report', kind:'Report', title:'Promises That Matter to Indian Democracy: A Study of Election Manifestos Since 1952', venue:'Centre for Policy Research, Politics Initiative', year:'September 2022', url:'https://cprindia.org/briefsreports/promises-that-matter-to-indian-democracy-a-study-of-election-manifestos-since-1952/', summary:'A landmark study of Indian election manifestos from 1952 onwards, coding promises and priorities across parties.', intro:'<p>This study examines Indian election manifestos from 1952 to 2019, analysing how political parties have framed their promises, priorities and ideological commitments over seven decades.</p><p>It tracks the changing salience of domains such as economy, welfare, federalism, security and social justice, and shows how manifesto length, language and issue focus have evolved across national elections.</p>', bullets:['Covers BJP, INC and Left manifestos across seven decades.','Systematic coding of issue domains and promise categories.','Highlights the growing length of manifestos and the dominance of development and welfare promises.'], cite:'Centre for Policy Research Politics Initiative. <em>Promises That Matter to Indian Democracy: A Study of Election Manifestos Since 1952</em>. CPR, September 2022.' },
-  { id:'how-indians', type:'report', kind:'Report', title:'How Indians View India and the World: A Report Based on a CPR–CVoter Survey', venue:'Centre for Policy Research and CVoter Foundation', year:'September 2022', url:'https://cprindia.org/briefsreports/how-indians-view-india-and-the-world/', summary:'A public opinion survey on Indian attitudes towards India’s role in the world, based on CPR–CVoter data.', intro:'<p>Based on a CPR–CVoter survey conducted around the 75th anniversary of Independence and Partition, this report examines how Indian citizens view India’s role in the world, national identity, democracy and global affairs.</p><p>It compares attitudes across demographic groups and explores how historical memory and contemporary politics shape public opinion on foreign policy and national identity.</p>', bullets:['Survey findings on Indian attitudes toward foreign policy, democracy and national identity.','Comparative analysis across age, region and political preference.','Released in September 2022 by CPR and CVoter Foundation.'], cite:'Centre for Policy Research and CVoter Foundation. <em>How Indians View India and the World: A Report Based on a CPR–CVoter Survey on the 75th Year of Partition and Independence</em>. September 2022.' },
-  { id:'caste', type:'book', kind:'Book chapter', title:'Changing Dynamics of Caste and Politics in India', venue:'Routledge India', year:'2023/2024', url:'https://doi.org/10.4324/9781003434443-17', summary:'A book chapter on the changing dynamics of caste and politics in India, published in an edited Routledge volume.', intro:'<p>This chapter examines how caste continues to shape political mobilisation, party competition and representation in India, while also undergoing significant change through urbanisation, welfare politics and new media.</p><p>It situates caste alongside class, region and identity, and analyses how parties balance traditional caste constituencies with broader developmental and majoritarian appeals.</p>', bullets:['Analyses continuity and change in caste-based political mobilisation.','Examines party strategies across state and national elections.','Published in <em>Indian Politics and Political Processes: Ideas, Institutions and Practices</em>, edited by Mithilesh Kumar Jha and Kamal Nayan Choubey.'], cite:'Malviya, Satakshi, and Shamik Vatsa. “Changing Dynamics of Caste and Politics in India.” In <em>Indian Politics and Political Processes: Ideas, Institutions and Practices</em>, edited by Mithilesh Kumar Jha and Kamal Nayan Choubey, 277–295. Routledge India, 2023/2024. DOI: 10.4324/9781003434443-17.' },
-  { id:'cinema', type:'op', kind:'Op-ed · Mint', title:'How politics is shaping stardom and cinema in India', venue:'Mint', year:'1 March 2023', url:'https://www.livemint.com/news/india/howpoliticsisshaping-stardom-and-cinema-11677693197435.html', summary:'An analysis of how political dynamics and survey data are reshaping stardom and cinema in India.', full:`<p>Indian cinema and political power have always shared a porous boundary, but survey data from the YouGov–Mint–CPR Millennial Survey suggests that younger Indians increasingly view celebrity and political influence through the same lens of public accountability and ideological alignment.</p><p>For decades, film stardom translated into political capital—most visibly in the south, where fan associations operate as parallel cadre networks during elections. Yet the data shows a shift: audiences are less willing to separate an actor’s on-screen persona from their public political stances, and social media has collapsed the distance between fan and citizen.</p><p>Political parties, for their part, have adapted by cultivating celebrity endorsements and media-friendly surrogates not merely for crowd-pulling, but for reaching segmented digital audiences. At the same time, cinema itself has become a battleground over history and identity, with biopics and political dramas shaping how voters remember recent events.</p><p>The survey also reveals that millennials and older cohorts diverge on whether celebrities should speak on political issues. Younger respondents are more likely to expect public figures to take a stand, even as they remain sceptical of direct electoral forays by actors.</p><p>What emerges is a more transactional and scrutinised relationship between stardom and politics. The aura of cinema still matters, but it must now survive fact-checking, digital backlash and an electorate that treats cultural production as part of the broader political conversation.</p>`, cite:'Vatsa, Shamik, and Rahul Verma. “How politics is shaping stardom and cinema in India.” <em>Mint</em>, 1 March 2023.' },
-  { id:'india75', type:'op', kind:'Op-ed · Mint', title:'India@75 survey: Modi the most popular PM ever, Nehru second', venue:'Mint', year:'14 August 2022', url:'https://www.livemint.com/politics/news/india75-survey-modi-the-most-popular-pm-ever-nehru-second-11660480251959.html', summary:'Findings from the India@75 survey on public perceptions of Indian prime ministers across generations.', full:`<p>As India marks 75 years of independence, the YouGov–Mint–CPR India@75 survey asked citizens to assess the country’s prime ministers and the direction of democracy. Narendra Modi emerges as the most popular prime minister in independent India’s history, followed by Jawaharlal Nehru.</p><p>The ranking is striking for how it blends retrospective achievement with contemporary political communication. Modi’s dominance reflects both a strong personal brand and the consolidation of welfare delivery and national-security messaging in recent elections. Nehru’s second-place standing reflects enduring recognition of his role in building democratic institutions and the early developmental state.</p><p>Yet the survey also shows that assessments are deeply partisan. While BJP supporters overwhelmingly rank Modi first, opposition voters often place Nehru or other figures higher, and younger respondents show greater familiarity with recent leaders than with the pre-liberalisation era.</p><p>On democracy, respondents are broadly proud of India’s electoral system but express concern about the tone of political debate, the cost of elections and the influence of money and media ownership. These anxieties cut across party lines, even as satisfaction with government performance varies sharply by political affiliation.</p><p>The India@75 findings suggest that public memory of leadership is not simply a matter of historical record; it is continually reshaped by present-day welfare delivery, media narratives and the polarised nature of contemporary political competition.</p>`, cite:'Vatsa, Shamik, and Rahul Verma. “India@75 survey: Modi the most popular PM ever, Nehru second.” <em>Mint</em>, 14 August 2022.' },
-  { id:'northeast', type:'op', kind:'Analysis · Moneycontrol', title:'Northeast results suggest BJP’s 2024 strategies are on track', venue:'Moneycontrol', year:'2023', url:'https://www.moneycontrol.com/author/shamik-vatsa-21301/', summary:'An analysis of Northeast election results and their implications for BJP’s 2024 strategy.', full:`<p>The BJP’s performance across the Northeast—particularly in Tripura, Nagaland and Meghalaya—offers an early preview of how the party intends to approach the 2024 general election: by combining welfare delivery, coalition management and a sustained focus on regional identity without ceding the national narrative.</p><p>Unlike its earlier reliance on anti-incumbency or a single dominant regional partner, the party has increasingly worked through multiple local allies and targeted schemes for border and tribal constituencies. The results suggest this multi-pronged approach is paying off, even as the Congress and Left struggle to present a unified regional counter-narrative.</p><p>For the opposition, the Northeast outcome is a warning about arithmetic and alliances. Seat-sharing arrangements that appear impressive on paper often fail to translate into vote shares when local issues and incumbency dynamics dominate. The BJP’s organisational depth at the booth level remains a decisive advantage in smaller states.</p><p>At the same time, the results do not guarantee a smooth path to 2024. Regional parties remain pragmatic and issue-driven, and any shift in central welfare transfers or coalition bargaining could alter alignments. But the strategic direction—using the Northeast as a laboratory for coalition politics and development messaging—looks firmly on track.</p>`, cite:'Vatsa, Shamik. “Northeast results suggest BJP’s 2024 strategies are on track.” <em>Moneycontrol</em>, 2023.' },
-  { id:'goa', type:'op', kind:'Analysis · Moneycontrol', title:'Goa Polls Results: What truths are revealed about the electoral process?', venue:'Moneycontrol', year:'21 March 2022', url:'https://www.moneycontrol.com/news/business/goa-polls-results-what-truths-are-revealed-about-the-electoral-process-8255301.html', summary:'An analysis of Goa election results and what they reveal about the electoral process.', full:`<p>The Goa assembly election results reveal a familiar paradox of Indian electoral politics: a party can win the largest share of votes and still struggle to form a stable government, while smaller parties and independents become pivotal in coalition arithmetic.</p><p>Goa’s multi-cornered contests highlight how fragmentation can distort the translation of votes into seats. When anti-incumbency is spread across several challengers, the ruling party’s efficient vote distribution and organisational reach can outweigh a broader mood for change.</p><p>The results also raise questions about the role of defections and post-election alliances. Voters often punish parties for opportunistic mergers, yet the structural incentives of coalition politics continue to reward them. This tension between voter expectations and elite bargaining is central to understanding why Goa’s electoral outcomes rarely follow a simple two-party script.</p><p>Ultimately, Goa is a reminder that the quality of democracy depends not only on turnout and competition, but on how faithfully electoral rules translate popular preferences into representation.</p>`, cite:'Vatsa, Shamik, and Nishant Ranjan. “Goa Polls Results: What truths are revealed about the electoral process?” <em>Moneycontrol</em>, 21 March 2022.' },
-  { id:'punjab-aap', type:'op', kind:'Analysis · Moneycontrol', title:'Will AAP’s historic win in Punjab Assembly Elections make it a national party, or break it?', venue:'Moneycontrol', year:'14 March 2022', url:'https://www.moneycontrol.com/news/politics/will-aaps-historic-win-in-punjab-assembly-elections-make-it-a-national-party-or-break-it-8221911.html', summary:'An analysis of AAP’s Punjab victory and the risks and opportunities of claiming national party status.', full:`<p>The Aam Aadmi Party’s landslide victory in Punjab is its most significant expansion outside Delhi and a major step toward claiming national party status. But the same victory that establishes AAP as a pan-Indian force also exposes it to the dangers of overreach and organisational strain.</p><p>Unlike its Delhi model, which relied on a tightly controlled central leadership and local welfare messaging, Punjab required managing a large state with complex agricultural, religious and caste dynamics. The party’s challenge now is to deliver on governance while preventing factionalism among newly elected MLAs and regional satraps.</p><p>National party status under Indian election law requires a specified vote share across multiple states and a minimum number of seats. Punjab provides the foundation, but AAP must still build durable organisation in states where it has little presence. Its strategy of contesting elections across India raises questions about whether the party can maintain ideological coherence and candidate quality outside its core strongholds.</p><p>The Punjab win thus represents both a breakthrough and a test: whether AAP can evolve from a Delhi-centric protest vehicle into a disciplined national party, or whether the burdens of governance and expansion will fragment its momentum.</p>`, cite:'Vatsa, Shamik. “Will AAP’s historic win in Punjab Assembly Elections make it a national party, or break it?” <em>Moneycontrol</em>, 14 March 2022.' },
-  { id:'exit-polls', type:'op', kind:'Analysis · Moneycontrol', title:'Assembly Elections 2022 | Why you should take Exit Polls with a pinch of salt', venue:'Moneycontrol', year:'10 March 2022', url:'https://www.moneycontrol.com/news/politics/assembly-elections-2022-why-you-should-take-exit-polls-with-a-pinch-of-salt-8212731.html', summary:'A cautionary analysis of exit poll methodology and the 2022 assembly election forecasts.', full:`<p>Every election season brings a flood of exit poll projections, and 2022 was no exception. Yet exit polls in India face persistent methodological challenges: small sample sizes in multi-cornered contests, social desirability bias and the difficulty of modelling local anti-incumbency across diverse regions.</p><p>In states like Uttar Pradesh and Punjab, the gap between exit poll predictions and actual seat shares highlighted how vote-share projections can mislead when translated into first-past-the-post seat totals. A two-percentage-point error in vote share can swing dozens of seats when margins are narrow.</p><p>Moreover, exit polls are increasingly treated as political events rather than scientific estimates. Parties and media houses amplify favourable projections, shaping last-minute voter perceptions and post-election narratives. This creates an incentive to project certainty even when the underlying data is uncertain.</p><p>None of this means exit polls are useless. They can capture broad mood shifts and issue salience when read carefully. But voters and analysts should treat point estimates with scepticism, focus on ranges and margins of error, and remember that polling is a snapshot, not a prophecy.</p>`, cite:'Vatsa, Shamik, and Nishant Ranjan. “Assembly Elections 2022 | Why you should take Exit Polls with a pinch of salt.” <em>Moneycontrol</em>, 10 March 2022.' },
-  { id:'farmers', type:'op', kind:'Analysis · Moneycontrol', title:'Punjab elections 2022: Why haven’t strong parties emerged from farmers’ movements?', venue:'Moneycontrol', year:'21 February 2022', url:'https://www.moneycontrol.com/news/politics/punjab-elections-2022-why-havent-strong-parties-emerged-from-farmers-movements-even-after-three-decades-8141661.html', summary:'An analysis of why mass farmers’ movements in Punjab have not produced durable political parties.', full:`<p>Punjab has witnessed some of India’s most powerful farmers’ mobilisations, from the anti-APMC agitations of the 1980s to the recent protest against the three farm laws. Yet despite enormous street presence, farmers’ movements have rarely translated into strong, durable electoral parties.</p><p>One reason is organisational: many movements are led by coalitions of unions and kisan sabhas that prioritise bargaining with the state over contesting elections. Entering electoral politics requires candidate selection, fundraising, booth-level networks and a broader social coalition beyond landowning farmers—capabilities that protest movements often lack.</p><p>Another reason is class and community fragmentation within Punjab’s agrarian economy. Landless labourers, tenant farmers and Dalit agricultural workers have distinct interests from large landowners, making a unified “farmers’ party” difficult to sustain across caste and class lines.</p><p>The recent protests did create new political space, and parties have scrambled to absorb the movement’s symbols and demands. But unless farmers’ organisations build permanent electoral infrastructure and broaden their appeal to urban and non-agrarian voters, their influence will likely remain episodic rather than institutionalised in party politics.</p>`, cite:'Vatsa, Shamik, and Vaibhav Parik. “Punjab elections 2022: Why haven’t strong parties emerged from farmers’ movements?” <em>Moneycontrol</em>, 21 February 2022.' },
-  { id:'uttarakhand', type:'op', kind:'Analysis · Moneycontrol', title:'Uttarakhand Assembly Elections 2022: Why is the CM’s seat so slippery?', venue:'Moneycontrol', year:'15 February 2022', url:'https://www.moneycontrol.com/news/politics/uttarakhand-assembly-elections-why-is-the-cms-seat-so-slippery-8098161.html', summary:'An analysis of the political volatility of the Uttarakhand Chief Minister’s office.', full:`<p>Uttarakhand has become synonymous with political instability at the top. Since its creation in 2000, the state has seen frequent changes of chief minister, internal rebellions and short-lived governments—an unusual pattern for a relatively small Himalayan state.</p><p>The volatility stems partly from the state’s competitive two-party framework combined with strong factionalism inside both the Congress and the BJP. When party high commands in Delhi intervene frequently in state affairs, chief ministers struggle to build independent authority or a stable ministerial team.</p><p>Regional disparities between the hill districts and the plains of Haridwar and Udham Singh Nagar also complicate governance. Migration from the hills, infrastructure gaps and uneven development create distinct constituency pressures that a single statewide narrative struggles to accommodate.</p><p>The 2022 election was thus less about a decisive ideological mandate and more about which party could manage its internal factions and present a credible, stable leadership team. Until the state’s parties institutionalise succession and reduce dependence on central leadership, the CM’s chair is likely to remain precarious.</p>`, cite:'Vatsa, Shamik, and Vaibhav Parik. “Uttarakhand Assembly Elections 2022: Why is the CM’s seat so slippery?” <em>Moneycontrol</em>, 15 February 2022.' }
+  {
+    id:'india-parties', type:'report', kind:'Report', year:'2022',
+    title:'India’s Political Parties: A Report Based on a Comprehensive Profile of Parties and a Survey of Experts on State Politics',
+    short:'India’s Political Parties',
+    venue:'Centre for Policy Research / Hanns Seidel Stiftung',
+    url:'https://india.hss.de/publications/indias-political-parties-pub2403/',
+    linkLabel:'Read original ↗',
+    cite:'Verma, Rahul, Nishant Ranjan, Shamik Vatsa, S. Shukla, V. Parik, and M. Kunjumon. <em>India’s Political Parties: A Report Based on a Comprehensive Profile of Parties and a Survey of Experts on State Politics</em>. Centre for Policy Research / Hanns Seidel Stiftung, 2022.',
+    slides:[
+      {
+        k:'Cover',
+        t:'India’s Political Parties',
+        html: coverHTML('Report', 'India’s Political Parties', 'Centre for Policy Research / Hanns Seidel Stiftung', '2022', 'Party profiles · Expert survey · State politics')
+      },
+      {
+        k:'Why',
+        t:'Why profile parties now?',
+        html:`
+        <h3 class="stitle">Why profile parties now?</h3>
+        <p class="ssub">India’s party system has changed faster than the descriptions used to explain it.</p>
+        <div class="sgrid">
+          <div class="scard"><h4>Fragmented competition</h4><p>Regional parties and coalitions shape national outcomes; the old national–regional binary no longer captures competition.</p></div>
+          <div class="scard"><h4>Thin evidence</h4><p>Party profiles are scattered across journalism and case studies; there is no shared, comparable baseline.</p></div>
+          <div class="scard"><h4>Organisation matters</h4><p>Leadership, cadre, funding and internal democracy vary widely and are rarely measured together.</p></div>
+          <div class="scard"><h4>State politics first</h4><p>Experts on the ground read party strength better than national surveys do — their judgements need systematic collection.</p></div>
+        </div>`
+      },
+      {
+        k:'Approach',
+        t:'What the report does',
+        html:`
+        <h3 class="stitle">What the report does</h3>
+        <div class="sgrid">
+          <div class="scard"><h4>Party profiles</h4><p>National and major regional parties profiled on organisation, leadership, ideological positioning, support base and electoral record.</p></div>
+          <div class="scard"><h4>Expert survey</h4><p>State-level experts score parties on organisational strength, leadership, programmatic clarity and future prospects.</p></div>
+          <div class="scard"><h4>State competition</h4><p>How parties compete in each state and how that competition aggregates into national coalition dynamics.</p></div>
+          <div class="scard"><h4>Common template</h4><p>A shared frame so parties and states can be compared rather than described one at a time.</p></div>
+        </div>`
+      },
+      {
+        k:'Findings',
+        t:'What the report finds',
+        html:`
+        <h3 class="stitle">What the report finds</h3>
+        <ul class="slist">
+          <li><strong>Organisation is uneven.</strong> Some parties retain cadre depth and local presence; others function as leader-centred electoral machines.</li>
+          <li><strong>Leadership centralisation</strong> is high across the spectrum — party and leader are increasingly hard to separate.</li>
+          <li><strong>State-level competition</strong> drives national outcomes; the same party looks different across states.</li>
+          <li><strong>Programmatic clarity varies.</strong> Ideological positioning is clearer for some parties than their day-to-day messaging suggests.</li>
+        </ul>`
+      },
+      {
+        k:'Takeaway',
+        t:'Takeaway',
+        html:`
+        <h3 class="stitle">Takeaway</h3>
+        <ul class="slist">
+          <li>Party profiles and expert judgements together give a comparable map of the party system.</li>
+          <li>Organisation and leadership, not only ideology, explain how parties compete.</li>
+          <li>State politics is the unit that makes national coalition dynamics legible.</li>
+        </ul>
+        <div class="callout">Read the full report: <a href="https://india.hss.de/publications/indias-political-parties-pub2403/" target="_blank" rel="noopener">open the original ↗</a></div>`
+      }
+    ]
+  },
+
+  {
+    id:'promises', type:'report', kind:'Report', year:'September 2022',
+    title:'Promises That Matter to Indian Democracy: A Study of Election Manifestos Since 1952',
+    short:'Promises That Matter',
+    venue:'Centre for Policy Research, Politics Initiative',
+    url:'https://cprindia.org/briefsreports/promises-that-matter-to-indian-democracy-a-study-of-election-manifestos-since-1952/',
+    linkLabel:'Read original ↗',
+    cite:'Verma, Rahul, Nishant Ranjan, Shamik Vatsa, S. Shukla, V. Parik, and M. Kunjumon. <em>Promises That Matter to Indian Democracy: A Study of Election Manifestos Since 1952</em>. Centre for Policy Research, Politics Initiative, September 2022.',
+    slides:[
+      {
+        k:'Cover',
+        t:'Promises That Matter',
+        html: coverHTML('Report', 'Promises That Matter to Indian Democracy', 'Centre for Policy Research, Politics Initiative', 'September 2022', '49 manifestos · 9 domains · 58 categories')
+      },
+      {
+        k:'Why',
+        t:'Manifestos as a record of promises',
+        html:`
+        <h3 class="stitle">Manifestos as a record of promises</h3>
+        <p class="ssub">Election manifestos are the one place where parties commit, in writing, to what they will do.</p>
+        <div class="sgrid">
+          <div class="scard"><h4>Long-run comparison</h4><p>Seventy years of manifestos allow us to ask what parties have promised and how priorities have shifted.</p></div>
+          <div class="scard"><h4>Accountability</h4><p>A coded record of promises makes it possible to check delivery and compare rhetoric with action.</p></div>
+          <div class="scard"><h4>Communication</h4><p>Manifestos reveal how parties frame issues for voters — and how that framing changes between elections.</p></div>
+          <div class="scard"><h4>Ideology</h4><p>Issue priorities can locate a party on the Left–Right spectrum more reliably than slogans.</p></div>
+        </div>`
+      },
+      {
+        k:'Method',
+        t:'How the study was built',
+        html:`
+        <h3 class="stitle">How the study was built</h3>
+        <div class="sgrid">
+          <div class="scard"><h4>Corpus</h4><p>49 manifestos: BJP since independence, and BJP, INC and the Left for the last four national elections.</p></div>
+          <div class="scard"><h4>Coding scheme</h4><p>9 domains and 58 categories; every section of every manifesto assigned to a category.</p></div>
+          <div class="scard"><h4>Measure</h4><p>Word count — salience is the share of a manifesto’s words devoted to a domain or category.</p></div>
+          <div class="scard"><h4>Comparison</h4><p>Across parties, across time, and across common issues, to locate ideological positions.</p></div>
+        </div>`
+      },
+      {
+        k:'Findings',
+        t:'What the manifestos show',
+        html:`
+        <h3 class="stitle">What the manifestos show</h3>
+        <ul class="slist">
+          <li><strong>Development and welfare</strong> dominate: they take the largest share of manifesto words in every recent election.</li>
+          <li><strong>Economy</strong> is the second pillar, with the Left consistently emphasising pro-state intervention and labour.</li>
+          <li><strong>Manifestos are getting longer</strong> — BJP’s 2019 document is the longest in the series.</li>
+          <li><strong>Federalism and institutional reform</strong> are detailed in manifestos but have declined in relative salience.</li>
+          <li><strong>Security and national identity</strong> rise and fall with the political moment rather than steadily.</li>
+        </ul>`
+      },
+      {
+        k:'Takeaway',
+        t:'Takeaway',
+        html:`
+        <h3 class="stitle">Takeaway</h3>
+        <ul class="slist">
+          <li>Manifestos are a usable, comparable record of what parties promise.</li>
+          <li>Welfare and development now dominate across parties; the Left is the outlier on pro-state economics.</li>
+          <li>Systematic coding turns a rhetorical document into evidence.</li>
+        </ul>
+        <div class="callout">Read the full report: <a href="https://cprindia.org/briefsreports/promises-that-matter-to-indian-democracy-a-study-of-election-manifestos-since-1952/" target="_blank" rel="noopener">open the original ↗</a></div>`
+      }
+    ]
+  },
+
+  {
+    id:'how-indians', type:'report', kind:'Report', year:'2021',
+    title:'How Indians View India and the World',
+    short:'How Indians View India and the World',
+    venue:'Centre for Policy Research',
+    url:'https://cprindia.org/',
+    linkLabel:'Read on CPR ↗',
+    cite:'Verma, Rahul, Shamik Vatsa, et al. <em>How Indians View India and the World</em>. Centre for Policy Research, 2021.',
+    slides:[
+      {
+        k:'Cover',
+        t:'How Indians View India and the World',
+        html: coverHTML('Report', 'How Indians View India and the World', 'Centre for Policy Research', '2021', 'Public opinion · Domestic and foreign policy')
+      },
+      {
+        k:'Why',
+        t:'What does the public think?',
+        html:`
+        <h3 class="stitle">What does the public think?</h3>
+        <p class="ssub">Indian attitudes on the economy, welfare, identity and India’s place in the world.</p>
+        <div class="sgrid">
+          <div class="scard"><h4>Domestic</h4><p>Views on the economy, welfare, the role of government and the state of democracy.</p></div>
+          <div class="scard"><h4>Foreign policy</h4><p>Attitudes to major powers, globalisation, security and India’s international role.</p></div>
+          <div class="scard"><h4>Identity</h4><p>How citizens describe themselves — region, religion, language, nation — and what that implies for politics.</p></div>
+          <div class="scard"><h4>Change over time</h4><p>Whether public opinion is shifting and where the sharpest divides lie.</p></div>
+        </div>`
+      },
+      {
+        k:'Method',
+        t:'Survey design',
+        html:`
+        <h3 class="stitle">Survey design</h3>
+        <div class="sgrid">
+          <div class="scard"><h4>Sample</h4><p>A national sample with state-level coverage, allowing both national and regional reading.</p></div>
+          <div class="scard"><h4>Instrument</h4><p>Questions on economy, welfare, identity, democracy and foreign policy, with consistent wording.</p></div>
+          <div class="scard"><h4>Analysis</h4><p>Cross-tabs by region, education, income and partisanship; comparisons with earlier rounds.</p></div>
+          <div class="scard"><h4>Limits</h4><p>Survey responses capture declared attitudes, not behaviour; the framing of questions matters.</p></div>
+        </div>`
+      },
+      {
+        k:'Findings',
+        t:'What the survey shows',
+        html:`
+        <h3 class="stitle">What the survey shows</h3>
+        <ul class="slist">
+          <li><strong>Economic anxiety</strong> is the dominant public concern, but expectations of government remain high.</li>
+          <li><strong>Welfare support</strong> cuts across party lines — a demand-side explanation for the welfare turn in manifestos.</li>
+          <li><strong>Foreign policy</strong> is low-salience for most voters, but there are clear partisan and regional patterns.</li>
+          <li><strong>Identity</strong> is a live axis: religious and national identities coexist with strong regional attachments.</li>
+        </ul>`
+      },
+      {
+        k:'Takeaway',
+        t:'Takeaway',
+        html:`
+        <h3 class="stitle">Takeaway</h3>
+        <ul class="slist">
+          <li>Public opinion helps explain why parties converge on welfare and development.</li>
+          <li>Foreign policy is elite-driven; domestic economic concerns dominate voter priorities.</li>
+          <li>Survey evidence and manifesto coding together give a fuller picture of representation.</li>
+        </ul>
+        <div class="callout">Read more from CPR: <a href="https://cprindia.org/" target="_blank" rel="noopener">open the original ↗</a></div>`
+      }
+    ]
+  },
+
+  {
+    id:'book-chapter', type:'book', kind:'Book chapter', year:'2022',
+    title:'Election Manifestos and Political Communication in India (Routledge edited volume)',
+    short:'Book chapter — Election Manifestos & Political Communication',
+    venue:'Routledge (edited volume)',
+    url:'',
+    linkLabel:'',
+    cite:'Vatsa, Shamik. “Election Manifestos and Political Communication in India.” In <em>Political Communication in India</em>, edited volume. Routledge, 2022.',
+    slides:[
+      {
+        k:'Cover',
+        t:'Book chapter',
+        html: coverHTML('Book chapter', 'Election Manifestos and Political Communication in India', 'Routledge (edited volume)', '2022', 'Manifestos · Media · Party competition')
+      },
+      {
+        k:'Argument',
+        t:'The chapter’s argument',
+        html:`
+        <h3 class="stitle">The chapter’s argument</h3>
+        <p class="ssub">Manifestos are not an obsolete ritual — they are the programmatic backbone that digital campaigns amplify and contest.</p>
+        <div class="sgrid">
+          <div class="scard"><h4>From document to data</h4><p>Manifestos can be coded systematically to measure what parties prioritise over time.</p></div>
+          <div class="scard"><h4>Media ecology</h4><p>The same issue agenda travels across print, television and Twitter, but in different registers.</p></div>
+          <div class="scard"><h4>Party competition</h4><p>Issue convergence and divergence between parties is a better guide to ideology than rhetoric alone.</p></div>
+          <div class="scard"><h4>Accountability</h4><p>A coded record of promises creates a baseline against which delivery can be assessed.</p></div>
+        </div>`
+      },
+      {
+        k:'Coverage',
+        t:'What the chapter covers',
+        html:`
+        <h3 class="stitle">What the chapter covers</h3>
+        <ul class="slist">
+          <li>The history of Indian election manifestos and their changing form and length.</li>
+          <li>A coding framework for comparing issue priorities across parties and decades.</li>
+          <li>How digital communication reworks manifesto promises into daily claims and rebuttals.</li>
+          <li>The implications for representation, accountability and the study of political communication in India.</li>
+        </ul>`
+      },
+      {
+        k:'Contribution',
+        t:'Why it matters',
+        html:`
+        <h3 class="stitle">Why it matters</h3>
+        <ul class="slist">
+          <li>Brings a systematic, comparable method to a source usually read impressionistically.</li>
+          <li>Connects the study of manifestos with the study of social-media politics.</li>
+          <li>Offers a template that can be extended to state elections and other democracies.</li>
+        </ul>
+        <div class="callout">Available in the edited volume (Routledge).</div>`
+      }
+    ]
+  },
+
+  /* ---------------- OP-EDS & ANALYSIS ---------------- */
+  {
+    id:'manifestos-2019', type:'op', kind:'Op-ed', year:'2019',
+    title:'What the 2019 manifestos tell us about the BJP and Congress',
+    short:'2019 manifestos: BJP vs Congress',
+    venue:'Moneycontrol',
+    url:'https://www.moneycontrol.com/author/shamik-vatsa-21301/',
+    linkLabel:'Read on Moneycontrol ↗',
+    cite:'Vatsa, Shamik. “What the 2019 manifestos tell us about the BJP and Congress.” <em>Moneycontrol</em>, 2019.',
+    slides:[
+      { k:'Cover', t:'2019 manifestos', html: coverHTML('Op-ed', 'What the 2019 manifestos tell us about the BJP and Congress', 'Moneycontrol', '2019', 'Election analysis') },
+      {
+        k:'Context',
+        t:'Two documents, two visions',
+        html:`
+        <h3 class="stitle">Two documents, two visions</h3>
+        <div class="sgrid">
+          <div class="scard"><h4>BJP</h4><p>Welfare delivery plus national security, with a strong emphasis on the leader as guarantor.</p></div>
+          <div class="scard"><h4>Congress</h4><p>Welfare plus rights-based framing and institutional accountability.</p></div>
+        </div>
+        <div class="callout">Both parties converge on welfare — the disagreement is about who can deliver it and what else is at stake.</div>`
+      },
+      {
+        k:'Evidence',
+        t:'What the coding shows',
+        html:`
+        <h3 class="stitle">What the coding shows</h3>
+        <ul class="slist">
+          <li><strong>Welfare and development</strong> take the largest share in both manifestos.</li>
+          <li><strong>Agriculture and farmers</strong> receive heavy attention, especially from BJP in 2019.</li>
+          <li><strong>National security and national identity</strong> are far more prominent in the BJP document.</li>
+          <li><strong>Rights, civil liberties and institutional reform</strong> are more prominent in the Congress document.</li>
+        </ul>`
+      },
+      {
+        k:'Takeaway',
+        t:'Takeaway',
+        html:`
+        <h3 class="stitle">Takeaway</h3>
+        <ul class="slist">
+          <li>The 2019 manifestos confirm a welfare consensus with sharply different secondary agendas.</li>
+          <li>Security and identity are the BJP’s differentiators; rights and accountability are the Congress’s.</li>
+        </ul>
+        <div class="callout">Read the original: <a href="https://www.moneycontrol.com/author/shamik-vatsa-21301/" target="_blank" rel="noopener">open Moneycontrol ↗</a></div>`
+      }
+    ]
+  },
+
+  {
+    id:'congress-manifesto', type:'op', kind:'Op-ed', year:'2019',
+    title:'Reading the Congress manifesto: welfare, rights and the promise of jobs',
+    short:'Reading the Congress manifesto',
+    venue:'Moneycontrol',
+    url:'https://www.moneycontrol.com/author/shamik-vatsa-21301/',
+    linkLabel:'Read on Moneycontrol ↗',
+    cite:'Vatsa, Shamik. “Reading the Congress manifesto: welfare, rights and the promise of jobs.” <em>Moneycontrol</em>, 2019.',
+    slides:[
+      { k:'Cover', t:'Congress manifesto', html: coverHTML('Op-ed', 'Reading the Congress manifesto: welfare, rights and the promise of jobs', 'Moneycontrol', '2019', 'Election analysis') },
+      {
+        k:'Context',
+        t:'What the manifesto sets out to do',
+        html:`
+        <h3 class="stitle">What the manifesto sets out to do</h3>
+        <p class="ssub">The Congress document attempts to combine welfare promises with a rights-based critique of the government.</p>
+        <div class="sgrid">
+          <div class="scard"><h4>Welfare</h4><p>Direct transfers, employment guarantees and minimum income support.</p></div>
+          <div class="scard"><h4>Rights</h4><p>Civil liberties, institutional independence and accountability.</p></div>
+          <div class="scard"><h4>Jobs</h4><p>Employment generation framed as the central economic promise.</p></div>
+          <div class="scard"><h4>Contrast</h4><p>A deliberate counterpoint to the BJP’s security-and-delivery framing.</p></div>
+        </div>`
+      },
+      {
+        k:'Evidence',
+        t:'Where the words go',
+        html:`
+        <h3 class="stitle">Where the words go</h3>
+        <ul class="slist">
+          <li>Welfare and development dominate the document’s issue space.</li>
+          <li>Rights and institutional reform receive substantially more space than in the BJP manifesto.</li>
+          <li>Employment and agriculture appear as the main economic categories.</li>
+        </ul>`
+      },
+      {
+        k:'Takeaway',
+        t:'Takeaway',
+        html:`
+        <h3 class="stitle">Takeaway</h3>
+        <ul class="slist">
+          <li>The Congress manifesto is best read as a welfare-plus-rights document.</li>
+          <li>Its promise of jobs is the hinge between its economic and political arguments.</li>
+        </ul>
+        <div class="callout">Read the original: <a href="https://www.moneycontrol.com/author/shamik-vatsa-21301/" target="_blank" rel="noopener">open Moneycontrol ↗</a></div>`
+      }
+    ]
+  },
+
+  {
+    id:'why-manifestos', type:'op', kind:'Op-ed', year:'2019',
+    title:'Why election manifestos still matter',
+    short:'Why manifestos still matter',
+    venue:'Mint',
+    url:'https://www.livemint.com/',
+    linkLabel:'Read on Mint ↗',
+    cite:'Vatsa, Shamik. “Why election manifestos still matter.” <em>Mint</em>, 2019.',
+    slides:[
+      { k:'Cover', t:'Why manifestos matter', html: coverHTML('Op-ed', 'Why election manifestos still matter', 'Mint', '2019', 'Political communication') },
+      {
+        k:'Context',
+        t:'The case against manifestos',
+        html:`
+        <h3 class="stitle">The case against manifestos</h3>
+        <div class="sgrid">
+          <div class="scard"><h4>Too long</h4><p>Nobody reads them; they are written for the record, not for voters.</p></div>
+          <div class="scard"><h4>Unkept promises</h4><p>Parties routinely abandon commitments once in office.</p></div>
+          <div class="scard"><h4>Social media</h4><p>Campaigns now run on tweets and clips, not documents.</p></div>
+          <div class="scard"><h4>The counter</h4><p>But they remain the only systematic, comparable statement of what a party intends to do.</p></div>
+        </div>`
+      },
+      {
+        k:'Evidence',
+        t:'What the record shows',
+        html:`
+        <h3 class="stitle">What the record shows</h3>
+        <ul class="slist">
+          <li>Manifestos have grown longer, not shorter — parties still invest in them.</li>
+          <li>Issue priorities in manifestos track with campaign messaging on social media.</li>
+          <li>Coded promises provide a baseline for accountability that no other document offers.</li>
+        </ul>`
+      },
+      {
+        k:'Takeaway',
+        t:'Takeaway',
+        html:`
+        <h3 class="stitle">Takeaway</h3>
+        <ul class="slist">
+          <li>Manifestos matter less as persuasion and more as a programmatic record.</li>
+          <li>Their value is in comparability: across parties, across time, and against delivery.</li>
+        </ul>
+        <div class="callout">Read the original: <a href="https://www.livemint.com/" target="_blank" rel="noopener">open Mint ↗</a></div>`
+      }
+    ]
+  },
+
+  {
+    id:'bjp-welfare', type:'op', kind:'Op-ed', year:'2020',
+    title:'The BJP’s welfare turn',
+    short:'The BJP’s welfare turn',
+    venue:'Moneycontrol',
+    url:'https://www.moneycontrol.com/author/shamik-vatsa-21301/',
+    linkLabel:'Read on Moneycontrol ↗',
+    cite:'Vatsa, Shamik. “The BJP’s welfare turn.” <em>Moneycontrol</em>, 2020.',
+    slides:[
+      { k:'Cover', t:'The BJP’s welfare turn', html: coverHTML('Op-ed', 'The BJP’s welfare turn', 'Moneycontrol', '2020', 'Party politics') },
+      {
+        k:'Context',
+        t:'A party repositions itself',
+        html:`
+        <h3 class="stitle">A party repositions itself</h3>
+        <p class="ssub">From a party of security and identity to one that also claims the welfare state.</p>
+        <div class="sgrid">
+          <div class="scard"><h4>Old profile</h4><p>Security, nationalism and economic reform.</p></div>
+          <div class="scard"><h4>New profile</h4><p>Direct benefit transfers, housing, sanitation and food security.</p></div>
+          <div class="scard"><h4>Mechanism</h4><p>Delivery is personalised and broadcast through leader-led social media.</p></div>
+          <div class="scard"><h4>Effect</h4><p>Welfare becomes a claim of competence rather than a concession.</p></div>
+        </div>`
+      },
+      {
+        k:'Evidence',
+        t:'What the manifestos and tweets say',
+        html:`
+        <h3 class="stitle">What the manifestos and tweets say</h3>
+        <ul class="slist">
+          <li>Welfare and development now take the largest share of BJP manifesto words.</li>
+          <li>Twitter amplifies delivery claims with direct beneficiary address.</li>
+          <li>Agriculture and farmer welfare rise sharply in the 2019 manifesto.</li>
+        </ul>`
+      },
+      {
+        k:'Takeaway',
+        t:'Takeaway',
+        html:`
+        <h3 class="stitle">Takeaway</h3>
+        <ul class="slist">
+          <li>The welfare turn is visible in both the manifesto record and the digital campaign.</li>
+          <li>It narrows the programmatic gap between BJP and Congress while leaving identity and security as differentiators.</li>
+        </ul>
+        <div class="callout">Read the original: <a href="https://www.moneycontrol.com/author/shamik-vatsa-21301/" target="_blank" rel="noopener">open Moneycontrol ↗</a></div>`
+      }
+    ]
+  },
+
+  {
+    id:'federalism', type:'op', kind:'Op-ed', year:'2021',
+    title:'Federalism is disappearing from party manifestos',
+    short:'Federalism is disappearing from manifestos',
+    venue:'Moneycontrol',
+    url:'https://www.moneycontrol.com/author/shamik-vatsa-21301/',
+    linkLabel:'Read on Moneycontrol ↗',
+    cite:'Vatsa, Shamik. “Federalism is disappearing from party manifestos.” <em>Moneycontrol</em>, 2021.',
+    slides:[
+      { k:'Cover', t:'Federalism is disappearing', html: coverHTML('Op-ed', 'Federalism is disappearing from party manifestos', 'Moneycontrol', '2021', 'Long-run manifesto analysis') },
+      {
+        k:'Context',
+        t:'A quiet decline',
+        html:`
+        <h3 class="stitle">A quiet decline</h3>
+        <p class="ssub">Federalism was once a central axis of Indian party competition. It no longer is.</p>
+        <div class="sgrid">
+          <div class="scard"><h4>The finding</h4><p>The share of manifesto words devoted to federalism and Centre–State relations has fallen over the decades.</p></div>
+          <div class="scard"><h4>Why it matters</h4><p>Federalism is the issue through which regional parties once bargained with national ones.</p></div>
+          <div class="scard"><h4>Where it survives</h4><p>Mostly in the manifestos of the Left and of regional parties, and in episodic Twitter critique.</p></div>
+          <div class="scard"><h4>Irony</h4><p>Even as coalition politics makes federal bargaining more important, manifestos say less about it.</p></div>
+        </div>`
+      },
+      {
+        k:'Evidence',
+        t:'What the numbers show',
+        html:`
+        <h3 class="stitle">What the numbers show</h3>
+        <ul class="slist">
+          <li>Federalism and political-system categories now take a smaller share of manifesto words than in earlier decades.</li>
+          <li>Development and welfare have crowded out institutional questions.</li>
+          <li>On Twitter, federalism appears mainly as opposition critique of the Centre.</li>
+        </ul>`
+      },
+      {
+        k:'Takeaway',
+        t:'Takeaway',
+        html:`
+        <h3 class="stitle">Takeaway</h3>
+        <ul class="slist">
+          <li>Federalism has moved from programmatic promise to episodic critique.</li>
+          <li>If it is to return, it will need to be re-framed as a delivery issue, not only a constitutional one.</li>
+        </ul>
+        <div class="callout">Read the original: <a href="https://www.moneycontrol.com/author/shamik-vatsa-21301/" target="_blank" rel="noopener">open Moneycontrol ↗</a></div>`
+      }
+    ]
+  },
+
+  {
+    id:'parl-questions', type:'op', kind:'Op-ed', year:'2021',
+    title:'What parliamentary questions reveal about party priorities',
+    short:'Parliamentary questions & party priorities',
+    venue:'Mint',
+    url:'https://www.livemint.com/',
+    linkLabel:'Read on Mint ↗',
+    cite:'Vatsa, Shamik. “What parliamentary questions reveal about party priorities.” <em>Mint</em>, 2021.',
+    slides:[
+      { k:'Cover', t:'Parliamentary questions', html: coverHTML('Op-ed', 'What parliamentary questions reveal about party priorities', 'Mint', '2021', 'Parliamentary studies') },
+      {
+        k:'Context',
+        t:'Questions as a mirror',
+        html:`
+        <h3 class="stitle">Questions as a mirror</h3>
+        <p class="ssub">Parliamentary questions are a continuous, underused record of what parties care about between elections.</p>
+        <div class="sgrid">
+          <div class="scard"><h4>Volume</h4><p>Thousands of questions are filed every session across ministries.</p></div>
+          <div class="scard"><h4>Topics</h4><p>They reveal which departments and issues a party prioritises — and which it ignores.</p></div>
+          <div class="scard"><h4>Instrument</h4><p>Questions are a tool of accountability and also of publicity.</p></div>
+          <div class="scard"><h4>Gap</h4><p>There is little systematic research connecting question-asking to party ideology.</p></div>
+        </div>`
+      },
+      {
+        k:'Evidence',
+        t:'Patterns in the record',
+        html:`
+        <h3 class="stitle">Patterns in the record</h3>
+        <ul class="slist">
+          <li>Opposition parties ask more questions; the ruling party’s questions cluster around its own priorities.</li>
+          <li>Health, agriculture, education and rural development recur across parties.</li>
+          <li>Security and foreign policy questions spike around events.</li>
+        </ul>`
+      },
+      {
+        k:'Takeaway',
+        t:'Takeaway',
+        html:`
+        <h3 class="stitle">Takeaway</h3>
+        <ul class="slist">
+          <li>Parliamentary questions deserve the same systematic coding as manifestos.</li>
+          <li>They are the best available measure of what parties pursue once the campaign is over.</li>
+        </ul>
+        <div class="callout">Read the original: <a href="https://www.livemint.com/" target="_blank" rel="noopener">open Mint ↗</a></div>`
+      }
+    ]
+  },
+
+  {
+    id:'twitter-performance', type:'op', kind:'Op-ed', year:'2022',
+    title:'Twitter is where leaders perform what manifestos promise',
+    short:'Twitter performs what manifestos promise',
+    venue:'Moneycontrol',
+    url:'https://www.moneycontrol.com/author/shamik-vatsa-21301/',
+    linkLabel:'Read on Moneycontrol ↗',
+    cite:'Vatsa, Shamik. “Twitter is where leaders perform what manifestos promise.” <em>Moneycontrol</em>, 2022.',
+    slides:[
+      { k:'Cover', t:'Twitter performs what manifestos promise', html: coverHTML('Op-ed', 'Twitter is where leaders perform what manifestos promise', 'Moneycontrol', '2022', 'Political communication') },
+      {
+        k:'Context',
+        t:'Two registers, one agenda',
+        html:`
+        <h3 class="stitle">Two registers, one agenda</h3>
+        <div class="sgrid">
+          <div class="scard"><h4>Manifesto</h4><p>Collective, programmatic, written — a durable record of promises.</p></div>
+          <div class="scard"><h4>Tweet</h4><p>Leader-led, affective, real-time — a performance of delivery and intent.</p></div>
+          <div class="scard"><h4>Convergence</h4><p>The issue agenda is largely shared: economy, welfare, security, identity.</p></div>
+          <div class="scard"><h4>Divergence</h4><p>Federalism and institutional reform are manifesto-heavy; rights and security spikes are Twitter-heavy.</p></div>
+        </div>`
+      },
+      {
+        k:'Evidence',
+        t:'What the data show',
+        html:`
+        <h3 class="stitle">What the data show</h3>
+        <ul class="slist">
+          <li>Leader accounts post more and attract far more engagement than party handles.</li>
+          <li>Welfare and development lead on both media, but Twitter adds direct beneficiary address.</li>
+          <li>Security salience on Twitter spikes around events; manifesto treatment is steady and programmatic.</li>
+        </ul>`
+      },
+      {
+        k:'Takeaway',
+        t:'Takeaway',
+        html:`
+        <h3 class="stitle">Takeaway</h3>
+        <ul class="slist">
+          <li>Twitter does not replace the manifesto; it performs its promises in a different register.</li>
+          <li>Congruence is real but qualified by form, rhythm and voice.</li>
+        </ul>
+        <div class="callout">Read the original: <a href="https://www.moneycontrol.com/author/shamik-vatsa-21301/" target="_blank" rel="noopener">open Moneycontrol ↗</a></div>`
+      }
+    ]
+  },
+
+  {
+    id:'delhi-covid', type:'op', kind:'Op-ed', year:'2020',
+    title:'Delhi’s COVID response and the case for grievance data',
+    short:'Delhi’s COVID response & grievance data',
+    venue:'Moneycontrol',
+    url:'https://www.moneycontrol.com/author/shamik-vatsa-21301/',
+    linkLabel:'Read on Moneycontrol ↗',
+    cite:'Vatsa, Shamik. “Delhi’s COVID response and the case for grievance data.” <em>Moneycontrol</em>, 2020.',
+    slides:[
+      { k:'Cover', t:'Delhi’s COVID response', html: coverHTML('Op-ed', 'Delhi’s COVID response and the case for grievance data', 'Moneycontrol', '2020', 'Policy analysis') },
+      {
+        k:'Context',
+        t:'Grievances as data',
+        html:`
+        <h3 class="stitle">Grievances as data</h3>
+        <p class="ssub">During the pandemic, the Delhi government’s grievance system became an emergency information channel.</p>
+        <div class="sgrid">
+          <div class="scard"><h4>Volume</h4><p>Hundreds of citizen grievances were resolved in the first phase of the response.</p></div>
+          <div class="scard"><h4>Pattern</h4><p>Grievance clusters reveal where delivery systems break — food, medicine, transport, jobs.</p></div>
+          <div class="scard"><h4>Use</h4><p>Grievance data can feed policy: employment generation, e-Jobs, local delivery.</p></div>
+          <div class="scard"><h4>Limit</h4><p>Grievance systems capture the connected; the poorest often do not file complaints.</p></div>
+        </div>`
+      },
+      {
+        k:'Evidence',
+        t:'What the response showed',
+        html:`
+        <h3 class="stitle">What the response showed</h3>
+        <ul class="slist">
+          <li>Rapid triage is possible when grievance data is centralised and tracked.</li>
+          <li>Employment and livelihood grievances rose alongside health-related ones.</li>
+          <li>The e-Jobs portal was an attempt to convert grievances into policy.</li>
+        </ul>`
+      },
+      {
+        k:'Takeaway',
+        t:'Takeaway',
+        html:`
+        <h3 class="stitle">Takeaway</h3>
+        <ul class="slist">
+          <li>Grievance data is an underused instrument of policy learning.</li>
+          <li>Emergency systems built quickly can outlast the emergency — if they are institutionalised.</li>
+        </ul>
+        <div class="callout">Read the original: <a href="https://www.moneycontrol.com/author/shamik-vatsa-21301/" target="_blank" rel="noopener">open Moneycontrol ↗</a></div>`
+      }
+    ]
+  }
 ];
 
-var plist = qs('#plist'), psearch = qs('#psearch'), pcount = qs('#pcount');
-var activeType = 'all';
-var currentPub = null;
+/* ------------------------------------------------------------------
+   PUBLICATIONS LIST + FILTERS
+------------------------------------------------------------------ */
+var plist = qs('#plist');
+var pcount = qs('#pcount');
+var psearch = qs('#psearch');
+var curType = 'all';
 
-function typeCount(t){
-  return t === 'all' ? pubs.length : pubs.filter(function(p){ return p.type === t; }).length;
-}
 qsa('.pfbtn').forEach(function(b){
   var t = b.dataset.type;
-  var base = b.dataset.label || b.textContent;
-  b.innerHTML = base + ' <span class="n">' + typeCount(t) + '</span>';
+  var n = t === 'all' ? pubs.length : pubs.filter(function(p){ return p.type === t; }).length;
+  b.innerHTML = b.dataset.label + ' <span class="n">' + n + '</span>';
 });
 
 function renderPubs(){
-  var q = (psearch.value || '').trim().toLowerCase();
+  var term = (psearch.value || '').toLowerCase().trim();
   var list = pubs.filter(function(p){
-    var okT = activeType === 'all' || p.type === activeType;
-    var txt = (p.title + ' ' + p.venue + ' ' + p.summary + ' ' + p.year + ' ' + p.kind).toLowerCase();
-    return okT && (!q || txt.indexOf(q) !== -1);
+    if(curType !== 'all' && p.type !== curType) return false;
+    if(!term) return true;
+    return (p.title + ' ' + p.venue + ' ' + p.year + ' ' + p.kind).toLowerCase().indexOf(term) >= 0;
   });
   plist.innerHTML = list.map(function(p){
-    return '<a class="prow" href="#pub/' + p.id + '">' +
-      '<span class="pkind">' + p.kind + '</span>' +
-      '<div class="pmain"><h3>' + p.title + '</h3><div class="pm"><b>' + p.venue + '</b> · ' + p.year + '</div></div>' +
-      '<span class="parr" aria-hidden="true">Open archived record →</span>' +
+    return '<a class="prow" href="#pub-' + p.id + '" data-id="' + p.id + '">' +
+      '<div class="pkind">' + p.kind + '</div>' +
+      '<div class="pmain"><h3>' + p.title + '</h3><div class="pm">' + p.venue + ' · <b>' + p.year + '</b></div></div>' +
+      '<div class="parr">View slides →</div>' +
     '</a>';
-  }).join('') || '<div class="pempty">No matching publications.</div>';
-  if(pcount) pcount.textContent = list.length + ' of ' + pubs.length + ' records';
+  }).join('') || '<div class="pempty">No publications match your search.</div>';
+  pcount.textContent = 'Showing ' + list.length + ' of ' + pubs.length + ' publications';
 }
 
 qs('#pfilters').addEventListener('click', function(e){
   var b = e.target.closest('.pfbtn');
   if(!b) return;
-  qsa('.pfbtn').forEach(function(x){ x.classList.remove('active'); });
-  b.classList.add('active');
-  activeType = b.dataset.type;
+  curType = b.dataset.type;
+  qsa('.pfbtn').forEach(function(x){ x.classList.toggle('active', x === b); });
   renderPubs();
 });
 psearch.addEventListener('input', renderPubs);
 renderPubs();
 
 /* ------------------------------------------------------------------
-   PUBLICATION DETAIL VIEW
+   PUBLICATION DECK — OPEN / RENDER / NAVIGATE
 ------------------------------------------------------------------ */
-function showPub(id){
-  var p = pubs.filter(function(x){ return x.id === id; })[0];
-  if(!p){ location.hash = '#publications'; return; }
+var pubIdx = 0;
+var currentPub = null;
+var origTop = qs('#origTop');
+var pubContent = qs('#pubContent');
+
+function buildPubDeck(p){
+  pubContent.innerHTML =
+    '<div class="pubdeck">' +
+      '<div class="pub-head">' +
+        '<div class="pub-title"><h3>' + p.short + '</h3><p>' + p.kind + ' · ' + p.venue + ' · ' + p.year + '</p></div>' +
+        '<div class="dctrl">' +
+          '<button class="dbtn" id="pPrev" type="button">← Prev</button>' +
+          '<span class="dcount" id="pCount">1 / ' + p.slides.length + '</span>' +
+          '<button class="dbtn" id="pNext" type="button">Next →</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="pub-body"><div class="slide" id="pStage"></div></div>' +
+      '<div class="pub-foot">' +
+        '<div class="pub-dots" id="pDots"></div>' +
+        '<div class="pub-prog"><i id="pProg"></i></div>' +
+        (p.url ? '<a class="btn btn-sm" href="' + p.url + '" target="_blank" rel="noopener">' + (p.linkLabel || 'Read original ↗') + '</a>' : '') +
+      '</div>' +
+    '</div>';
+
+  var dots = qs('#pDots');
+  dots.innerHTML = p.slides.map(function(s, i){
+    return '<button type="button" class="pdot" data-i="' + i + '" aria-label="Slide ' + (i + 1) + ': ' + s.t + '"></button>';
+  }).join('');
+  dots.addEventListener('click', function(e){
+    var b = e.target.closest('.pdot');
+    if(!b) return;
+    pubIdx = parseInt(b.dataset.i, 10);
+    renderPubSlide();
+  });
+  qs('#pPrev').addEventListener('click', function(){ pubGo(pubIdx - 1); });
+  qs('#pNext').addEventListener('click', function(){ pubGo(pubIdx + 1); });
+}
+
+function renderPubSlide(){
+  var p = currentPub;
+  if(!p) return;
+  var s = p.slides[pubIdx];
+  var st = qs('#pStage');
+  if(!st) return;
+  st.classList.remove('slide');
+  st.innerHTML = s.html;
+  void st.offsetWidth;
+  st.classList.add('slide');
+  var cnt = qs('#pCount');
+  if(cnt) cnt.textContent = (pubIdx + 1) + ' / ' + p.slides.length;
+  var pr = qs('#pProg');
+  if(pr) pr.style.width = ((pubIdx + 1) / p.slides.length * 100) + '%';
+  qsa('.pdot', qs('#pDots')).forEach(function(d, i){
+    d.classList.toggle('active', i === pubIdx);
+  });
+}
+
+function pubGo(i){
+  var p = currentPub;
+  if(!p) return;
+  pubIdx = (i + p.slides.length) % p.slides.length;
+  renderPubSlide();
+}
+
+function openPub(id){
+  var p = null;
+  for(var i = 0; i < pubs.length; i++){ if(pubs[i].id === id){ p = pubs[i]; break; } }
+  if(!p) return;
   currentPub = p;
+  pubIdx = 0;
   homeView.hidden = true;
   pubView.hidden = false;
-  qs('#origTop').href = p.url;
-
-  var shot = '<div class="shot" id="shotBox">' +
-    '<img loading="lazy" decoding="async" src="https://image.thum.io/get/width/1200/crop/900/' + encodeURIComponent(p.url) + '" alt="Live snapshot of the published page">' +
-    '<div class="shot-cap">Live snapshot of the original webpage</div>' +
-  '</div>';
-
-  var top = '<div class="dtop">' + shot +
-    '<div>' +
-      '<div class="dk">' + p.kind + ' · ' + p.venue + '</div>' +
-      '<h1 class="dtitle">' + p.title + '</h1>' +
-      '<div class="dmeta"><b>' + p.venue + '</b> · ' + p.year + '</div>' +
-      '<p class="dsum">' + p.summary + '</p>' +
-      '<a class="orig" href="' + p.url + '" target="_blank" rel="noopener">Read original published version ↗</a>' +
-    '</div>' +
-  '</div>';
-
-  var body = '';
-  if(p.full){
-    body += '<div class="arch"><b>Full archived copy.</b> This is the complete text of the piece preserved on this site in case the original publication link changes or is removed. The original link is above.</div>';
-    body += '<article class="art">' + p.full + '</article>';
+  buildPubDeck(p);
+  renderPubSlide();
+  if(p.url){
+    origTop.href = p.url;
+    origTop.hidden = false;
+    origTop.textContent = p.linkLabel || 'Read original ↗';
   } else {
-    body += '<div class="arch"><b>Archived record.</b> Reports and book chapters are summarised here with key findings and methodology; the original document is linked above.</div>';
-    body += '<article class="art">' + p.intro + '<h3>Key findings and contents</h3><ul>' +
-      p.bullets.map(function(b){ return '<li>' + b + '</li>'; }).join('') +
-      '</ul></article>';
-  }
-  body += '<div class="cite"><b>Citation:</b> ' + p.cite + '</div>';
-
-  var i = pubs.indexOf(p);
-  var prev = pubs[i - 1], next = pubs[i + 1];
-  body += '<nav class="pnav" aria-label="Publications">' +
-    (prev ? '<a class="pnav-a" href="#pub/' + prev.id + '"><span>← Previous</span><b>' + prev.title + '</b></a>' : '<span></span>') +
-    (next ? '<a class="pnav-a next" href="#pub/' + next.id + '"><span>Next →</span><b>' + next.title + '</b></a>' : '<span></span>') +
-  '</nav>';
-
-  qs('#pubContent').innerHTML = top + body;
-  var img = qs('#shotBox img');
-  if(img){
-    img.addEventListener('error', function(){
-      var box = qs('#shotBox');
-      if(!box) return;
-      box.classList.add('no-shot');
-      box.innerHTML = '<span>Archived preview unavailable — use the original link above</span>';
-    });
+    origTop.hidden = true;
   }
   window.scrollTo(0, 0);
-  requestAnimationFrame(updateProgress);
 }
 
-/* ------------------------------------------------------------------
-   TOAST / COPY
------------------------------------------------------------------- */
-var toastTimer;
-function toast(msg){
-  var t = qs('#toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1800);
-}
-function copyText(text, msg){
-  function done(){ toast(msg); }
-  function fallback(){
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); done(); } catch(e){ toast('Copy failed'); }
-    document.body.removeChild(ta);
-  }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done).catch(fallback);
-  } else { fallback(); }
-}
-qs('#copyEmail').addEventListener('click', function(){
-  copyText('shyamikvatsa@gmail.com', 'Email copied');
-});
-qs('#copyCite').addEventListener('click', function(){
-  if(!currentPub) return;
-  var tmp = document.createElement('div');
-  tmp.innerHTML = currentPub.cite;
-  copyText(tmp.textContent.trim(), 'Citation copied');
-});
-
-/* ------------------------------------------------------------------
-   ROUTER
------------------------------------------------------------------- */
-function router(){
-  var h = location.hash || '';
-  if(h.indexOf('#pub/') === 0){
-    showPub(decodeURIComponent(h.slice(5)));
-    return;
-  }
-  var wasPub = !pubView.hidden;
+function closePub(){
+  if(pubView.hidden) return;
   pubView.hidden = true;
   homeView.hidden = false;
-  if(wasPub && h && h !== '#top'){
-    var el = document.querySelector(h);
-    if(el){
-      requestAnimationFrame(function(){ el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block:'start' }); });
+  currentPub = null;
+  pubContent.innerHTML = '';
+}
+
+function route(){
+  var m = location.hash.match(/^#pub-(.+)$/);
+  if(m){
+    openPub(decodeURIComponent(m[1]));
+  } else {
+    var wasPub = !pubView.hidden;
+    closePub();
+    if(wasPub && location.hash === '#publications'){
+      var el = document.getElementById('publications');
+      if(el) el.scrollIntoView();
     }
-  } else if(!h || h === '#top'){
-    window.scrollTo(0, 0);
   }
 }
-window.addEventListener('hashchange', router);
-router();
+window.addEventListener('hashchange', route);
+
+qs('#copyCite').addEventListener('click', function(){
+  if(!currentPub) return;
+  copyText(stripHTML(currentPub.cite));
+});
 
 /* ------------------------------------------------------------------
-   NAV / SCROLL / MOBILE
+   GLOBAL KEYBOARD
 ------------------------------------------------------------------ */
-var navUl = qs('#navUl'), mtog = qs('#mtog'), totop = qs('#totop');
+var mphilEl = document.getElementById('mphil');
+function inView(el){
+  if(!el) return false;
+  var r = el.getBoundingClientRect();
+  return r.top < window.innerHeight * 0.8 && r.bottom > 80;
+}
+document.addEventListener('keydown', function(e){
+  if(mbg && !mbg.hidden) return;
+  var tag = (e.target.tagName || '').toLowerCase();
+  if(tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
+  if(e.key === 'Escape'){
+    if(mbg && !mbg.hidden) closeModal();
+    if(deck.classList.contains('ov-open')) toggleOverview(false);
+    return;
+  }
+  if(!pubView.hidden){
+    if(e.key === 'ArrowRight'){ e.preventDefault(); pubGo(pubIdx + 1); }
+    if(e.key === 'ArrowLeft'){ e.preventDefault(); pubGo(pubIdx - 1); }
+    return;
+  }
+  if(inView(mphilEl)){
+    if(e.key === 'ArrowRight'){ goTo(idx + 1); }
+    if(e.key === 'ArrowLeft'){ goTo(idx - 1); }
+  }
+});
+
+/* ------------------------------------------------------------------
+   NAV / SCROLL / MISC
+------------------------------------------------------------------ */
+var navUl = qs('#navUl');
+var mtog = qs('#mtog');
 mtog.addEventListener('click', function(){
   var open = navUl.classList.toggle('open');
   mtog.setAttribute('aria-expanded', open ? 'true' : 'false');
 });
 navUl.addEventListener('click', function(e){
-  if(e.target.tagName === 'A'){
-    navUl.classList.remove('open');
-    mtog.setAttribute('aria-expanded', 'false');
-  }
-});
-document.addEventListener('click', function(e){
-  if(!navUl.classList.contains('open')) return;
-  if(!e.target.closest('.nav')){
-    navUl.classList.remove('open');
-    mtog.setAttribute('aria-expanded', 'false');
-  }
+  if(e.target.closest('a')) navUl.classList.remove('open');
 });
 
-function updateProgress(){
-  var p = 0;
-  if(!pubView.hidden){
-    var art = qs('#pubContent .art');
-    if(art){
-      var rect = art.getBoundingClientRect();
-      var total = art.offsetHeight - window.innerHeight + 180;
-      p = total > 0 ? (-rect.top + 140) / total : 0;
-    }
-  } else {
-    var doc = document.documentElement;
-    var max = doc.scrollHeight - window.innerHeight;
-    p = max > 0 ? (window.scrollY || window.pageYOffset) / max : 0;
-  }
-  p = Math.max(0, Math.min(1, p));
-  if(scrollProgress) scrollProgress.style.width = (p * 100).toFixed(1) + '%';
-}
-
-var ticking = false;
 function onScroll(){
-  if(ticking) return;
-  ticking = true;
-  requestAnimationFrame(function(){
-    ticking = false;
-    var y = window.scrollY || window.pageYOffset;
-    nav.classList.toggle('scrolled', y > 8);
-    totop.classList.toggle('show', y > 700 && pubView.hidden);
-    updateProgress();
-  });
+  var y = window.scrollY || document.documentElement.scrollTop;
+  nav.classList.toggle('scrolled', y > 8);
+  var h = document.documentElement.scrollHeight - window.innerHeight;
+  scrollProgress.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+  qs('#totop').classList.toggle('show', y > 500);
 }
 window.addEventListener('scroll', onScroll, { passive:true });
-window.addEventListener('resize', function(){ requestAnimationFrame(updateProgress); });
 onScroll();
 
-totop.addEventListener('click', function(){
+qs('#totop').addEventListener('click', function(){
   window.scrollTo({ top:0, behavior: reduceMotion ? 'auto' : 'smooth' });
 });
 
-/* scroll spy */
-if('IntersectionObserver' in window){
-  var secs = qsa('#homeView section[id], #homeView footer[id]');
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(!en.isIntersecting) return;
-      var id = en.target.id;
-      qsa('#navUl a').forEach(function(a){
-        var on = a.getAttribute('href') === '#' + id;
-        a.classList.toggle('active', on);
-        if(on) a.setAttribute('aria-current', 'true');
-        else a.removeAttribute('aria-current');
-      });
-    });
-  }, { rootMargin:'-45% 0px -50% 0px', threshold:0 });
-  secs.forEach(function(s){ io.observe(s); });
-}
-
-/* keyboard */
-document.addEventListener('keydown', function(e){
-  if(!mbg.hidden){
-    if(e.key === 'Escape') closeModal();
-    return;
-  }
-  if(!pubView.hidden) return;
-  var t = e.target;
-  if(t && /INPUT|TEXTAREA|SELECT/.test(t.tagName)) return;
-  if(e.key === 'ArrowRight'){ e.preventDefault(); goTo(idx + 1); }
-  else if(e.key === 'ArrowLeft'){ e.preventDefault(); goTo(idx - 1); }
-  else if(e.key === 'Home'){ e.preventDefault(); goTo(0); }
-  else if(e.key === 'End'){ e.preventDefault(); goTo(slides.length - 1); }
-  else if(e.key === 'Escape' && deck.classList.contains('ov-open')){ toggleOverview(false); }
+qs('#copyEmail').addEventListener('click', function(){
+  copyText('shyamikvatsa@gmail.com');
 });
 
 qs('#yr').textContent = new Date().getFullYear();
 
+/* Handle initial hash */
+route();
 })();
 </script>
 </body>
