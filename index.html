@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shamik Vatsa — Researcher, Policy Analyst</title>
-<meta name="description" content="Shamik Vatsa is a Delhi-based researcher and policy analyst working on parliamentary research, election analysis and public policy.">
+<title>Shamik Vatsa — Research Portfolio | Elections, Parliament & Policy</title>
+<meta name="description" content="Work portfolio of Shamik Vatsa: election manifesto research, parliamentary analysis, policy publications and field coordination.">
 <meta name="theme-color" content="#0A1D30">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,9 +15,15 @@
 :root{
   --ink:#0B1B2B;--navy:#0E2A47;--teal:#1B5A6B;--gold:#C98B3E;
   --paper:#fff;--paper-2:#F6F8FB;--line:#E2E9F0;
-  --muted:#5A6B7B;--body:#3B4A59;--radius:14px;--maxw:1080px;
+  --muted:#5A6B7B;--body:#3B4A59;--radius:14px;--maxw:1120px;
   --font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
   --font-serif:'Newsreader',Georgia,'Times New Roman',serif;
+
+  --c-econ:#4C6EF5;
+  --c-social:#E8595A;
+  --c-fed:#15A27A;
+  --c-free:#8B5CF6;
+  --c-sec:#F2A65A;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -26,10 +32,7 @@ img,svg{display:block}
 a{color:inherit}
 ::selection{background:rgba(201,139,62,.25)}
 
-#siteView[hidden],#writingView[hidden],
-#writingList[hidden],#writingPost[hidden],#writingCompose[hidden]{display:none !important}
-
-#siteView [id]{scroll-margin-top:80px}
+#siteView [id]{scroll-margin-top:82px}
 
 /* ===== scroll progress ===== */
 #progress{
@@ -45,7 +48,7 @@ a{color:inherit}
   transition:background .35s ease,border-color .35s ease,backdrop-filter .35s ease;
 }
 .nav.scrolled{
-  background:rgba(255,255,255,.82);
+  background:rgba(255,255,255,.86);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border-bottom-color:var(--line);
 }
@@ -64,7 +67,7 @@ a{color:inherit}
 .nav-links a{
   position:relative;display:block;text-decoration:none;
   font-size:13px;font-weight:500;padding:8px 10px;border-radius:8px;
-  color:#fff;transition:background .2s ease,color .2s ease;
+  color:#fff;transition:background .2s ease,color .2s ease;white-space:nowrap;
 }
 .nav.scrolled .nav-links a{color:var(--muted)}
 .nav-links a:hover{background:rgba(255,255,255,.12)}
@@ -101,8 +104,8 @@ a{color:inherit}
 .hamburger.open span:nth-child(2){opacity:0}
 .hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 
-/* ===== hero (site) ===== */
-.hero{position:relative;overflow:hidden;background:#0A1D30;color:#fff;padding:152px 24px 108px;isolation:isolate}
+/* ===== hero ===== */
+.hero{position:relative;overflow:hidden;background:#0A1D30;color:#fff;padding:148px 24px 96px;isolation:isolate}
 .hero::after{
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.05;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
@@ -120,309 +123,341 @@ a{color:inherit}
 }
 .hero-copy{min-width:0}
 
-.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-bottom:22px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:20px}
 .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#5FD3A8;box-shadow:0 0 0 4px rgba(95,211,168,.16);animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(95,211,168,.16)}50%{box-shadow:0 0 0 9px rgba(95,211,168,.04)}}
 
-.hero h1{font-family:var(--font-serif);font-weight:500;font-size:clamp(40px,6.2vw,72px);line-height:1.02;letter-spacing:-.015em;margin:0 0 18px}
+.hero h1{font-family:var(--font-serif);font-weight:500;font-size:clamp(40px,6.2vw,72px);line-height:1.02;letter-spacing:-.015em;margin:0 0 16px}
 .hero h1 .grad{background:linear-gradient(100deg,#E9B872 0%,#C98B3E 55%,#E9B872 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#E9B872}
-.hero-role{font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.86);margin:0 0 20px}
+.hero-role{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.86);margin:0 0 18px}
 .hero-role .sep{color:var(--gold);padding:0 4px}
-.hero-text{font-size:16.5px;line-height:1.65;color:rgba(255,255,255,.72);max-width:56ch;margin:0 0 32px}
+.hero-text{font-size:16.5px;line-height:1.65;color:rgba(255,255,255,.74);max-width:58ch;margin:0 0 28px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
 
-/* ===== hero portrait ===== */
-.portrait-col{
-  display:flex;justify-content:flex-end;align-items:center;
-  min-width:0;
+.hero-stats{
+  display:flex;flex-wrap:wrap;gap:18px 28px;margin-top:34px;
+  padding-top:24px;border-top:1px solid rgba(255,255,255,.14);
 }
-.portrait-wrap{
-  position:relative;
-  width:min(100%, 350px);
-  padding:10px;
+.hstat .num{
+  font-family:var(--font-serif);font-size:26px;line-height:1;color:#fff;font-weight:500;
 }
+.hstat .lbl{
+  display:block;margin-top:5px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);
+}
+
+/* portrait */
+.portrait-col{display:flex;justify-content:flex-end;align-items:center;min-width:0}
+.portrait-wrap{position:relative;width:min(100%,350px);padding:10px}
 .portrait-wrap::before{
-  content:"";
-  position:absolute;
-  inset:0 10px 10px 0;
-  border:1px solid rgba(201,139,62,.38);
-  border-radius:18px;
-  transform:translate(10px, 10px);
-  pointer-events:none;
-  transition:transform .5s cubic-bezier(.22,.61,.36,1), border-color .5s ease;
+  content:"";position:absolute;inset:0 10px 10px 0;
+  border:1px solid rgba(201,139,62,.38);border-radius:18px;
+  transform:translate(10px,10px);pointer-events:none;
+  transition:transform .5s cubic-bezier(.22,.61,.36,1),border-color .5s ease;
 }
-.portrait-wrap:hover::before{
-  transform:translate(6px, 6px);
-  border-color:rgba(201,139,62,.65);
-}
-
+.portrait-wrap:hover::before{transform:translate(6px,6px);border-color:rgba(201,139,62,.65)}
 .portrait-frame{
-  position:relative;
-  aspect-ratio:4 / 5;
-  width:100%;
-  overflow:hidden;
-  border-radius:16px;
-  background:#0E2338;
-  border:1px solid rgba(255,255,255,.16);
-  box-shadow:0 34px 64px -34px rgba(0,0,0,.85), 0 0 0 1px rgba(10,29,48,.4) inset;
+  position:relative;aspect-ratio:4/5;width:100%;overflow:hidden;
+  border-radius:16px;background:#0E2338;border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 34px 64px -34px rgba(0,0,0,.85),0 0 0 1px rgba(10,29,48,.4) inset;
 }
-
 .portrait-frame img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:50% 30%;
-  transform:scale(1.15);
-  transform-origin:50% 30%;
+  width:100%;height:100%;object-fit:cover;object-position:50% 30%;
+  transform:scale(1.15);transform-origin:50% 30%;
   filter:contrast(1.04) saturate(.9) brightness(.96);
-  transition:transform .9s cubic-bezier(.22,.61,.36,1), filter .6s ease;
+  transition:transform .9s cubic-bezier(.22,.61,.36,1),filter .6s ease;
 }
-.portrait-wrap:hover .portrait-frame img{
-  transform:scale(1.08);
-  filter:contrast(1.05) saturate(.98) brightness(1.0);
-}
-
+.portrait-wrap:hover .portrait-frame img{transform:scale(1.08);filter:contrast(1.05) saturate(.98) brightness(1)}
 .portrait-frame::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:
-    linear-gradient(180deg, rgba(10,29,48,0.12) 0%, rgba(10,29,48,0) 32%, rgba(10,29,48,0) 58%, rgba(10,29,48,0.72) 100%);
-  pointer-events:none;
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(10,29,48,.12) 0%,rgba(10,29,48,0) 32%,rgba(10,29,48,0) 58%,rgba(10,29,48,.72) 100%);
 }
-
 .portrait-caption{
-  position:absolute;
-  left:14px;right:14px;bottom:12px;
-  z-index:2;
+  position:absolute;left:14px;right:14px;bottom:12px;z-index:2;
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  font-size:11px;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:rgba(255,255,255,.82);
-  pointer-events:none;
+  font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.82);pointer-events:none;
 }
-.portrait-caption .pin{
-  display:inline-flex;align-items:center;gap:6px;
-}
-.portrait-caption .pin i{
-  width:6px;height:6px;border-radius:50%;
-  background:var(--gold);
-  display:inline-block;
-}
-
-.portrait-frame.no-img{
-  display:grid;
-  place-items:center;
-  background:linear-gradient(145deg,#10304B 0%,#1B5A6B 100%);
-}
-.portrait-frame.no-img::before{
-  content:"SV";
-  font-family:var(--font-serif);
-  font-size:56px;
-  letter-spacing:4px;
-  color:rgba(255,255,255,.28);
-}
+.portrait-caption .pin{display:inline-flex;align-items:center;gap:6px}
+.portrait-caption .pin i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+.portrait-frame.no-img{display:grid;place-items:center;background:linear-gradient(145deg,#10304B 0%,#1B5A6B 100%)}
+.portrait-frame.no-img::before{content:"SV";font-family:var(--font-serif);font-size:56px;letter-spacing:4px;color:rgba(255,255,255,.28)}
 .portrait-frame.no-img::after{display:none}
+.portrait-load-btn{
+  display:none;position:absolute;z-index:4;bottom:44px;left:50%;transform:translateX(-50%);
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);color:#fff;
+  font-family:inherit;font-size:11px;font-weight:600;letter-spacing:.03em;padding:6px 12px;border-radius:8px;cursor:pointer;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);white-space:nowrap;
+}
+.portrait-frame.no-img .portrait-load-btn{display:inline-flex}
+.portrait-frame.no-img .portrait-caption{display:none}
 
-.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;width:26px;height:42px;border-radius:14px;border:1.5px solid rgba(255,255,255,.22);display:grid;place-items:center;text-decoration:none}
+.scroll-cue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:2;width:26px;height:42px;border-radius:14px;border:1.5px solid rgba(255,255,255,.22);display:grid;place-items:center;text-decoration:none}
 .scroll-cue span{width:4px;height:8px;border-radius:2px;background:var(--gold);animation:cue 1.9s ease-in-out infinite}
 @keyframes cue{0%,100%{transform:translateY(-5px);opacity:.4}50%{transform:translateY(6px);opacity:1}}
 
 /* ===== sections ===== */
-.section{padding:92px 24px}
+.section{padding:88px 24px}
 .section--alt{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .container{max-width:var(--maxw);margin:0 auto}
-.section-head{max-width:680px;margin-bottom:46px}
+.section-head{max-width:760px;margin-bottom:40px}
 .kicker{display:block;margin-bottom:12px;font-size:11.5px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--gold)}
-.section-head h2{font-family:var(--font-serif);font-weight:500;font-size:clamp(27px,3.5vw,40px);line-height:1.14;letter-spacing:-.012em;margin:0 0 14px}
+.section-head h2{font-family:var(--font-serif);font-weight:500;font-size:clamp(28px,3.5vw,42px);line-height:1.14;letter-spacing:-.012em;margin:0 0 14px}
 .section-head p{color:var(--muted);font-size:15.5px;margin:0}
 
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s cubic-bezier(.22,.61,.36,1),transform .65s cubic-bezier(.22,.61,.36,1)}
 .reveal.is-visible{opacity:1;transform:none}
 
-/* ===== about ===== */
-.about-lead{font-family:var(--font-serif);font-size:clamp(19px,2.3vw,25px);line-height:1.5;font-weight:400;color:var(--ink);margin:0 0 30px;max-width:64ch}
-.about-lead strong{font-weight:600}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.comp-card{display:flex;gap:15px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-.comp-card:hover{transform:translateY(-3px);border-color:#CFDDE9;box-shadow:0 20px 36px -24px rgba(14,42,71,.42)}
-.comp-card .icon-wrap{flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:#EEF4F9;color:var(--teal);display:grid;place-items:center}
-.comp-card h3{font-size:14.5px;font-weight:600;margin:0 0 4px;line-height:1.3}
-.comp-card p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}
+/* ===== dissertation interactive case study ===== */
+.study-card{
+  background:#fff;border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 30px 60px -42px rgba(14,42,71,.45);
+  overflow:hidden;
+}
+.study-header{
+  padding:30px 32px 24px;
+  background:linear-gradient(115deg,#0E2A47 0%,#154465 60%,#1B5A6B 100%);
+  color:#fff;position:relative;overflow:hidden;
+}
+.study-header::after{
+  content:"";position:absolute;top:-120px;right:-60px;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,139,62,.38) 0%,transparent 70%);pointer-events:none;
+}
+.study-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:12px;
+}
+.study-badge span{width:18px;height:1px;background:var(--gold);display:inline-block}
+.study-header h3{
+  font-family:var(--font-serif);font-weight:500;font-size:clamp(22px,3vw,32px);
+  line-height:1.18;margin:0 0 10px;max-width:34ch;
+}
+.study-meta{font-size:13px;color:rgba(255,255,255,.7);display:flex;flex-wrap:wrap;gap:6px 16px}
+.study-meta strong{color:#fff;font-weight:600}
 
-/* ===== timeline ===== */
-.timeline{position:relative;margin:0;padding:0;list-style:none}
-.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--teal) 0%,var(--line) 100%);border-radius:2px}
-.tl-item{position:relative;padding-left:42px;padding-bottom:36px}
-.tl-item:last-child{padding-bottom:0}
-.tl-item::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--teal);box-shadow:0 0 0 4px var(--paper-2);transition:transform .3s ease,border-color .3s ease}
-.section:not(.section--alt) .tl-item::before{box-shadow:0 0 0 4px #fff}
-.tl-item:hover::before{transform:scale(1.18);border-color:var(--gold)}
+.study-tabs{
+  display:flex;gap:2px;overflow-x:auto;padding:8px 14px;
+  background:#fff;border-bottom:1px solid var(--line);
+  scrollbar-width:thin;
+}
+.study-tab{
+  appearance:none;background:none;border:0;cursor:pointer;font-family:inherit;
+  font-size:12.5px;font-weight:600;color:var(--muted);
+  padding:10px 14px;border-radius:9px;white-space:nowrap;
+  transition:background .2s ease,color .2s ease;
+}
+.study-tab:hover{background:var(--paper-2);color:var(--ink)}
+.study-tab.active{background:var(--navy);color:#fff}
 
-.tl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:2px}
-.tl-role{font-size:16px;font-weight:600;margin:0;line-height:1.35}
-.tl-org{font-size:14px;font-weight:600;color:var(--teal)}
-.tl-date{font-size:12.5px;color:var(--muted);letter-spacing:.02em;margin-left:auto;white-space:nowrap}
-.tl-list{margin:12px 0 0;padding:0;list-style:none}
-.tl-list li{position:relative;padding-left:18px;margin-bottom:8px;font-size:14.5px;line-height:1.6;color:var(--body)}
-.tl-list li:last-child{margin-bottom:0}
-.tl-list li::before{content:"";position:absolute;left:2px;top:.63em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
-.badge{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.02em;padding:2px 9px;border-radius:6px;background:rgba(201,139,62,.13);color:#96652A;border:1px solid rgba(201,139,62,.28);white-space:nowrap}
+.study-panel{padding:28px 30px 34px}
+.study-panel[hidden]{display:none}
 
-/* ===== education ===== */
-.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.edu-card{padding:24px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-.edu-card:hover{transform:translateY(-3px);border-color:#CFDDE9;box-shadow:0 20px 36px -24px rgba(14,42,71,.42)}
-.edu-card .cap{color:var(--teal);margin-bottom:14px;opacity:.9}
-.edu-deg{font-family:var(--font-serif);font-size:19px;font-weight:500;line-height:1.3;margin:0 0 6px}
-.edu-sch{font-size:13.5px;font-weight:600;color:var(--teal);margin:0}
-.edu-note{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.5}
-.edu-note em{font-family:var(--font-serif);font-size:13.5px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.kpi{padding:16px 16px 14px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px}
+.kpi .knum{font-family:var(--font-serif);font-size:25px;line-height:1;color:var(--navy)}
+.kpi .klbl{display:block;margin-top:6px;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);line-height:1.35}
+
+.finding-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.finding{
+  padding:18px 18px;border:1px solid var(--line);border-radius:12px;background:#fff;
+}
+.finding h4{margin:0 0 8px;font-size:13.5px;color:var(--navy);font-weight:700}
+.finding p{margin:0;font-size:13.5px;color:var(--body);line-height:1.55}
+.finding ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--body);line-height:1.55}
+.finding li{margin-bottom:5px}
+
+/* stacked trend chart */
+.chart-wrap{
+  position:relative;padding:18px 16px 10px;background:var(--paper-2);
+  border:1px solid var(--line);border-radius:14px;margin-top:6px;
+}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:16px;font-size:11.5px;color:var(--body)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.trend-bars{display:flex;align-items:flex-end;gap:14px;height:230px;padding:0 6px;border-bottom:1px solid #CBD5E1}
+.trend-col{
+  flex:1;display:flex;flex-direction:column;height:100%;cursor:pointer;
+  min-width:44px;border-radius:6px 6px 0 0;overflow:hidden;
+  transition:transform .2s ease,box-shadow .2s ease;
+  position:relative;background:#E2E8F0;
+}
+.trend-col:hover,.trend-col.active{transform:translateY(-4px);box-shadow:0 14px 24px -14px rgba(14,42,71,.45)}
+.trend-seg{width:100%;transition:filter .2s ease}
+.trend-col:hover .trend-seg{filter:brightness(1.06)}
+.trend-years{display:flex;gap:14px;padding:9px 6px 0;font-size:11.5px;color:var(--muted);font-weight:600;text-align:center}
+.trend-years span{flex:1;min-width:44px}
+.trend-detail{
+  margin-top:18px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:12px;
+  font-size:13.5px;color:var(--body);
+}
+.trend-detail strong{color:var(--navy)}
+.trend-detail .td-grid{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:12.5px}
+
+/* segmented party controls */
+.seg-control{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.seg-btn{
+  appearance:none;font-family:inherit;font-size:12.5px;font-weight:600;
+  padding:8px 14px;border-radius:8px;border:1px solid var(--line);
+  background:#fff;color:var(--muted);cursor:pointer;
+  transition:all .2s ease;
+}
+.seg-btn:hover{border-color:#C9DAE7;color:var(--ink)}
+.seg-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+.party-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.party-notes{padding:18px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.party-notes h4{margin:0 0 10px;font-family:var(--font-serif);font-size:19px;color:var(--navy);font-weight:500}
+.party-notes ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--body);line-height:1.6}
+.party-notes li{margin-bottom:7px}
+.party-bars{padding:18px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px}
+.pbar{margin-bottom:12px}
+.pbar:last-child{margin-bottom:0}
+.pbar .pl{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--ink);margin-bottom:5px}
+.pbar .track{height:7px;background:#DDE6EF;border-radius:4px;overflow:hidden}
+.pbar .fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+
+.method-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.code-table{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.code-table th,.code-table td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);color:var(--body)}
+.code-table th{background:var(--paper-2);color:var(--navy);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.code-table tr:last-child td{border-bottom:0}
+.domain-pills{display:flex;flex-wrap:wrap;gap:7px}
+.dpill{font-size:12px;padding:6px 11px;border-radius:7px;background:var(--paper-2);border:1px solid var(--line);color:var(--body)}
+.dpill strong{color:var(--navy)}
+
+/* ===== portfolio projects ===== */
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filter-btn{
+  appearance:none;font-family:inherit;font-size:13px;font-weight:600;
+  padding:9px 15px;border-radius:9px;border:1px solid var(--line);
+  background:#fff;color:var(--muted);cursor:pointer;transition:all .2s ease;
+}
+.filter-btn:hover{border-color:#C9DAE7;color:var(--ink)}
+.filter-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.project-card{
+  display:flex;flex-direction:column;text-align:left;
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:24px 24px 20px;cursor:pointer;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+  position:relative;overflow:hidden;
+}
+.project-card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--gold);opacity:0;transition:opacity .25s ease;
+}
+.project-card:hover{transform:translateY(-4px);border-color:#C9DAE7;box-shadow:0 24px 44px -30px rgba(14,42,71,.5)}
+.project-card:hover::before{opacity:1}
+.pc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.pc-cat{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);background:#EAF2F5;border:1px solid #C7DCE2;padding:3px 9px;border-radius:6px}
+.pc-year{font-size:12px;color:var(--muted)}
+.project-card h3{font-family:var(--font-serif);font-size:21px;font-weight:500;line-height:1.26;margin:0 0 8px;color:var(--ink)}
+.project-card p{margin:0 0 16px;font-size:13.8px;color:var(--muted);line-height:1.55}
+.pc-metrics{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;margin-bottom:14px}
+.pc-metric{font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--paper-2);border:1px solid var(--line);color:var(--body)}
+.pc-open{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--teal)}
 
 /* ===== publications ===== */
-.pub-group{margin-bottom:34px}
-.pub-group:last-child{margin-bottom:0}
-.pub-group h3{font-size:11.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);margin:0 0 14px}
-.pub-item{display:flex;align-items:flex-start;gap:14px;padding:15px 17px;margin-bottom:10px;background:#fff;border:1px solid var(--line);border-radius:12px;text-decoration:none;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
-.pub-item:hover{transform:translateX(4px);border-color:#C9DAE7;box-shadow:0 16px 30px -22px rgba(14,42,71,.45)}
-.pub-item .ext{flex:0 0 auto;color:var(--muted);margin-top:3px;transition:color .22s ease,transform .22s ease}
-.pub-item:hover .ext{color:var(--teal);transform:translate(2px,-2px)}
-.pub-body{min-width:0}
-.pub-title{font-family:var(--font-serif);font-size:16.5px;font-weight:500;line-height:1.35;color:var(--ink);margin:0 0 5px}
+.pub-tools{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:22px}
+.pub-search{
+  flex:1;min-width:220px;max-width:360px;
+  font-family:inherit;font-size:14px;color:var(--ink);
+  background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+.pub-search:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(27,90,107,.12)}
+.pub-count{font-size:12.5px;color:var(--muted)}
+.pub-list{display:grid;gap:12px}
+.pub-item{
+  display:flex;align-items:flex-start;gap:16px;
+  padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:14px;
+  text-decoration:none;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.pub-item:hover{transform:translateX(4px);border-color:#C9DAE7;box-shadow:0 18px 34px -24px rgba(14,42,71,.45)}
+.pub-type{
+  flex:0 0 auto;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:4px 8px;border-radius:6px;margin-top:2px;white-space:nowrap;
+}
+.type-report{background:#EAF2F5;color:#14505D;border:1px solid #C7DCE2}
+.type-book{background:rgba(201,139,62,.14);color:#8A5A16;border:1px solid rgba(201,139,62,.3)}
+.type-op{background:#EEF4FA;color:#2C5A6E;border:1px solid #DCE7EF}
+.pub-body{min-width:0;flex:1}
+.pub-title{font-family:var(--font-serif);font-size:17px;font-weight:500;line-height:1.34;color:var(--ink);margin:0 0 5px}
 .pub-meta{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .pub-meta .venue{color:var(--teal);font-weight:600}
-.pub-meta .tag{font-size:11px;padding:1px 7px;border-radius:5px;background:#F0F4F8;border:1px solid var(--line);color:#6B7A88}
+.pub-ext{flex:0 0 auto;color:var(--muted);margin-top:4px;transition:color .2s ease,transform .2s ease}
+.pub-item:hover .pub-ext{color:var(--teal);transform:translate(2px,-2px)}
 
-/* ===== skills ===== */
-.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px}
-.skill-block h3{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 16px}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{display:inline-block;font-size:13px;font-weight:500;padding:6px 13px;border-radius:8px;background:#F2F5F9;border:1px solid var(--line);color:#1E3346;transition:transform .2s ease,border-color .2s ease,background .2s ease}
-.pill:hover{transform:translateY(-2px);border-color:#C3D8DE;background:#EAF2F5}
+/* ===== toolkit ===== */
+.toolkit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tool-card{padding:20px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.tool-card h4{margin:0 0 10px;font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pill{font-size:12.5px;font-weight:500;padding:5px 11px;border-radius:7px;background:var(--paper-2);border:1px solid var(--line);color:#1E3346}
 .pill--accent{background:#EAF2F5;border-color:#C3D8DE;color:#14505D}
 
-.langs{margin-top:38px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.lang-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
-.lang-name{font-size:14px;font-weight:600}
-.lang-level{font-size:12.5px;color:var(--teal);font-weight:600}
-.bar{height:5px;border-radius:3px;background:#E4EAF1;overflow:hidden}
-.bar > i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--teal),#2E6DA4);transition:width 1.2s cubic-bezier(.22,.61,.36,1)}
-
-/* ===== writing band ===== */
-.writing-band{
-  display:flex;align-items:center;justify-content:space-between;gap:28px;
-  padding:34px 36px;border-radius:18px;text-decoration:none;
-  background:linear-gradient(115deg,#0E2A47 0%,#14425F 55%,#1B5A6B 100%);
-  color:#fff;box-shadow:0 26px 52px -34px rgba(14,42,71,.75);
-  transition:transform .3s ease,box-shadow .3s ease;
-  position:relative;overflow:hidden;cursor:pointer;
+/* ===== modal ===== */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:1100;background:rgba(8,20,34,.72);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;padding:24px;
 }
-.writing-band::before{content:"";position:absolute;top:-120px;right:-60px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(201,139,62,.34) 0%,transparent 70%);pointer-events:none}
-.writing-band:hover{transform:translateY(-4px);box-shadow:0 34px 64px -34px rgba(14,42,71,.8)}
-.wb-copy{position:relative;z-index:1;min-width:0}
-.wb-copy .wb-kicker{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.wb-copy h3{font-family:var(--font-serif);font-size:26px;font-weight:500;margin:0 0 8px;line-height:1.2}
-.wb-copy p{margin:0;font-size:14.5px;color:rgba(255,255,255,.68);max-width:52ch;line-height:1.55}
-.wb-arrow{position:relative;z-index:1;flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);display:grid;place-items:center;color:#fff;transition:background .25s ease,transform .25s ease}
-.writing-band:hover .wb-arrow{background:var(--gold);border-color:var(--gold);transform:translateX(4px)}
+.modal-backdrop[hidden]{display:none !important}
+.modal{
+  width:min(100%,680px);max-height:86vh;overflow-y:auto;
+  background:#fff;border-radius:18px;border:1px solid var(--line);
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.6);
+  position:relative;
+}
+.modal-head{
+  padding:24px 26px 18px;
+  background:linear-gradient(115deg,#0E2A47 0%,#1B5A6B 100%);color:#fff;
+  border-radius:18px 18px 0 0;position:relative;
+}
+.modal-head .pc-cat{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#E9D7BE;margin-bottom:10px;display:inline-block}
+.modal-head h3{font-family:var(--font-serif);font-size:25px;font-weight:500;line-height:1.2;margin:0 0 8px}
+.modal-head .m-meta{font-size:12.5px;color:rgba(255,255,255,.72)}
+.modal-close{
+  position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;
+  font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;
+}
+.modal-body{padding:22px 26px 26px}
+.modal-body h4{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.modal-body p{margin:0 0 16px;font-size:14.5px;color:var(--body);line-height:1.62}
+.modal-body ul{margin:0 0 18px;padding-left:20px;font-size:14px;color:var(--body);line-height:1.6}
+.modal-body li{margin-bottom:6px}
+.modal-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
 
 /* ===== contact ===== */
-.contact{position:relative;overflow:hidden;background:#0A1D30;color:#fff;padding:96px 24px 44px}
+.contact{position:relative;overflow:hidden;background:#0A1D30;color:#fff;padding:88px 24px 44px}
 .contact::before{content:"";position:absolute;top:-160px;left:50%;transform:translateX(-50%);width:760px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(27,90,107,.55) 0%,transparent 70%);filter:blur(40px);pointer-events:none}
 .contact-inner{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;text-align:center}
 .contact .kicker{color:var(--gold)}
 .contact h2{font-family:var(--font-serif);font-weight:500;font-size:clamp(30px,4.4vw,50px);line-height:1.1;letter-spacing:-.015em;margin:0 0 18px}
-.contact p.lede{color:rgba(255,255,255,.66);max-width:50ch;margin:0 auto 34px;font-size:16px}
-.contact-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:46px}
-.contact-lines{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;padding-top:34px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;color:rgba(255,255,255,.72)}
+.contact p.lede{color:rgba(255,255,255,.68);max-width:52ch;margin:0 auto 32px;font-size:16px}
+.contact-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:40px}
+.contact-lines{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;padding-top:30px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;color:rgba(255,255,255,.72)}
 .contact-lines a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:inherit;transition:color .2s ease}
 .contact-lines a:hover{color:#fff}
 .contact-lines .icon-wrap{color:var(--gold)}
-.footer-bar{position:relative;z-index:1;max-width:var(--maxw);margin:38px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:rgba(255,255,255,.42);letter-spacing:.02em}
-
-/* ===== writing view ===== */
-.page-hero{position:relative;overflow:hidden;background:#0A1D30;color:#fff;padding:150px 24px 78px;isolation:isolate}
-.page-hero::before{content:"";position:absolute;top:-160px;left:50%;transform:translateX(-50%);width:820px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(27,90,107,.6) 0%,transparent 70%);filter:blur(50px);pointer-events:none;z-index:0}
-.page-hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>")}
-.hero-inner{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto}
-.page-hero .kicker{color:var(--gold)}
-.page-hero h1{font-family:var(--font-serif);font-weight:500;font-size:clamp(34px,5.4vw,58px);line-height:1.06;letter-spacing:-.015em;margin:0 0 18px;max-width:20ch}
-.page-hero p{color:rgba(255,255,255,.68);font-size:16.5px;max-width:56ch;margin:0 0 30px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
-
-.wrap{max-width:var(--maxw);margin:0 auto;padding:70px 24px 90px}
-
-.post-list{display:grid;gap:16px}
-.post-card{display:block;text-decoration:none;padding:26px 28px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-.post-card:hover{transform:translateY(-3px);border-color:#C9DAE7;box-shadow:0 22px 40px -28px rgba(14,42,71,.5)}
-.post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px;font-size:12px;color:var(--muted)}
-.post-tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:6px;background:#EEF4F9;border:1px solid #DCE7EF;color:#2C5A6E}
-.tag--draft{background:rgba(201,139,62,.13);border-color:rgba(201,139,62,.3);color:#96652A}
-.post-title{font-family:var(--font-serif);font-size:24px;font-weight:500;line-height:1.25;letter-spacing:-.008em;margin:0 0 10px;color:var(--ink)}
-.post-excerpt{font-size:14.5px;line-height:1.6;color:var(--muted);margin:0}
-.post-foot{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:12.5px;font-weight:600;color:var(--teal)}
-.post-foot svg{transition:transform .22s ease}
-.post-card:hover .post-foot svg{transform:translateX(3px)}
-
-.empty{text-align:center;padding:70px 28px;background:var(--paper-2);border:1px dashed #CFDDE9;border-radius:18px}
-.empty-icon{width:58px;height:58px;border-radius:16px;margin:0 auto 20px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--teal)}
-.empty h3{font-family:var(--font-serif);font-size:24px;font-weight:500;margin:0 0 10px}
-.empty p{color:var(--muted);font-size:14.5px;max-width:44ch;margin:0 auto 24px;line-height:1.6}
-
-.article{max-width:720px;margin:0 auto}
-.back-link{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);text-decoration:none;margin-bottom:34px;transition:color .2s ease,gap .2s ease}
-.back-link:hover{color:var(--teal);gap:11px}
-.article-head{margin-bottom:38px;padding-bottom:30px;border-bottom:1px solid var(--line)}
-.article-head h1{font-family:var(--font-serif);font-weight:500;font-size:clamp(30px,4.6vw,46px);line-height:1.12;letter-spacing:-.014em;margin:0 0 18px}
-.article-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:13px;color:var(--muted)}
-.article-body{font-size:17px;line-height:1.72;color:#243444}
-.article-body p{margin:0 0 22px}
-.article-body h2{font-family:var(--font-serif);font-size:28px;font-weight:500;line-height:1.24;letter-spacing:-.01em;margin:38px 0 16px;color:var(--ink)}
-.article-body h3{font-family:var(--font-serif);font-size:22px;font-weight:500;line-height:1.3;margin:32px 0 13px;color:var(--ink)}
-.article-body blockquote{margin:28px 0;padding:4px 0 4px 22px;border-left:3px solid var(--gold);font-family:var(--font-serif);font-size:20px;line-height:1.5;color:#1F3040}
-.article-body ul{margin:0 0 22px;padding-left:22px}
-.article-body li{margin-bottom:9px;padding-left:4px}
-.article-body a{color:var(--teal);text-decoration:underline;text-decoration-color:#B9CFE3;text-underline-offset:2px}
-.article-body em{font-style:italic}
-.article-body strong{font-weight:600;color:var(--ink)}
-.article-actions{margin-top:46px;padding-top:26px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px}
-
-.compose{max-width:820px;margin:0 auto}
-.compose-head{margin-bottom:30px}
-.compose-head h1{font-family:var(--font-serif);font-size:clamp(28px,4vw,40px);font-weight:500;line-height:1.14;margin:0 0 12px}
-.compose-head p{color:var(--muted);font-size:14.5px;margin:0;line-height:1.6}
-.field{margin-bottom:18px}
-.field label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.field input,.field textarea{width:100%;font-family:inherit;font-size:14.5px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;line-height:1.55;transition:border-color .2s ease,box-shadow .2s ease}
-.field textarea{resize:vertical;min-height:220px;line-height:1.65}
-.field input:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(27,90,107,.12)}
-.field-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.field .hint{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.5}
-.check{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--body);cursor:pointer}
-.check input{width:16px;height:16px;accent-color:var(--teal);cursor:pointer}
-.compose-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
-.compose-note{margin-top:22px;padding:16px 18px;border-radius:12px;background:var(--paper-2);border:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.6}
-.compose-note strong{color:var(--ink)}
-.compose-note code{background:#fff;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12.5px}
-
-.writing-footer{border-top:1px solid rgba(255,255,255,.1);background:#0A1D30;color:rgba(255,255,255,.42);padding:26px 24px}
-.writing-footer-inner{max-width:var(--maxw);margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.02em}
-.writing-footer a{text-decoration:none;color:inherit;transition:color .2s ease}
-.writing-footer a:hover{color:#fff}
+.footer-bar{position:relative;z-index:1;max-width:var(--maxw);margin:34px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:rgba(255,255,255,.42);letter-spacing:.02em}
 
 .icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .icon-wrap .icon{width:19px;height:19px}
 
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--navy);color:#fff;font-size:13.5px;font-weight:500;padding:13px 20px;border-radius:10px;box-shadow:0 20px 40px -18px rgba(14,42,71,.8);opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;z-index:1200}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-
-@media (max-width:1000px){.nav-links a{padding:8px 8px;font-size:12.5px}}
+@media (max-width:1020px){
+  .nav-links a{padding:8px 7px;font-size:12px}
+  .party-panel,.method-grid{grid-template-columns:1fr}
+}
 @media (max-width:960px){
-  .hero-grid{grid-template-columns:1fr;gap:38px}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
   .portrait-col{justify-content:flex-start}
-  .portrait-wrap{width:min(100%, 310px)}
+  .portrait-wrap{width:min(100%,310px)}
+  .kpi-row{grid-template-columns:repeat(2,1fr)}
+  .finding-grid,.project-grid{grid-template-columns:1fr}
+  .toolkit-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:900px){
   .nav-links{display:none;position:absolute;top:calc(100% + 8px);left:14px;right:14px;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 24px 48px -24px rgba(14,42,71,.45)}
@@ -432,42 +467,26 @@ a{color:inherit}
   .nav-links a.active::after{left:14px;right:auto;width:16px;bottom:6px}
   .hamburger{display:flex}
   .nav-cta{display:none}
-  .about-grid,.edu-grid,.skills-grid,.langs{grid-template-columns:1fr}
-  .section{padding:70px 24px}
-  .hero,.page-hero{padding:128px 24px 96px}
+  .section{padding:68px 24px}
+  .hero{padding:126px 24px 86px}
   .scroll-cue{display:none}
-  .wrap{padding:52px 24px 70px}
-  .field-row{grid-template-columns:1fr}
 }
-@media (max-width:560px){
+@media (max-width:600px){
   .hero h1{font-size:38px}
-  .tl-date{margin-left:0}
-  .tl-item{padding-left:34px}
-  .writing-band{flex-direction:column;align-items:flex-start;padding:26px 24px;gap:20px}
-  .wb-copy h3{font-size:22px}
-  .contact{padding:74px 24px 38px}
-  .post-card{padding:22px 20px}
-  .post-title{font-size:21px}
-  .article-body{font-size:16px}
-  .portrait-wrap{width:min(100%, 280px)}
+  .study-panel{padding:20px 18px 24px}
+  .study-header{padding:22px 20px 18px}
+  .kpi-row{grid-template-columns:1fr 1fr}
+  .toolkit-grid{grid-template-columns:1fr}
+  .trend-bars{height:190px;gap:8px}
+  .trend-years{gap:8px;font-size:10px}
+  .contact{padding:70px 24px 36px}
+  .portrait-wrap{width:min(100%,270px)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .blob,.scroll-cue span,.eyebrow .dot{animation:none}
   .reveal{opacity:1;transform:none;transition:none}
   *{transition-duration:.01ms!important}
-}
-@media print{
-  .nav,#progress,.scroll-cue,.hamburger,.hero .blob,.contact::before,.writing-band,.portrait-col,#writingView{display:none!important}
-  body{background:#fff}
-  .hero,.contact{background:#fff!important;color:#000!important;padding:0 0 24px!important}
-  .hero h1,.hero-role,.hero-text,.contact h2,.contact p.lede,.contact-lines,.footer-bar{color:#000!important}
-  .hero h1 .grad{-webkit-text-fill-color:#000!important;color:#000!important}
-  .btn{display:none!important}
-  .section{padding:20px 0!important;break-inside:avoid}
-  .section--alt{background:#fff!important;border:0!important}
-  .reveal{opacity:1!important;transform:none!important}
-  a{text-decoration:none}
 }
 </style>
 </head>
@@ -476,29 +495,19 @@ a{color:inherit}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 7l9 6 9-6M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1z"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.6a2 2 0 01-.5 2.1L8 9.6a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.8.3 1.7.5 2.6.6a2 2 0 011.7 2z"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 10-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol>
-    <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M3 8h18v11a1 1 0 01-1 1H4a1 1 0 01-1-1V8zM9 8V6a2 2 0 012-2h2a2 2 0 012 2v2"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 20v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 20v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></symbol>
-    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4M16 2v4M3 9h18M5 5h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z"/></symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-8 8H8l-5 3v-6.5A8 8 0 0113 4a8 8 0 018 8z"/></symbol>
     <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16V9M13 16V5M18 16v-4"/></symbol>
-    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></symbol>
-    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 9L12 4 2 9l10 5 10-5zM6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></symbol>
-    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="10" r="5"/><path d="M8.2 13.9L7 22l5-3 5 3-1.2-8.1"/></symbol>
-    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 01-1-1v-6a1 1 0 011-1h16a1 1 0 011 1v6a1 1 0 01-1 1h-2M8 14h8v7H8z"/></symbol>
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v18H6a2 2 0 01-2-2V5zM19 17H6a2 2 0 00-2 2"/></symbol>
-    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2M19 6l-1 14a1 1 0 01-1 1H7a1 1 0 01-1-1L5 6"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a1 1 0 01-1 1H4a1 1 0 01-1-1v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 20v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 20v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></symbol>
   </defs>
 </svg>
 
 <div id="progress"></div>
 
-<!-- ============ NAV (shared) ============ -->
+<!-- ============ NAV ============ -->
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a class="brand" href="#top">
@@ -508,18 +517,17 @@ a{color:inherit}
 
     <nav aria-label="Primary">
       <ul class="nav-links" id="navLinks">
-        <li><a href="#about" data-site-link>About</a></li>
-        <li><a href="#research" data-site-link>Research</a></li>
-        <li><a href="#teaching" data-site-link>Teaching</a></li>
-        <li><a href="#education" data-site-link>Education</a></li>
-        <li><a href="#publications" data-site-link>Publications</a></li>
-        <li><a href="#skills" data-site-link>Skills</a></li>
-        <li><a href="#writing" data-writing-link>Writing</a></li>
+        <li><a href="#about">Overview</a></li>
+        <li><a href="#dissertation">MPhil Study</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#toolkit">Toolkit</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
 
     <div class="nav-actions">
-      <a class="btn btn-primary nav-cta" href="#contact" data-site-link>Get in touch</a>
+      <a class="btn btn-primary nav-cta btn-sm" href="#publications">View Publications</a>
       <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
@@ -527,9 +535,6 @@ a{color:inherit}
   </div>
 </header>
 
-<!-- ============================================================
-     SITE VIEW (main CV)
-     ============================================================ -->
 <div id="siteView">
 
   <!-- ============ HERO ============ -->
@@ -540,462 +545,336 @@ a{color:inherit}
 
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow"><span class="dot"></span> Delhi, India</span>
-
+        <span class="eyebrow"><span class="dot"></span> Work Portfolio · Delhi, India</span>
         <h1>Shamik <span class="grad">Vatsa</span></h1>
-
         <p class="hero-role">
-          Researcher <span class="sep">·</span> Policy Analyst <span class="sep">·</span> Project Coordinator
+          Policy Research <span class="sep">·</span> Election Analysis <span class="sep">·</span> Programme Coordination
         </p>
-
         <p class="hero-text">
-          I work on parliamentary research, election analysis and public policy — and on the
-          coordination that keeps it all on deadline. Experience across the Centre for Policy
-          Research, the University of Oxford, the Government of Delhi and Parliament.
+          I study how political parties communicate, how parliaments work and how public
+          programmes deliver on the ground. This portfolio brings together my published
+          research, the MPhil dissertation on election manifestos and Twitter data, field
+          studies, and policy writing.
         </p>
-
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#research" data-site-link>
-            Research
+          <a class="btn btn-primary" href="#dissertation">
+            Explore MPhil Study
             <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
-          <a class="btn btn-ghost" href="#writing" data-writing-link>
-            <svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg>
-            Read my writing
+          <a class="btn btn-ghost" href="#publications">
+            <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+            Published Work
           </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><span class="num">49</span><span class="lbl">Manifestos coded</span></div>
+          <div class="hstat"><span class="num">9 / 58</span><span class="lbl">Domains / Categories</span></div>
+          <div class="hstat"><span class="num">200+</span><span class="lbl">Field interviews</span></div>
+          <div class="hstat"><span class="num">12</span><span class="lbl">Published works</span></div>
         </div>
       </div>
 
-      <!-- Editorial portrait -->
       <div class="portrait-col reveal">
         <div class="portrait-wrap">
           <div class="portrait-frame" id="portraitFrame">
-            <img
-              src="portrait.jpeg"
-              alt="Shamik Vatsa"
-              loading="eager"
-              onerror="if(this.dataset.fallback!=='1'){this.dataset.fallback='1';this.src='portrait.jpg';}else{this.style.display='none';document.getElementById('portraitFrame').classList.add('no-img');}"
-            >
+            <img id="portraitImg" src="portrait.jpeg" alt="Shamik Vatsa" loading="eager">
+            <button type="button" class="portrait-load-btn" id="portraitLoadBtn">Choose portrait.jpeg</button>
             <div class="portrait-caption">
               <span class="pin"><i></i> Delhi, India</span>
               <span>Shamik Vatsa</span>
             </div>
           </div>
         </div>
+        <input type="file" id="portraitPicker" accept="image/jpeg,image/png,image/webp" style="display:none">
       </div>
     </div>
 
-    <a class="scroll-cue" href="#about" data-site-link aria-label="Scroll to about">
+    <a class="scroll-cue" href="#about" aria-label="Scroll to overview">
       <span></span>
     </a>
   </section>
 
-  <!-- ============ ABOUT ============ -->
+  <!-- ============ OVERVIEW ============ -->
   <section class="section" id="about">
     <div class="container">
       <div class="section-head reveal">
-        <span class="kicker">About</span>
-        <h2>Research, policy, and the coordination behind both.</h2>
-        <p>What I do, and what I'm good at.</p>
+        <span class="kicker">Portfolio Overview</span>
+        <h2>Research that connects manifestos, parliaments and public delivery.</h2>
+        <p>
+          My work sits at the intersection of political communication, legislative research and
+          operational coordination. Below is the research, the published output, and the
+          projects I have helped run.
+        </p>
       </div>
 
-      <p class="about-lead reveal">
-        Researcher and policy analyst with an <strong>MPhil in Political Science</strong> and an
-        <strong>MA in International Relations</strong>. Work spans parliamentary research, election
-        analysis, public policy and programme delivery — alongside substantial team and project
-        coordination: managing research teams, budgets and funding, and large groups of students.
-        Comfortable in high-pressure operational environments, working with confidential material,
-        and coordinating multiple stakeholders across institutions. Fluent in English and Hindi,
-        with strong drafting and analytical writing skills.
-      </p>
+      <div class="finding-grid">
+        <div class="finding reveal">
+          <h4>Research & analysis</h4>
+          <p>Election manifestos, parliamentary questions and speeches, public opinion surveys, and political party positioning across domains such as economy, federalism, security and social fabric.</p>
+        </div>
+        <div class="finding reveal">
+          <h4>Programme coordination</h4>
+          <p>Managing research teams, budgets and funding workflows; scheduling field studies and interviews; tracking deliverables; drafting briefings and following up with stakeholders and partners.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <div class="about-grid">
-        <div class="comp-card reveal">
-          <div class="icon-wrap"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg></div>
-          <div>
-            <h3>Project coordination</h3>
-            <p>Workstreams, task and deadline tracking, contributor follow-up.</p>
+  <!-- ============ MPHIL DISSERTATION INTERACTIVE STUDY ============ -->
+  <section class="section section--alt" id="dissertation">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Featured Research · Interactive Case Study</span>
+        <h2>MPhil Dissertation: Political Communication &amp; Election Manifestos</h2>
+        <p>
+          An interactive walkthrough of my MPhil dissertation — built from the presentation deck.
+          Click through the tabs to inspect the hypothesis, coding method, topic trends and
+          party-wise findings.
+        </p>
+      </div>
+
+      <div class="study-card reveal">
+        <div class="study-header">
+          <span class="study-badge"><span></span> MPhil Dissertation · University of Delhi · 2021–2023</span>
+          <h3>Understanding Political Communication of the 21st Century India: A Case Study of Election Manifestos and Twitter Data</h3>
+          <div class="study-meta">
+            <span><strong>Supervisor:</strong> Prof. Sangit Kumar Ragi</span>
+            <span><strong>Researcher:</strong> Shamik Vatsa</span>
+            <span><strong>Scope:</strong> 1951–2019 · BJP, INC, Left</span>
           </div>
         </div>
-        <div class="comp-card reveal">
-          <div class="icon-wrap"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></div>
-          <div>
-            <h3>Team and budget management</h3>
-            <p>Research teams, interns, funding workflows and reporting.</p>
+
+        <div class="study-tabs" role="tablist" aria-label="MPhil dissertation sections">
+          <button class="study-tab active" role="tab" aria-selected="true" data-tab="overview">Hypothesis &amp; Framework</button>
+          <button class="study-tab" role="tab" aria-selected="false" data-tab="methodology">Coding Method</button>
+          <button class="study-tab" role="tab" aria-selected="false" data-tab="trends">Topic Trends 1951–2019</button>
+          <button class="study-tab" role="tab" aria-selected="false" data-tab="economy">Economy</button>
+          <button class="study-tab" role="tab" aria-selected="false" data-tab="security">Security &amp; External</button>
+          <button class="study-tab" role="tab" aria-selected="false" data-tab="society">Freedom &amp; Social Fabric</button>
+        </div>
+
+        <!-- TAB 1: OVERVIEW -->
+        <div class="study-panel" id="tab-overview" role="tabpanel">
+          <div class="kpi-row">
+            <div class="kpi"><span class="knum">49</span><span class="klbl">Manifestos coded</span></div>
+            <div class="kpi"><span class="knum">9</span><span class="klbl">Pre-defined domains</span></div>
+            <div class="kpi"><span class="knum">58</span><span class="klbl">Coding categories</span></div>
+            <div class="kpi"><span class="knum">1951–2019</span><span class="klbl">Time period</span></div>
+          </div>
+
+          <div class="finding-grid">
+            <div class="finding">
+              <h4>Core hypothesis</h4>
+              <p>Both Twitter and election manifestos are means for political parties to communicate political messages — and therefore they should exhibit congruence in the issues and priorities they emphasise.</p>
+              <p style="margin-top:8px"><strong>Research questions:</strong> Which issues matter to parties and leaders? How do priorities shift over time? For manifestos specifically: how do parties compare across years and over common issues, and how can a party's ideology be located on the Left–Right spectrum?</p>
+            </div>
+            <div class="finding">
+              <h4>Theoretical foundation</h4>
+              <ul>
+                <li><strong>Lasswell (1930)</strong>, <em>Psychopathology and Politics</em> — political communication as crafted persuasion and propaganda.</li>
+                <li><strong>Kaid (2004)</strong>, <em>Handbook of Political Communication Research</em> — agenda-setting, media effects and mediatisation.</li>
+                <li><strong>Lord, Ross &amp; Lepper (1979)</strong> — exposure to mixed evidence strengthens prior beliefs; attitude polarisation.</li>
+                <li><strong>Chhibber &amp; Verma (2018)</strong>, <em>Ideology and Identity</em> — changing party systems of India.</li>
+                <li><strong>Pal, Chandra &amp; Vydiswaran (2016)</strong> — Twitter and the rebranding of Narendra Modi.</li>
+              </ul>
+            </div>
           </div>
         </div>
-        <div class="comp-card reveal">
-          <div class="icon-wrap"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></div>
-          <div>
-            <h3>Scheduling and administration</h3>
-            <p>Meetings, interviews, field logistics, records and documentation.</p>
+
+        <!-- TAB 2: METHODOLOGY -->
+        <div class="study-panel" id="tab-methodology" role="tabpanel" hidden>
+          <div class="method-grid">
+            <div>
+              <h4 style="margin:0 0 10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)">Coding process</h4>
+              <ul style="margin:0 0 16px;padding-left:19px;font-size:13.8px;color:var(--body);line-height:1.6">
+                <li>Pre-defined domains and categories; separate codes for every category.</li>
+                <li>Entire text of each manifesto broken down and coded accordingly.</li>
+                <li>Parameter used: <strong>word count</strong> per category/domain.</li>
+                <li>Parties covered: <strong>BJP + Bharatiya Jana Sangh, INC, and Left (CPI, CPI(M))</strong>.</li>
+                <li>49 manifestos so far — all BJP manifestos since independence; BJP, INC and Left for the last four national elections.</li>
+                <li>Overlapping domains merged for the analysis presentation: 5 domains instead of 9.</li>
+              </ul>
+              <h4 style="margin:0 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)">9 Original domains</h4>
+              <div class="domain-pills">
+                <span class="dpill">External Relations</span>
+                <span class="dpill">Freedom and Democracy</span>
+                <span class="dpill">Federalism</span>
+                <span class="dpill">Political System and Governance</span>
+                <span class="dpill">Economy</span>
+                <span class="dpill">Development and Quality of Life</span>
+                <span class="dpill">Social Fabric / National Unity / Diversity / Culture</span>
+                <span class="dpill">Security</span>
+                <span class="dpill">Social Groups</span>
+              </div>
+            </div>
+            <div>
+              <h4 style="margin:0 0 10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)">Example — BJP 1999 coding</h4>
+              <table class="code-table">
+                <thead>
+                  <tr><th>Domain</th><th>Category</th><th>Issue</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Freedom &amp; Democracy</td><td>Democracy: Positive / Electoral Reforms</td><td>Goswami / Inderjit Gupta / Law Commission reforms</td></tr>
+                  <tr><td>Development &amp; Quality of Life</td><td>Regional Development / Northeast</td><td>Revitalise NE Council; territorial integrity</td></tr>
+                  <tr><td>Political System &amp; Governance</td><td>Judiciary / NJAC</td><td>National Judicial Commission &amp; code of ethics</td></tr>
+                  <tr><td>Development &amp; Quality of Life</td><td>Welfare State / Aadhaar, NRC</td><td>NRC &amp; multi-purpose identity card</td></tr>
+                </tbody>
+              </table>
+              <p style="margin-top:12px;font-size:12.5px;color:var(--muted)">
+                Each manifesto paragraph was mapped to one or more domain and category codes, then counted by words to compare parties and years.
+              </p>
+            </div>
           </div>
         </div>
-        <div class="comp-card reveal">
-          <div class="icon-wrap"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></div>
-          <div>
-            <h3>Stakeholder communication</h3>
-            <p>Correspondence, briefings, and follow-up with partners and officials.</p>
+
+        <!-- TAB 3: TRENDS -->
+        <div class="study-panel" id="tab-trends" role="tabpanel" hidden>
+          <div class="finding" style="margin-bottom:16px;border:0;padding:0;background:none">
+            <p style="margin:0;font-size:14.5px;color:var(--body)">
+              <strong>Trend of topics across all parties (share of manifesto words, %).</strong>
+              Click any year column to inspect the exact domain shares. Development and Economy dominate across the period, while Federalism/Political System and Freedom/Social Fabric fluctuate depending on political context.
+            </p>
           </div>
-        </div>
-        <div class="comp-card reveal">
-          <div class="icon-wrap"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></div>
-          <div>
-            <h3>Policy research and analysis</h3>
-            <p>Quantitative and qualitative research, legislative and election analysis.</p>
+          <div class="chart-wrap">
+            <div class="legend">
+              <span><i style="background:var(--c-econ)"></i> Economy</span>
+              <span><i style="background:var(--c-social)"></i> Social groups + development</span>
+              <span><i style="background:var(--c-fed)"></i> Federalism + political system</span>
+              <span><i style="background:var(--c-free)"></i> Freedom, democracy + social fabric</span>
+              <span><i style="background:var(--c-sec)"></i> Security + external relations</span>
+            </div>
+            <div class="trend-bars" id="trendBars"></div>
+            <div class="trend-years" id="trendYears"></div>
           </div>
+          <div class="trend-detail" id="trendDetail">
+            <strong>Select a year above</strong> to see the exact breakdown from the dissertation dataset.
+          </div>
+          <p style="margin-top:14px;font-size:13px;color:var(--muted)">
+            <strong>Inter-party comparison:</strong> Development is the most important category for all parties, followed by Economy. Political System and Governance also hold importance — criticism of other parties and emphasis on own party competence.
+          </p>
         </div>
-        <div class="comp-card reveal">
-          <div class="icon-wrap"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></div>
-          <div>
-            <h3>Writing and confidentiality</h3>
-            <p>Reports, briefs and opinion pieces; sensitive records handled with discretion.</p>
+
+        <!-- TAB 4: ECONOMY -->
+        <div class="study-panel" id="tab-economy" role="tabpanel" hidden>
+          <div class="seg-control" id="econSeg">
+            <button type="button" class="seg-btn active" data-party="left">Left (CPI / CPI(M))</button>
+            <button type="button" class="seg-btn" data-party="inc">INC</button>
+            <button type="button" class="seg-btn" data-party="bjp">BJP</button>
+          </div>
+          <div class="party-panel" id="econPanel"></div>
+        </div>
+
+        <!-- TAB 5: SECURITY -->
+        <div class="study-panel" id="tab-security" role="tabpanel" hidden>
+          <div class="seg-control" id="secSeg">
+            <button type="button" class="seg-btn active" data-party="bjp">BJP</button>
+            <button type="button" class="seg-btn" data-party="inc">INC</button>
+            <button type="button" class="seg-btn" data-party="left">Left</button>
+          </div>
+          <div class="party-panel" id="secPanel"></div>
+        </div>
+
+        <!-- TAB 6: SOCIETY -->
+        <div class="study-panel" id="tab-society" role="tabpanel" hidden>
+          <div class="finding-grid">
+            <div class="finding">
+              <h4>Freedom &amp; Democracy</h4>
+              <ul>
+                <li><strong>Freedom and Human Rights</strong> dominated Left and BJP manifestos during the Emergency era — framed as criticism of Congress and Indira Gandhi.</li>
+                <li>Not mentioned by BJP in recent years, while Left and Congress discussed it more in 2014 and 2019, especially as criticism of BJP.</li>
+                <li><strong>Democracy:</strong> BJP dedicates little space, except electoral reforms; Left and INC write on institutional integrity and undemocratic methods of governance.</li>
+              </ul>
+            </div>
+            <div class="finding">
+              <h4>Social Fabric &amp; Culture</h4>
+              <ul>
+                <li><strong>Secularism / Communal Harmony</strong> is dominant in Left and INC manifestos, especially under BJP rule.</li>
+                <li><strong>Nationalism / Patriotism</strong> emphasised by BJP in 2009 and 2014, negligible in other years.</li>
+                <li><strong>Hindu Culture / Hindutva</strong> predictably much higher in BJP manifestos.</li>
+                <li>Regular mention of <strong>cultural diversity and unity</strong> by all parties.</li>
+                <li>Other issues — art, cinema, sports and media: INC has dedicated a major share since 2009, while BJP has continued emphasis over the years.</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ RESEARCH EXPERIENCE ============ -->
-  <section class="section section--alt" id="research">
+  <!-- ============ PROJECTS ============ -->
+  <section class="section" id="projects">
     <div class="container">
       <div class="section-head reveal">
-        <span class="kicker">Research Experience</span>
-        <h2>Research and policy work.</h2>
-        <p>Parliamentary research, election analysis, field studies and policy programme delivery.</p>
+        <span class="kicker">Selected Work &amp; Projects</span>
+        <h2>Research, policy and coordination in practice.</h2>
+        <p>Click any project card to open the full brief — role, methods, outputs and coordination scope.</p>
       </div>
 
-      <ol class="timeline">
-        <li class="tl-item reveal">
-          <div class="tl-head">
-            <h3 class="tl-role">Research Associate</h3>
-            <span class="tl-org">Centre for Policy Research, Delhi</span>
-            <span class="tl-date">July 2021 – July 2023</span>
-          </div>
-          <ul class="tl-list">
-            <li>Coordinated a team of interns building a parliamentary-speech database — assigning tasks, tracking progress and maintaining records under tight deadlines; managed a large funding workflow with deliverable tracking, reporting and partner follow-up.</li>
-            <li>Drafted and edited policy reports, briefs and book chapters for senior researchers and external publishers, including publication workflows with Oxford University Press and Juggernaut.</li>
-            <li>Monitored political developments and produced more than ten opinion pieces for national outlets.</li>
-          </ul>
-        </li>
-
-        <li class="tl-item reveal">
-          <div class="tl-head">
-            <h3 class="tl-role">Research Assistant</h3>
-            <span class="tl-org">University of Oxford</span>
-            <span class="tl-date">January 2021 – June 2021</span>
-          </div>
-          <ul class="tl-list">
-            <li>Coordinated logistics for a Gates-funded project: scheduled and tracked 200+ in-depth interviews with village leaders in Bihar; drafted questionnaires and respondent communications, maintained confidential records and followed up systematically.</li>
-            <li>Recognised as <span class="badge">Best Performing Researcher</span>.</li>
-          </ul>
-        </li>
-
-        <li class="tl-item reveal">
-          <div class="tl-head">
-            <h3 class="tl-role">Policy Analyst &amp; Researcher</h3>
-            <span class="tl-org">Government of Delhi</span>
-            <span class="tl-date">June 2020 – August 2020</span>
-          </div>
-          <ul class="tl-list">
-            <li>Supported the COVID-19 response team and the medical emergency/food-ration unit; resolved 800+ grievances, triaging issues, tracking follow-ups and communicating outcomes to citizens.</li>
-            <li>Contributed to drafting a flagship employment-generation programme and an e-Jobs portal.</li>
-          </ul>
-        </li>
-
-        <li class="tl-item reveal">
-          <div class="tl-head">
-            <h3 class="tl-role">Legislative Researcher</h3>
-            <span class="tl-org">Office of MPs Maneka Sanjay Gandhi &amp; Feroze Varun Gandhi, Delhi</span>
-            <span class="tl-date">June 2019 – July 2019</span>
-          </div>
-          <ul class="tl-list">
-            <li>Drafted 7 Private Members' Bills and 1,000+ Parliamentary Questions, plus speeches and official letters to Ministries and Departments.</li>
-            <li>Translated complex policy into clear written material for parliamentarians and government stakeholders; handled sensitive political information with discretion under deadline pressure.</li>
-          </ul>
-        </li>
-
-        <li class="tl-item reveal">
-          <div class="tl-head">
-            <h3 class="tl-role">Research Assistant</h3>
-            <span class="tl-org">Developing Countries Research Centre, University of Delhi</span>
-            <span class="tl-date">February 2017 – June 2017</span>
-          </div>
-          <ul class="tl-list">
-            <li>Led a team of enumerators during the 2017 Uttar Pradesh Assembly and Delhi Municipal elections, coordinating field data collection and quality control; analysed election data and produced reports used in policy discussions.</li>
-          </ul>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ============ TEACHING EXPERIENCE ============ -->
-  <section class="section" id="teaching">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">Teaching Experience</span>
-        <h2>Teaching and student mentorship.</h2>
-        <p>University teaching and tutorial leadership, with a focus on International Relations and political science.</p>
+      <div class="filter-row" id="projectFilters">
+        <button type="button" class="filter-btn active" data-filter="all">All work</button>
+        <button type="button" class="filter-btn" data-filter="research">Research &amp; Data</button>
+        <button type="button" class="filter-btn" data-filter="policy">Policy &amp; Field</button>
+        <button type="button" class="filter-btn" data-filter="coordination">Programme Coordination</button>
+        <button type="button" class="filter-btn" data-filter="teaching">Teaching</button>
       </div>
 
-      <ol class="timeline">
-        <li class="tl-item reveal">
-          <div class="tl-head">
-            <h3 class="tl-role">Teaching Fellow</h3>
-            <span class="tl-org">Ashoka University</span>
-            <span class="tl-date">January 2022 – May 2023</span>
-          </div>
-          <ul class="tl-list">
-            <li>Managed more than 100 students — coordinating discussion sections, scheduling student support, tracking assessments and deadlines.</li>
-          </ul>
-        </li>
-
-        <li class="tl-item reveal">
-          <div class="tl-head">
-            <h3 class="tl-role">Assistant Professor (Visiting)</h3>
-            <span class="tl-org">University of Delhi, School of Open Learning</span>
-            <span class="tl-date">February 2022 – March 2022</span>
-          </div>
-          <ul class="tl-list">
-            <li>Taught International Relations to undergraduates.</li>
-          </ul>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ============ EDUCATION ============ -->
-  <section class="section section--alt" id="education">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">Education</span>
-        <h2>Academic background.</h2>
-      </div>
-
-      <div class="edu-grid">
-        <div class="edu-card reveal">
-          <svg class="icon cap" aria-hidden="true"><use href="#i-cap"/></svg>
-          <h3 class="edu-deg">MPhil in Political Science</h3>
-          <p class="edu-sch">University of Delhi · 2021–2023</p>
-          <p class="edu-note">Dissertation: <em>Political Communication of 21st-Century India: Election Manifestos and Twitter Data</em></p>
-        </div>
-        <div class="edu-card reveal">
-          <svg class="icon cap" aria-hidden="true"><use href="#i-cap"/></svg>
-          <h3 class="edu-deg">MA in International Relations &amp; Area Studies</h3>
-          <p class="edu-sch">Jawaharlal Nehru University, Delhi · 2018–2020</p>
-        </div>
-        <div class="edu-card reveal">
-          <svg class="icon cap" aria-hidden="true"><use href="#i-cap"/></svg>
-          <h3 class="edu-deg">BA (Hons) Political Science, Minor in Economics</h3>
-          <p class="edu-sch">University of Delhi · 2015–2018</p>
-        </div>
-        <div class="edu-card reveal">
-          <svg class="icon cap" aria-hidden="true"><use href="#i-award"/></svg>
-          <h3 class="edu-deg">UGC National Eligibility Test (NET)</h3>
-          <p class="edu-sch">Assistant Professor eligibility · 2019</p>
-          <p class="edu-note">99.6 percentile</p>
-        </div>
-      </div>
+      <div class="project-grid" id="projectGrid"></div>
     </div>
   </section>
 
   <!-- ============ PUBLICATIONS ============ -->
-  <section class="section" id="publications">
+  <section class="section section--alt" id="publications">
     <div class="container">
       <div class="section-head reveal">
-        <span class="kicker">Publications</span>
+        <span class="kicker">Published Work</span>
         <h2>Reports, book chapter and op-eds.</h2>
-        <p>Every title links to the published piece.</p>
+        <p>Search or filter the portfolio. Every card links directly to the published piece.</p>
       </div>
 
-      <div class="pub-group reveal">
-        <h3>Reports and monographs</h3>
-
-        <a class="pub-item" href="https://india.hss.de/publications/indias-political-parties-pub2403/" target="_blank" rel="noopener">
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span>
-          <span class="pub-body">
-            <span class="pub-title">India's Political Parties: A Report Based on a Comprehensive Profile of Parties and a Survey of Experts on State Politics</span>
-            <span class="pub-meta"><span class="venue">Centre for Policy Research / Hanns Seidel Stiftung</span> · 2022</span>
-          </span>
-        </a>
-
-        <a class="pub-item" href="https://cprindia.org/briefsreports/promises-that-matter-to-indian-democracy-a-study-of-election-manifestos-since-1952/" target="_blank" rel="noopener">
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span>
-          <span class="pub-body">
-            <span class="pub-title">Promises That Matter to Indian Democracy: A Study of Election Manifestos Since 1952</span>
-            <span class="pub-meta"><span class="venue">Centre for Policy Research, Politics Initiative</span> · September 2022 <span class="tag">Team report</span></span>
-          </span>
-        </a>
-
-        <a class="pub-item" href="https://cprindia.org/briefsreports/how-indians-view-india-and-the-world/" target="_blank" rel="noopener">
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span>
-          <span class="pub-body">
-            <span class="pub-title">How Indians View India and the World: A Report Based on a CPR–CVoter Survey</span>
-            <span class="pub-meta"><span class="venue">Centre for Policy Research and CVoter Foundation</span> · September 2022 <span class="tag">Team report</span></span>
-          </span>
-        </a>
+      <div class="pub-tools reveal">
+        <input type="search" id="pubSearch" class="pub-search" placeholder="Search titles, venues, tags…" aria-label="Search publications">
+        <div class="pub-count" id="pubCount"></div>
       </div>
 
-      <div class="pub-group reveal">
-        <h3>Book chapter</h3>
-
-        <a class="pub-item" href="https://doi.org/10.4324/9781003434443-17" target="_blank" rel="noopener">
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span>
-          <span class="pub-body">
-            <span class="pub-title">Changing Dynamics of Caste and Politics in India</span>
-            <span class="pub-meta">
-              Malviya, Satakshi, and Shamik Vatsa · In <em>Indian Politics and Political Processes: Ideas, Institutions and Practices</em>, ed. Mithilesh Kumar Jha and Kamal Nayan Choubey, 277–295 · <span class="venue">Routledge India</span>, 2023/2024
-            </span>
-          </span>
-        </a>
+      <div class="filter-row" id="pubFilters">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="report">Reports &amp; Monographs</button>
+        <button type="button" class="filter-btn" data-filter="book">Book Chapter</button>
+        <button type="button" class="filter-btn" data-filter="op">Op-eds &amp; Analysis</button>
       </div>
 
-      <div class="pub-group reveal">
-        <h3>Op-eds and analysis</h3>
-
-        <a class="pub-item" href="https://www.livemint.com/news/india/howpoliticsisshaping-stardom-and-cinema-11677693197435.html" target="_blank" rel="noopener">
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span>
-          <span class="pub-body">
-            <span class="pub-title">How politics is shaping stardom and cinema in India</span>
-            <span class="pub-meta"><span class="venue">Mint</span> · 1 March 2023 · With Rahul Verma</span>
-          </span>
-        </a>
-
-        <a class="pub-item" href="https://www.livemint.com/politics/news/india75-survey-modi-the-most-popular-pm-ever-nehru-second-11660480251959.html" target="_blank" rel="noopener">
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span>
-          <span class="pub-body">
-            <span class="pub-title">India@75 survey: Modi the most popular PM ever, Nehru second</span>
-            <span class="pub-meta"><span class="venue">Mint</span> · 14 August 2022 · With Rahul Verma</span>
-          </span>
-        </a>
-
-        <a class="pub-item" href="https://www.moneycontrol.com/author/shamik-vatsa-21301/" target="_blank" rel="noopener">
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span>
-          <span class="pub-body">
-            <span class="pub-title">Northeast results suggest BJP's 2024 strategies are on track</span>
-            <span class="pub-meta"><span class="venue">Moneycontrol</span> <span class="tag">Author page</span></span>
-          </span>
-        </a>
-
-        <a class="pub-item" href="https://www.moneycontrol.com/news/business/goa-polls-results-what-truths-are-revealed-about-the-electoral-process-8255301.html" target="_blank" rel="noopener">
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span>
-          <span class="pub-body">
-            <span class="pub-title">Goa Polls Results: What truths are revealed about the electoral process?</span>
-            <span class="pub-meta"><span class="venue">Moneycontrol</span> · 21 March 2022 · With Nishant Ranjan</span>
-          </span>
-        </a>
-
-        <a class="pub-item" href="https://www.moneycontrol.com/news/politics/will-aaps-historic-win-in-punjab-assembly-elections-make-it-a-national-party-or-break-it-8221911.html" target="_blank" rel="noopener">
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span>
-          <span class="pub-body">
-            <span class="pub-title">Will AAP's historic win in Punjab Assembly Elections make it a national party, or break it?</span>
-            <span class="pub-meta"><span class="venue">Moneycontrol</span> · 14 March 2022</span>
-          </span>
-        </a>
-
-        <a class="pub-item" href="https://www.moneycontrol.com/news/politics/assembly-elections-2022-why-you-should-take-exit-polls-with-a-pinch-of-salt-8212731.html" target="_blank" rel="noopener">
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span>
-          <span class="pub-body">
-            <span class="pub-title">Assembly Elections 2022 | Why you should take Exit Polls with a pinch of salt</span>
-            <span class="pub-meta"><span class="venue">Moneycontrol</span> · 10 March 2022 · With Nishant Ranjan</span>
-          </span>
-        </a>
-
-        <a class="pub-item" href="https://www.moneycontrol.com/news/politics/punjab-elections-2022-why-havent-strong-parties-emerged-from-farmers-movements-even-after-three-decades-8141661.html" target="_blank" rel="noopener">
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span>
-          <span class="pub-body">
-            <span class="pub-title">Punjab elections 2022: Why haven't strong parties emerged from farmers' movements?</span>
-            <span class="pub-meta"><span class="venue">Moneycontrol</span> · 21 February 2022 · With Vaibhav Parik</span>
-          </span>
-        </a>
-
-        <a class="pub-item" href="https://www.moneycontrol.com/news/politics/uttarakhand-assembly-elections-why-is-the-cms-seat-so-slippery-8098161.html" target="_blank" rel="noopener">
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span>
-          <span class="pub-body">
-            <span class="pub-title">Uttarakhand Assembly Elections 2022: Why is the CM's seat so slippery?</span>
-            <span class="pub-meta"><span class="venue">Moneycontrol</span> · 15 February 2022 · With Vaibhav Parik</span>
-          </span>
-        </a>
-      </div>
+      <div class="pub-list" id="pubList"></div>
     </div>
   </section>
 
-  <!-- ============ SKILLS ============ -->
-  <section class="section section--alt" id="skills">
+  <!-- ============ TOOLKIT ============ -->
+  <section class="section" id="toolkit">
     <div class="container">
       <div class="section-head reveal">
-        <span class="kicker">Skills</span>
-        <h2>Tools and languages.</h2>
+        <span class="kicker">Coordination &amp; Research Toolkit</span>
+        <h2>How I work.</h2>
       </div>
 
-      <div class="skills-grid">
-        <div class="skill-block reveal">
-          <h3>Coordination and documentation</h3>
+      <div class="toolkit-grid">
+        <div class="tool-card reveal">
+          <h4>Coordination &amp; documentation</h4>
           <div class="pills">
-            <span class="pill">Outlook</span>
-            <span class="pill">Word</span>
-            <span class="pill">Excel</span>
-            <span class="pill">PowerPoint</span>
-            <span class="pill">Task trackers</span>
-            <span class="pill">Canva</span>
+            <span class="pill">Outlook</span><span class="pill">Word</span><span class="pill">Excel</span><span class="pill">PowerPoint</span><span class="pill">Task trackers</span><span class="pill">Canva</span>
           </div>
         </div>
-
-        <div class="skill-block reveal">
-          <h3>Data and research</h3>
+        <div class="tool-card reveal">
+          <h4>Data &amp; research</h4>
           <div class="pills">
-            <span class="pill pill--accent">R</span>
-            <span class="pill pill--accent">Python</span>
-            <span class="pill pill--accent">SPSS</span>
-            <span class="pill pill--accent">Tableau</span>
-            <span class="pill pill--accent">QGIS</span>
-            <span class="pill pill--accent">Datawrapper</span>
+            <span class="pill pill--accent">R</span><span class="pill pill--accent">Python</span><span class="pill pill--accent">SPSS</span><span class="pill pill--accent">Tableau</span><span class="pill pill--accent">QGIS</span><span class="pill pill--accent">Datawrapper</span>
+          </div>
+        </div>
+        <div class="tool-card reveal">
+          <h4>Languages &amp; writing</h4>
+          <div class="pills">
+            <span class="pill">English (fluent)</span><span class="pill">Hindi (fluent)</span><span class="pill">Policy briefs</span><span class="pill">Parliamentary research</span><span class="pill">Public commentary</span>
           </div>
         </div>
       </div>
-
-      <div class="langs reveal">
-        <div class="lang">
-          <div class="lang-head">
-            <span class="lang-name">English</span>
-            <span class="lang-level">Fluent — written &amp; spoken</span>
-          </div>
-          <div class="bar"><i data-width="96"></i></div>
-        </div>
-
-        <div class="lang">
-          <div class="lang-head">
-            <span class="lang-name">Hindi</span>
-            <span class="lang-level">Fluent — written &amp; spoken</span>
-          </div>
-          <div class="bar"><i data-width="100"></i></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ WRITING BAND ============ -->
-  <section class="section" id="writing">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">Writing</span>
-        <h2>Essays and notes.</h2>
-        <p>Longer pieces on elections, parliament, data and Indian politics.</p>
-      </div>
-
-      <a class="writing-band reveal" href="#writing" data-writing-link>
-        <span class="wb-copy">
-          <span class="wb-kicker">The writing page</span>
-          <h3>Read the essays →</h3>
-          <p>
-            A running collection of longer pieces — on election manifestos, parliamentary
-            questions, survey data and the parts of Indian politics that don't fit in an op-ed.
-          </p>
-        </span>
-        <span class="wb-arrow" aria-hidden="true">
-          <svg class="icon" style="width:20px;height:20px"><use href="#i-arrow"/></svg>
-        </span>
-      </a>
     </div>
   </section>
 
@@ -1005,21 +884,16 @@ a{color:inherit}
       <span class="kicker">Contact</span>
       <h2>Let's talk.</h2>
       <p class="lede">
-        For research collaborations, writing commissions or speaking invitations, the fastest
-        way to reach me is email.
+        For research collaborations, policy analysis commissions, programme coordination or
+        speaking invitations, the fastest way to reach me is email.
       </p>
-
       <div class="contact-actions">
         <a class="btn btn-light" href="mailto:shyamikvatsa@gmail.com">
           <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
           shyamikvatsa@gmail.com
         </a>
-        <button class="btn btn-ghost" id="printBtn" type="button">
-          <svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>
-          Save as PDF
-        </button>
+        <button class="btn btn-ghost" id="printBtn" type="button">Save portfolio as PDF</button>
       </div>
-
       <div class="contact-lines">
         <a href="tel:+918826516888">
           <span class="icon-wrap"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
@@ -1032,494 +906,673 @@ a{color:inherit}
           Delhi, India
         </span>
       </div>
-
       <div class="footer-bar">
         <span>© <span class="year">2025</span> Shamik Vatsa</span>
-        <span>Researcher · Policy Analyst · Project Coordinator</span>
+        <span>Policy Research · Election Analysis · Programme Coordination</span>
       </div>
     </div>
   </section>
 </div>
 
-<!-- ============================================================
-     WRITING VIEW (rendered inside the same page)
-     ============================================================ -->
-<div id="writingView" hidden>
-  <section class="page-hero">
-    <div class="hero-inner">
-      <span class="kicker">Writing</span>
-      <h1>Notes on elections, parliament and data.</h1>
-      <p>
-        Longer pieces that don't fit in an op-ed — on how election manifestos work, what
-        parliamentary questions reveal, and reading Indian politics through its numbers.
-      </p>
-      <div class="hero-actions">
-        <button class="btn btn-primary" id="newPostBtn" type="button">
-          <svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg>
-          Write a new post
-        </button>
-        <a class="btn btn-outline" href="#top" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.3)" data-site-link>
-          Back to the CV
-        </a>
-      </div>
+<!-- ============ PROJECT MODAL ============ -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <span class="pc-cat" id="modalCat"></span>
+      <h3 id="modalTitle"></h3>
+      <div class="m-meta" id="modalMeta"></div>
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close">×</button>
     </div>
-  </section>
-
-  <main class="wrap" id="writingList">
-    <div class="post-list" id="postsList"></div>
-  </main>
-
-  <main class="wrap" id="writingPost" hidden>
-    <article class="article">
-      <a class="back-link" href="#writing">
-        <svg class="icon" style="width:16px;height:16px" aria-hidden="true"><use href="#i-arrow-left"/></svg>
-        All posts
-      </a>
-      <div class="article-head">
-        <h1 id="artTitle"></h1>
-        <div class="article-meta" id="artMeta"></div>
-      </div>
-      <div class="article-body" id="artBody"></div>
-      <div class="article-actions" id="artActions"></div>
-    </article>
-  </main>
-
-  <main class="wrap" id="writingCompose" hidden>
-    <div class="compose">
-      <div class="compose-head">
-        <h1>New post</h1>
-        <p>
-          Write in simple markdown. Blank line between paragraphs. Use
-          <code>## Heading</code>, <code>**bold**</code>, <code>*italic*</code>,
-          <code>- list item</code>, <code>&gt; quote</code>, and <code>[text](url)</code> for links.
-        </p>
-      </div>
-
-      <form id="composeForm">
-        <div class="field">
-          <label for="fTitle">Title</label>
-          <input id="fTitle" name="title" type="text" required placeholder="Why election manifestos are underrated">
-        </div>
-
-        <div class="field-row">
-          <div class="field">
-            <label for="fDate">Date</label>
-            <input id="fDate" name="date" type="date">
-          </div>
-          <div class="field">
-            <label for="fTags">Tags</label>
-            <input id="fTags" name="tags" type="text" placeholder="Elections, Politics">
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="fExcerpt">Excerpt <span style="text-transform:none;letter-spacing:0;font-weight:400">(shown on the list page)</span></label>
-          <input id="fExcerpt" name="excerpt" type="text" placeholder="One or two lines summarising the piece">
-        </div>
-
-        <div class="field">
-          <label for="fBody">Body</label>
-          <textarea id="fBody" name="body" required placeholder="Write the post here…"></textarea>
-          <div class="hint">Saving keeps the post in this browser. Use “Export posts” to download a JSON file you can paste into the page source to make posts permanent and public.</div>
-        </div>
-
-        <div class="field">
-          <label class="check">
-            <input id="fDraft" name="draft" type="checkbox">
-            Mark as draft
-          </label>
-        </div>
-
-        <div class="compose-actions">
-          <button class="btn btn-primary" type="submit">
-            <svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg>
-            Save post
-          </button>
-          <button class="btn btn-outline" type="button" id="cancelCompose">Cancel</button>
-          <button class="btn btn-outline" type="button" id="exportBtn">
-            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
-            Export posts
-          </button>
-        </div>
-
-        <div class="compose-note">
-          <strong>How this works.</strong> This site has no server, so a saved post lives in this
-          browser's storage and is visible only to you. To publish a post so anyone visiting the
-          site can read it, click <em>Export posts</em>, copy the JSON, and paste it into the
-          <code>SEED_POSTS</code> array near the bottom of this file. That's it — it will render
-          for every visitor.
-        </div>
-      </form>
-    </div>
-  </main>
-
-  <footer class="writing-footer">
-    <div class="writing-footer-inner">
-      <span>© <span class="year">2025</span> Shamik Vatsa</span>
-      <a href="mailto:shyamikvatsa@gmail.com">shyamikvatsa@gmail.com</a>
-    </div>
-  </footer>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
 </div>
-
-<div class="toast" id="toast"></div>
 
 <script>
 (function () {
   'use strict';
 
-  /* ==========================================================
-     POSTS — add your published essays here.
-     Each post: { slug, title, date:'YYYY-MM-DD', tags:['…'],
-                  excerpt, body (markdown), draft:false }
-     ========================================================== */
-  var SEED_POSTS = [
-    /* Example (uncomment and edit to hard-code a post):
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    {
-      slug: 'reading-election-manifestos',
-      title: 'Reading election manifestos',
-      date: '2025-01-10',
-      tags: ['Elections', 'Politics'],
-      excerpt: 'A short note on what manifestos promise, what they omit, and how to read them.',
-      body: 'Opening paragraph.\n\n## A subheading\n\nMore text with **bold** and *italic*.\n\n> A pull quote.\n\n- First point\n- Second point',
-      draft: false
+  /* ==========================================================
+     PORTRAIT LOADER (multi-fallback + local picker)
+     ========================================================== */
+  (function initPortrait() {
+    var frame = document.getElementById('portraitFrame');
+    var img = document.getElementById('portraitImg');
+    var btn = document.getElementById('portraitLoadBtn');
+    var picker = document.getElementById('portraitPicker');
+    if (!frame || !img) return;
+
+    var candidates = [
+      'portrait.jpeg',
+      'portrait.jpg',
+      'https://shamikjnu.github.io/shamikvatsa.github.io/portrait.jpeg',
+      'https://raw.githubusercontent.com/shamikjnu/shamikvatsa.github.io/main/portrait.jpeg',
+      'https://raw.githubusercontent.com/shamikjnu/shamikvatsa.github.io/master/portrait.jpeg',
+      'https://shamikjnu.github.io/portrait.jpeg',
+      'https://raw.githubusercontent.com/shamikjnu/shamikjnu.github.io/main/portrait.jpeg',
+      'https://raw.githubusercontent.com/shamikjnu/shamikjnu.github.io/master/portrait.jpeg'
+    ];
+
+    try {
+      var saved = localStorage.getItem('sv_portrait_data_v1');
+      if (saved && saved.indexOf('data:image/') === 0) {
+        img.onload = function () { img.style.display = 'block'; frame.classList.remove('no-img'); };
+        img.src = saved;
+        return;
+      }
+    } catch (e) {}
+
+    var idx = 0;
+    function tryNext() {
+      if (idx >= candidates.length) {
+        img.style.display = 'none';
+        frame.classList.add('no-img');
+        return;
+      }
+      var url = candidates[idx++];
+      img.onload = function () { img.style.display = 'block'; frame.classList.remove('no-img'); };
+      img.onerror = tryNext;
+      img.src = url;
     }
-    */
+    tryNext();
+
+    if (btn && picker) {
+      btn.addEventListener('click', function () { picker.click(); });
+      picker.addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          img.style.display = 'block';
+          img.src = ev.target.result;
+          frame.classList.remove('no-img');
+          try { localStorage.setItem('sv_portrait_data_v1', ev.target.result); } catch (err) {}
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+  })();
+
+  /* ==========================================================
+     MPHIL DISSERTATION — TABS & INTERACTIVE DATA
+     ========================================================== */
+  var tabs = document.querySelectorAll('.study-tab');
+  var panels = document.querySelectorAll('.study-panel');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var target = tab.getAttribute('data-tab');
+      tabs.forEach(function (t) {
+        var active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panels.forEach(function (p) {
+        p.hidden = p.id !== 'tab-' + target;
+      });
+    });
+  });
+
+  /* ---------- Trend of Topics stacked bar chart ---------- */
+  var trendData = [
+    { year:'1951', econ:24.06, social:15.28, fed:26.73, free:18.89, sec:15.03 },
+    { year:'1991', econ:23.92, social:30.24, fed:20.13, free:10.29, sec:15.42 },
+    { year:'1996', econ:21.68, social:38.81, fed:19.36, free:7.24,  sec:12.92 },
+    { year:'2004', econ:32.47, social:37.79, fed:15.46, free:7.6,   sec:6.68  },
+    { year:'2009', econ:23.18, social:34.03, fed:15.84, free:10.47, sec:16.47 },
+    { year:'2014', econ:24.65, social:43.65, fed:14.57, free:7.89,  sec:9.24  },
+    { year:'2019', econ:26.27, social:39.46, fed:15.97, free:8.91,  sec:9.4   }
+  ];
+  var domainColors = {
+    econ: 'var(--c-econ)',
+    social: 'var(--c-social)',
+    fed: 'var(--c-fed)',
+    free: 'var(--c-free)',
+    sec: 'var(--c-sec)'
+  };
+  var domainNames = {
+    econ: 'Economy',
+    social: 'Social groups + development',
+    fed: 'Federalism + political system',
+    free: 'Freedom, democracy + social fabric',
+    sec: 'Security + external relations'
+  };
+
+  var trendBars = document.getElementById('trendBars');
+  var trendYears = document.getElementById('trendYears');
+  var trendDetail = document.getElementById('trendDetail');
+
+  function renderTrendChart() {
+    if (!trendBars) return;
+    trendBars.innerHTML = '';
+    trendYears.innerHTML = '';
+
+    trendData.forEach(function (d, i) {
+      var col = document.createElement('div');
+      col.className = 'trend-col';
+      col.setAttribute('data-index', i);
+      col.setAttribute('title', d.year + ' — click for breakdown');
+
+      // Build bottom-up: sec, free, fed, social, econ (or any order, visually bottom is last in DOM if flex column)
+      // Since flex-direction:column with height segments, first child appears at top; we want Economy at bottom.
+      // We'll order DOM from top to bottom: sec, free, fed, social, econ.
+      var order = ['sec', 'free', 'fed', 'social', 'econ'];
+      order.forEach(function (key) {
+        var seg = document.createElement('div');
+        seg.className = 'trend-seg';
+        seg.style.height = d[key] + '%';
+        seg.style.background = domainColors[key];
+        col.appendChild(seg);
+      });
+
+      col.addEventListener('click', function () {
+        document.querySelectorAll('.trend-col').forEach(function (c) { c.classList.remove('active'); });
+        col.classList.add('active');
+        showTrendDetail(d);
+      });
+
+      trendBars.appendChild(col);
+
+      var yr = document.createElement('span');
+      yr.textContent = d.year;
+      trendYears.appendChild(yr);
+    });
+  }
+
+  function showTrendDetail(d) {
+    var rows = ['econ','social','fed','free','sec'].map(function (k) {
+      return '<span><strong style="color:' + domainColors[k].replace('var(', '').replace(')', '') + '">' +
+        domainNames[k] + ':</strong> ' + d[k] + '%</span>';
+    }).join('');
+    trendDetail.innerHTML = '<strong>' + d.year + ' manifesto topic shares (all parties combined)</strong>' +
+      '<div class="td-grid">' + rows + '</div>';
+  }
+
+  renderTrendChart();
+
+  /* ---------- Economy tab party data ---------- */
+  var econData = {
+    left: {
+      title: 'Left (CPI &amp; CPI(M)) — Economy domain',
+      notes: [
+        'Pro-state intervention in the economy gets the most words by the Left. The proportion has reduced by half over time but is still much higher than BJP or INC.',
+        'Labour Rights are a constant priority for the Left every year.',
+        'Land Reforms are mentioned consistently by the Left.',
+        'Agriculture and farmers remain high priority across all parties.',
+        'Sustainable development and climate change appear in recent years, more by the Left.'
+      ],
+      bars: [
+        { label: 'Pro-state intervention', val: 86 },
+        { label: 'Labour rights', val: 72 },
+        { label: 'Land reforms', val: 58 },
+        { label: 'Sustainability / climate', val: 44 }
+      ]
+    },
+    inc: {
+      title: 'INC — Economy domain',
+      notes: [
+        'Congress has shown a free-market tilt in recent years, with almost no mention of pro-state intervention for three consecutive elections.',
+        'Agriculture and farmers receive high and consistent attention.',
+        'Economic goals are prioritised, though less than by BJP.',
+        'Labour rights and land reforms are usually token mentions compared with the Left.'
+      ],
+      bars: [
+        { label: 'Free market tilt', val: 78 },
+        { label: 'Agriculture &amp; farmers', val: 74 },
+        { label: 'Economic goals', val: 62 },
+        { label: 'Pro-state intervention', val: 18 }
+      ]
+    },
+    bjp: {
+      title: 'BJP — Economy domain',
+      notes: [
+        'BJP mentions free-market economy substantially, while pro-state intervention has reduced over the years.',
+        'Economic goals are prioritised significantly by BJP, followed by INC.',
+        'Agriculture and farmers are of equal and high importance to all parties — in 2019, BJP dedicated almost 50% of its Economy words to this category.',
+        'Labour rights are usually a token mention compared with the Left.'
+      ],
+      bars: [
+        { label: 'Agriculture &amp; farmers (2019 focus)', val: 92 },
+        { label: 'Free market economy', val: 74 },
+        { label: 'Economic goals', val: 80 },
+        { label: 'Pro-state intervention', val: 34 }
+      ]
+    }
+  };
+
+  var econSeg = document.getElementById('econSeg');
+  var econPanel = document.getElementById('econPanel');
+
+  function renderPartyPanel(panelEl, data) {
+    if (!panelEl) return;
+    var notesHtml = data.notes.map(function (n) { return '<li>' + n + '</li>'; }).join('');
+    var barsHtml = data.bars.map(function (b) {
+      return '<div class="pbar"><div class="pl"><span>' + b.label + '</span><span>' + b.val + '%</span></div>' +
+        '<div class="track"><div class="fill" style="width:' + b.val + '%"></div></div></div>';
+    }).join('');
+    panelEl.innerHTML =
+      '<div class="party-notes"><h4>' + data.title + '</h4><ul>' + notesHtml + '</ul></div>' +
+      '<div class="party-bars"><div style="font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">Relative emphasis (illustrative from coded shares)</div>' + barsHtml + '</div>';
+  }
+
+  if (econSeg && econPanel) {
+    renderPartyPanel(econPanel, econData.left);
+    econSeg.addEventListener('click', function (e) {
+      var btn = e.target.closest('.seg-btn');
+      if (!btn) return;
+      econSeg.querySelectorAll('.seg-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      renderPartyPanel(econPanel, econData[btn.getAttribute('data-party')]);
+    });
+  }
+
+  /* ---------- Security tab party data ---------- */
+  var secData = {
+    bjp: {
+      title: 'BJP — Security &amp; External Relations',
+      notes: [
+        'External Relations: minimal focus on External Influence; focus instead on relationships with other nations; priority to Military &amp; Internationalism.',
+        'Security: regular mention of Law and Order by BJP (not by INC or Left).',
+        'Internal Security consistently mentioned.',
+        'Terrorism is mentioned in 2009 by all parties, and again by BJP in 2019.'
+      ],
+      bars: [
+        { label: 'Military &amp; Internationalism', val: 82 },
+        { label: 'Law and Order', val: 76 },
+        { label: 'Internal Security', val: 68 },
+        { label: 'External Influence', val: 16 }
+      ]
+    },
+    inc: {
+      title: 'INC — Security &amp; External Relations',
+      notes: [
+        'External Relations: equal focus on Foreign Special Relationships, Military and Internationalism. Mention of External Influence appears in 2019 only.',
+        'Security: noticeable absence of National Security Goals in recent years, with a sudden jump in 2019.',
+        'Internal Security consistently mentioned.',
+        'Terrorism mentioned in 2009 and 2019.'
+      ],
+      bars: [
+        { label: 'Foreign Special Relationships', val: 78 },
+        { label: 'Military', val: 70 },
+        { label: 'Internationalism', val: 64 },
+        { label: 'National Security Goals (2019 jump)', val: 42 }
+      ]
+    },
+    left: {
+      title: 'Left — Security &amp; External Relations',
+      notes: [
+        'External Relations: maximum words dedicated to External Influence and Foreign Special Relationships; anti-USA, critical of neo-imperialism.',
+        'Security: Internal Security consistently mentioned.',
+        'National Security Goals show a jump in 2019.',
+        'Terrorism mentioned in 2009.'
+      ],
+      bars: [
+        { label: 'External Influence', val: 88 },
+        { label: 'Foreign Special Relationships', val: 80 },
+        { label: 'Internal Security', val: 62 },
+        { label: 'Military / Internationalism', val: 36 }
+      ]
+    }
+  };
+
+  var secSeg = document.getElementById('secSeg');
+  var secPanel = document.getElementById('secPanel');
+
+  if (secSeg && secPanel) {
+    renderPartyPanel(secPanel, secData.bjp);
+    secSeg.addEventListener('click', function (e) {
+      var btn = e.target.closest('.seg-btn');
+      if (!btn) return;
+      secSeg.querySelectorAll('.seg-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      renderPartyPanel(secPanel, secData[btn.getAttribute('data-party')]);
+    });
+  }
+
+  /* ==========================================================
+     PROJECTS PORTFOLIO
+     ========================================================== */
+  var projects = [
+    {
+      id: 'mphil',
+      category: 'research',
+      catLabel: 'Research & Data',
+      year: '2021–2023',
+      title: 'MPhil Dissertation: Election Manifestos & Twitter Data',
+      summary: 'Coded 49 election manifestos across BJP, INC and the Left to map party priorities, ideology and political communication over seven decades.',
+      metrics: ['49 manifestos', '9 domains / 58 categories', '1951–2019'],
+      body: '<h4>Background &amp; research question</h4><p>Understanding Political Communication of the 21st Century India: A Case Study of Election Manifestos and Twitter Data, supervised by Prof. Sangit Kumar Ragi. The study asks which issues matter to parties and leaders, how priorities change over time, how parties compare over common issues, and how ideology can be located on the Left–Right spectrum.</p><h4>Role &amp; methods</h4><ul><li>Designed a coding framework with 9 pre-defined domains and 58 categories, using word count as the parameter.</li><li>Coded all BJP manifestos since independence plus BJP, INC and Left (CPI/CPI(M)) manifestos for the last four national elections (49 manifestos total).</li><li>Analysed congruence between manifesto priorities and Twitter communication patterns.</li><li>Built comparative analysis across parties and years in Economy, Security, External Relations, Federalism, Freedom/Democracy and Social Fabric.</li></ul><h4>Outputs</h4><p>Interactive dissertation dataset and presentation; findings on development and economy dominance, Left vs INC vs BJP divergence on state intervention, free markets, welfare, security and cultural politics.</p>',
+      tags: ['Election Manifestos', 'Political Communication', 'Content Coding', 'Twitter Data', 'Left–Right Ideology']
+    },
+    {
+      id: 'cpr-speech',
+      category: 'research',
+      catLabel: 'Research & Data',
+      year: '2021–2023',
+      title: 'Parliamentary Speech Database & Election Manifesto Study (CPR)',
+      summary: 'Coordinated a research team building a parliamentary-speech database and co-authored studies of Indian election manifestos since 1952 and political parties.',
+      metrics: ['Research team coordination', 'Funding workflow', '3 major reports'],
+      body: '<h4>Background</h4><p>At the Centre for Policy Research, Politics Initiative, I worked on parliamentary and party politics research — including a comprehensive parliamentary-speech database and a landmark study of election manifestos since 1952.</p><h4>Role &amp; methods</h4><ul><li>Coordinated a team of interns building the parliamentary-speech database — assigning tasks, tracking progress and maintaining structured records under tight deadlines.</li><li>Managed a large funding workflow with deliverable tracking, reporting and partner follow-up.</li><li>Drafted and edited policy reports, briefs and book chapters for senior researchers and external publishers, including publication workflows with Oxford University Press and Juggernaut.</li><li>Contributed to team reports including <em>India’s Political Parties</em>, <em>Promises That Matter to Indian Democracy: A Study of Election Manifestos Since 1952</em>, and <em>How Indians View India and the World</em>.</li></ul><h4>Outcomes</h4><p>Published reports and datasets used in policy discussions; more than ten opinion pieces produced for national outlets.</p>',
+      tags: ['Parliamentary Data', 'Election Manifestos', 'Policy Reports', 'Team Coordination', 'Funding Management']
+    },
+    {
+      id: 'oxford-bihar',
+      category: 'coordination',
+      catLabel: 'Programme Coordination',
+      year: '2021',
+      title: 'Bihar Governance Field Study — University of Oxford / Gates Project',
+      summary: 'Coordinated logistics and scheduling for 200+ in-depth interviews with village leaders in Bihar, maintaining confidential records and systematic follow-up.',
+      metrics: ['200+ interviews', 'Best Performing Researcher', 'Confidential data'],
+      body: '<h4>Background</h4><p>Research Assistant on a Gates-funded governance project at the University of Oxford studying local political and administrative dynamics in Bihar.</p><h4>Role &amp; coordination scope</h4><ul><li>Coordinated logistics for field research: scheduling and tracking 200+ in-depth interviews with village leaders in Bihar.</li><li>Drafted questionnaires and respondent communications.</li><li>Maintained confidential records and followed up systematically to keep the project on track.</li><li>Engaged with stakeholders across cultural and institutional contexts.</li></ul><h4>Recognition</h4><p>Recognised as <strong>Best Performing Researcher</strong>.</p>',
+      tags: ['Field Coordination', 'Interview Scheduling', 'Bihar', 'Confidentiality', 'Stakeholder Follow-up']
+    },
+    {
+      id: 'delhi-covid',
+      category: 'policy',
+      catLabel: 'Policy &amp; Field',
+      year: '2020',
+      title: 'Delhi COVID-19 Response — Grievance Triage & e-Jobs Programme',
+      summary: 'Worked in the Delhi government COVID-19 emergency response, resolving 800+ citizen grievances and contributing to employment-generation policy.',
+      metrics: ['800+ grievances resolved', 'e-Jobs portal', 'Emergency response'],
+      body: '<h4>Background</h4><p>Policy Analyst &amp; Researcher with the Government of Delhi during the COVID-19 response, supporting the medical emergency and food-ration unit.</p><h4>Role &amp; methods</h4><ul><li>Resolved 800+ grievances independently — triaging urgent issues, tracking follow-ups and communicating outcomes to citizens.</li><li>Supported high-pressure operational coordination between emergency response teams.</li><li>Contributed to drafting a flagship employment-generation programme and an e-Jobs portal.</li></ul><h4>Skills demonstrated</h4><p>Rapid triage, stakeholder communication, case tracking and policy drafting under time pressure.</p>',
+      tags: ['Grievance Triage', 'COVID-19 Response', 'Employment Policy', 'Citizen Communication', 'Case Tracking']
+    },
+    {
+      id: 'parliament',
+      category: 'policy',
+      catLabel: 'Policy &amp; Field',
+      year: '2019',
+      title: 'Parliamentary Legislation & Questions — Office of MPs Maneka Gandhi & Feroze Varun Gandhi',
+      summary: 'Drafted 7 Private Members’ Bills and 1,000+ Parliamentary Questions, plus speeches and official letters to Ministries and Departments.',
+      metrics: ['7 Private Members’ Bills', '1,000+ Parliamentary Questions', 'Ministerial correspondence'],
+      body: '<h4>Background</h4><p>Legislative Researcher in the office of MPs Maneka Sanjay Gandhi and Feroze Varun Gandhi, Delhi.</p><h4>Role &amp; methods</h4><ul><li>Drafted 7 Private Members’ Bills and 1,000+ Parliamentary Questions.</li><li>Drafted speeches and official letters to Ministries and Departments.</li><li>Translated complex policy into clear written material for parliamentarians and government stakeholders.</li><li>Handled sensitive political information with discretion under deadline pressure.</li></ul><h4>Output</h4><p>Legislative and oversight material across multiple policy domains, used directly in parliamentary business.</p>',
+      tags: ['Legislative Drafting', 'Parliamentary Questions', 'Policy Briefing', 'Government Correspondence']
+    },
+    {
+      id: 'elections-2017',
+      category: 'policy',
+      catLabel: 'Policy &amp; Field',
+      year: '2017',
+      title: '2017 Uttar Pradesh & Delhi Elections — Field Research Team Lead',
+      summary: 'Led enumerators during the 2017 UP Assembly and Delhi Municipal elections, coordinating field data collection and quality control.',
+      metrics: ['Enumerator team lead', 'Election data analysis', 'Field quality control'],
+      body: '<h4>Background</h4><p>Research Assistant at the Developing Countries Research Centre, University of Delhi.</p><h4>Role &amp; methods</h4><ul><li>Led a team of enumerators during the 2017 Uttar Pradesh Assembly and Delhi Municipal elections.</li><li>Coordinated field data collection and quality control.</li><li>Analysed election-related data and produced reports used in policy discussions.</li></ul><h4>Skills demonstrated</h4><p>Field team supervision, election data collection, quality assurance and reporting.</p>',
+      tags: ['Election Fieldwork', 'Team Leadership', 'Data Quality', 'UP & Delhi Elections']
+    },
+    {
+      id: 'ashoka',
+      category: 'teaching',
+      catLabel: 'Teaching',
+      year: '2022–2023',
+      title: 'Teaching Fellow — Ashoka University & University of Delhi',
+      summary: 'Managed 100+ students as Teaching Fellow at Ashoka University; taught International Relations at the University of Delhi School of Open Learning.',
+      metrics: ['100+ students managed', 'Sections & assessments', 'International Relations'],
+      body: '<h4>Background</h4><p>Teaching experience combining university tutorial leadership and visiting lecturership.</p><h4>Role &amp; coordination</h4><ul><li><strong>Teaching Fellow, Ashoka University</strong> (Jan 2022 – May 2023): managed more than 100 students — coordinating discussion sections, scheduling student support, tracking assessments and deadlines.</li><li><strong>Assistant Professor (Visiting), University of Delhi, School of Open Learning</strong> (Feb – Mar 2022): taught International Relations to undergraduates.</li></ul><h4>Relevance</h4><p>Student cohort management, scheduling, assessment tracking and clear communication of complex concepts.</p>',
+      tags: ['Student Coordination', 'Assessment Tracking', 'International Relations', 'Mentorship']
+    }
   ];
 
-  var STORAGE_KEY = 'sv_posts_v1';
+  var projectGrid = document.getElementById('projectGrid');
+  var projectFilters = document.getElementById('projectFilters');
 
-  /* ---------- element refs ---------- */
+  function renderProjects(filter) {
+    if (!projectGrid) return;
+    var list = projects.filter(function (p) { return filter === 'all' || p.category === filter; });
+    projectGrid.innerHTML = list.map(function (p) {
+      var metrics = p.metrics.map(function (m) { return '<span class="pc-metric">' + m + '</span>'; }).join('');
+      return '<button type="button" class="project-card" data-id="' + p.id + '">' +
+        '<div class="pc-top"><span class="pc-cat">' + p.catLabel + '</span><span class="pc-year">' + p.year + '</span></div>' +
+        '<h3>' + p.title + '</h3>' +
+        '<p>' + p.summary + '</p>' +
+        '<div class="pc-metrics">' + metrics + '</div>' +
+        '<span class="pc-open">Open project brief <svg class="icon" style="width:15px;height:15px" aria-hidden="true"><use href="#i-arrow"/></svg></span>' +
+      '</button>';
+    }).join('');
+
+    projectGrid.querySelectorAll('.project-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        openProjectModal(card.getAttribute('data-id'));
+      });
+    });
+  }
+
+  if (projectFilters) {
+    renderProjects('all');
+    projectFilters.addEventListener('click', function (e) {
+      var btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      projectFilters.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      renderProjects(btn.getAttribute('data-filter'));
+    });
+  }
+
+  /* ---------- Modal ---------- */
+  var modalBackdrop = document.getElementById('modalBackdrop');
+  var modalCat = document.getElementById('modalCat');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalMeta = document.getElementById('modalMeta');
+  var modalBody = document.getElementById('modalBody');
+  var modalClose = document.getElementById('modalClose');
+
+  function openProjectModal(id) {
+    var p = projects.filter(function (x) { return x.id === id; })[0];
+    if (!p || !modalBackdrop) return;
+    modalCat.textContent = p.catLabel;
+    modalTitle.textContent = p.title;
+    modalMeta.textContent = p.year + ' · Shamik Vatsa';
+    var tagsHtml = p.tags.map(function (t) { return '<span class="pill">' + t + '</span>'; }).join('');
+    modalBody.innerHTML = p.body + '<h4>Skills &amp; themes</h4><div class="modal-tags">' + tagsHtml + '</div>';
+    modalBackdrop.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    if (!modalBackdrop) return;
+    modalBackdrop.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+  if (modalBackdrop) {
+    modalBackdrop.addEventListener('click', function (e) {
+      if (e.target === modalBackdrop) closeModal();
+    });
+  }
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  /* ==========================================================
+     PUBLICATIONS PORTFOLIO
+     ========================================================== */
+  var publications = [
+    {
+      type: 'report',
+      typeLabel: 'Report',
+      title: 'India’s Political Parties: A Report Based on a Comprehensive Profile of Parties and a Survey of Experts on State Politics',
+      venue: 'Centre for Policy Research / Hanns Seidel Stiftung',
+      year: '2022',
+      meta: 'Team report',
+      tags: 'political parties state politics party systems survey experts',
+      url: 'https://india.hss.de/publications/indias-political-parties-pub2403/'
+    },
+    {
+      type: 'report',
+      typeLabel: 'Report',
+      title: 'Promises That Matter to Indian Democracy: A Study of Election Manifestos Since 1952',
+      venue: 'Centre for Policy Research, Politics Initiative',
+      year: 'September 2022',
+      meta: 'Team report',
+      tags: 'election manifestos 1952 democracy promises',
+      url: 'https://cprindia.org/briefsreports/promises-that-matter-to-indian-democracy-a-study-of-election-manifestos-since-1952/'
+    },
+    {
+      type: 'report',
+      typeLabel: 'Report',
+      title: 'How Indians View India and the World: A Report Based on a CPR–CVoter Survey',
+      venue: 'Centre for Policy Research and CVoter Foundation',
+      year: 'September 2022',
+      meta: 'Team report',
+      tags: 'public opinion survey CVoter India world',
+      url: 'https://cprindia.org/briefsreports/how-indians-view-india-and-the-world/'
+    },
+    {
+      type: 'book',
+      typeLabel: 'Book chapter',
+      title: 'Changing Dynamics of Caste and Politics in India',
+      venue: 'Routledge India',
+      year: '2023/2024',
+      meta: 'In Indian Politics and Political Processes: Ideas, Institutions and Practices, ed. Mithilesh Kumar Jha and Kamal Nayan Choubey, 277–295. With Satakshi Malviya.',
+      tags: 'caste politics india book chapter',
+      url: 'https://doi.org/10.4324/9781003434443-17'
+    },
+    {
+      type: 'op',
+      typeLabel: 'Op-ed',
+      title: 'How politics is shaping stardom and cinema in India',
+      venue: 'Mint',
+      year: '1 March 2023',
+      meta: 'With Rahul Verma',
+      tags: 'cinema politics stardom culture',
+      url: 'https://www.livemint.com/news/india/howpoliticsisshaping-stardom-and-cinema-11677693197435.html'
+    },
+    {
+      type: 'op',
+      typeLabel: 'Op-ed',
+      title: 'India@75 survey: Modi the most popular PM ever, Nehru second',
+      venue: 'Mint',
+      year: '14 August 2022',
+      meta: 'With Rahul Verma',
+      tags: 'india75 survey Modi Nehru public opinion',
+      url: 'https://www.livemint.com/politics/news/india75-survey-modi-the-most-popular-pm-ever-nehru-second-11660480251959.html'
+    },
+    {
+      type: 'op',
+      typeLabel: 'Analysis',
+      title: 'Northeast results suggest BJP’s 2024 strategies are on track',
+      venue: 'Moneycontrol',
+      year: '2023',
+      meta: 'Author page',
+      tags: 'northeast BJP 2024 elections strategy',
+      url: 'https://www.moneycontrol.com/author/shamik-vatsa-21301/'
+    },
+    {
+      type: 'op',
+      typeLabel: 'Analysis',
+      title: 'Goa Polls Results: What truths are revealed about the electoral process?',
+      venue: 'Moneycontrol',
+      year: '21 March 2022',
+      meta: 'With Nishant Ranjan',
+      tags: 'goa polls elections electoral process',
+      url: 'https://www.moneycontrol.com/news/business/goa-polls-results-what-truths-are-revealed-about-the-electoral-process-8255301.html'
+    },
+    {
+      type: 'op',
+      typeLabel: 'Analysis',
+      title: 'Will AAP’s historic win in Punjab Assembly Elections make it a national party, or break it?',
+      venue: 'Moneycontrol',
+      year: '14 March 2022',
+      meta: '',
+      tags: 'AAP punjab assembly elections national party',
+      url: 'https://www.moneycontrol.com/news/politics/will-aaps-historic-win-in-punjab-assembly-elections-make-it-a-national-party-or-break-it-8221911.html'
+    },
+    {
+      type: 'op',
+      typeLabel: 'Analysis',
+      title: 'Assembly Elections 2022 | Why you should take Exit Polls with a pinch of salt',
+      venue: 'Moneycontrol',
+      year: '10 March 2022',
+      meta: 'With Nishant Ranjan',
+      tags: 'assembly elections 2022 exit polls',
+      url: 'https://www.moneycontrol.com/news/politics/assembly-elections-2022-why-you-should-take-exit-polls-with-a-pinch-of-salt-8212731.html'
+    },
+    {
+      type: 'op',
+      typeLabel: 'Analysis',
+      title: 'Punjab elections 2022: Why haven’t strong parties emerged from farmers’ movements?',
+      venue: 'Moneycontrol',
+      year: '21 February 2022',
+      meta: 'With Vaibhav Parik',
+      tags: 'punjab elections farmers movements parties',
+      url: 'https://www.moneycontrol.com/news/politics/punjab-elections-2022-why-havent-strong-parties-emerged-from-farmers-movements-even-after-three-decades-8141661.html'
+    },
+    {
+      type: 'op',
+      typeLabel: 'Analysis',
+      title: 'Uttarakhand Assembly Elections 2022: Why is the CM’s seat so slippery?',
+      venue: 'Moneycontrol',
+      year: '15 February 2022',
+      meta: 'With Vaibhav Parik',
+      tags: 'uttarakhand assembly elections CM seat',
+      url: 'https://www.moneycontrol.com/news/politics/uttarakhand-assembly-elections-why-is-the-cms-seat-so-slippery-8098161.html'
+    }
+  ];
+
+  var pubList = document.getElementById('pubList');
+  var pubSearch = document.getElementById('pubSearch');
+  var pubCount = document.getElementById('pubCount');
+  var pubFilters = document.getElementById('pubFilters');
+  var activePubFilter = 'all';
+
+  function renderPublications() {
+    if (!pubList) return;
+    var q = (pubSearch && pubSearch.value || '').trim().toLowerCase();
+    var filtered = publications.filter(function (p) {
+      var typeOk = activePubFilter === 'all' || p.type === activePubFilter;
+      var text = (p.title + ' ' + p.venue + ' ' + p.tags + ' ' + p.year + ' ' + p.meta).toLowerCase();
+      var searchOk = !q || text.indexOf(q) !== -1;
+      return typeOk && searchOk;
+    });
+
+    if (pubCount) {
+      pubCount.textContent = 'Showing ' + filtered.length + ' of ' + publications.length + ' published works';
+    }
+
+    if (!filtered.length) {
+      pubList.innerHTML = '<div style="padding:26px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px">No matching publications. Try clearing the search or filter.</div>';
+      return;
+    }
+
+    pubList.innerHTML = filtered.map(function (p) {
+      var typeClass = p.type === 'report' ? 'type-report' : (p.type === 'book' ? 'type-book' : 'type-op');
+      var metaParts = [p.venue, p.year];
+      if (p.meta) metaParts.push(p.meta);
+      return '<a class="pub-item" href="' + p.url + '" target="_blank" rel="noopener">' +
+        '<span class="pub-type ' + typeClass + '">' + p.typeLabel + '</span>' +
+        '<span class="pub-body">' +
+          '<span class="pub-title">' + p.title + '</span>' +
+          '<span class="pub-meta"><span class="venue">' + p.venue + '</span> · ' + p.year + (p.meta ? ' · ' + p.meta : '') + '</span>' +
+        '</span>' +
+        '<span class="pub-ext"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span>' +
+      '</a>';
+    }).join('');
+  }
+
+  if (pubFilters) {
+    pubFilters.addEventListener('click', function (e) {
+      var btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      pubFilters.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      activePubFilter = btn.getAttribute('data-filter');
+      renderPublications();
+    });
+  }
+  if (pubSearch) {
+    pubSearch.addEventListener('input', renderPublications);
+  }
+  renderPublications();
+
+  /* ==========================================================
+     NAV, SCROLL PROGRESS, REVEAL, MOBILE MENU
+     ========================================================== */
   var nav = document.getElementById('nav');
   var navLinksEl = document.getElementById('navLinks');
   var hamburger = document.getElementById('hamburger');
   var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
-  var siteView = document.getElementById('siteView');
-  var writingView = document.getElementById('writingView');
-  var writingList = document.getElementById('writingList');
-  var writingPost = document.getElementById('writingPost');
-  var writingCompose = document.getElementById('writingCompose');
-  var postsList = document.getElementById('postsList');
-  var artTitle = document.getElementById('artTitle');
-  var artMeta = document.getElementById('artMeta');
-  var artBody = document.getElementById('artBody');
-  var artActions = document.getElementById('artActions');
-  var composeForm = document.getElementById('composeForm');
-  var toastEl = document.getElementById('toast');
-  var printBtn = document.getElementById('printBtn');
-  var newPostBtn = document.getElementById('newPostBtn');
-  var cancelCompose = document.getElementById('cancelCompose');
-  var exportBtn = document.getElementById('exportBtn');
-
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ==========================================================
-     MARKDOWN → HTML
-     ========================================================== */
-  function esc(s) {
-    return String(s)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
-
-  function inline(s) {
-    return esc(s)
-      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*(.+?)\*/g, '<em>$1</em>')
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-  }
-
-  function mdToHtml(md) {
-    var lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
-    var out = [], para = [], list = [], quote = [];
-
-    function flushPara() { if (para.length) { out.push('<p>' + inline(para.join(' ')) + '</p>'); para = []; } }
-    function flushList() { if (list.length) { out.push('<ul>' + list.map(function (i) { return '<li>' + inline(i) + '</li>'; }).join('') + '</ul>'); list = []; } }
-    function flushQuote() { if (quote.length) { out.push('<blockquote>' + inline(quote.join(' ')) + '</blockquote>'); quote = []; } }
-    function flushAll() { flushPara(); flushList(); flushQuote(); }
-
-    lines.forEach(function (raw) {
-      var line = raw.trim();
-      if (!line) { flushAll(); return; }
-      if (line.indexOf('### ') === 0) { flushAll(); out.push('<h3>' + inline(line.slice(4)) + '</h3>'); return; }
-      if (line.indexOf('## ') === 0) { flushAll(); out.push('<h2>' + inline(line.slice(3)) + '</h2>'); return; }
-      if (line.indexOf('# ') === 0) { flushAll(); out.push('<h2>' + inline(line.slice(2)) + '</h2>'); return; }
-      if (line.indexOf('> ') === 0) { flushPara(); flushList(); quote.push(line.slice(2)); return; }
-      if (line.indexOf('- ') === 0) { flushPara(); flushQuote(); list.push(line.slice(2)); return; }
-      flushList(); flushQuote(); para.push(line);
-    });
-
-    flushAll();
-    return out.join('\n');
-  }
-
-  /* ==========================================================
-     STORAGE + POST DATA
-     ========================================================== */
-  function slugify(str) {
-    return String(str).toLowerCase().trim()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '') || 'post';
-  }
-
-  function formatDate(iso) {
-    if (!iso) return '';
-    var d = new Date(iso + 'T00:00:00');
-    if (isNaN(d.getTime())) return iso;
-    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-  }
-
-  function readMinutes(body) {
-    var words = String(body || '').trim().split(/\s+/).filter(Boolean).length;
-    return Math.max(1, Math.round(words / 200));
-  }
-
-  function loadLocal() {
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      var arr = raw ? JSON.parse(raw) : [];
-      return Array.isArray(arr) ? arr : [];
-    } catch (e) { return []; }
-  }
-
-  function saveLocal(arr) {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); return true; }
-    catch (e) { toast('Could not save — browser storage is full or blocked.'); return false; }
-  }
-
-  function allPosts() {
-    var local = loadLocal().map(function (p) { p._local = true; return p; });
-    var merged = SEED_POSTS.map(function (p) { p._local = false; return p; }).concat(local);
-    return merged.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
-  }
-
-  function findPost(slug) {
-    return allPosts().filter(function (p) { return p.slug === slug; })[0] || null;
-  }
-
-  /* ==========================================================
-     TOAST
-     ========================================================== */
-  var toastTimer = null;
-  function toast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
-  }
-
-  /* ==========================================================
-     VIEW SWITCHING
-     ========================================================== */
-  function showSite() {
-    siteView.hidden = false;
-    writingView.hidden = true;
-  }
-
-  function showWriting(subview, slug) {
-    siteView.hidden = true;
-    writingView.hidden = false;
-
-    writingList.hidden = subview !== 'list';
-    writingPost.hidden = subview !== 'post';
-    writingCompose.hidden = subview !== 'compose';
-
-    if (subview === 'list') renderList();
-    else if (subview === 'post') renderArticle(slug);
-    else if (subview === 'compose') openCompose();
-
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }
-
-  /* ==========================================================
-     RENDER: LIST
-     ========================================================== */
-  function renderList() {
-    var posts = allPosts();
-
-    if (!posts.length) {
-      postsList.innerHTML =
-        '<div class="empty">' +
-          '<div class="empty-icon"><svg class="icon" style="width:24px;height:24px" aria-hidden="true"><use href="#i-book"/></svg></div>' +
-          '<h3>No posts yet</h3>' +
-          '<p>The first essay will appear here. Click “New post” to write one.</p>' +
-          '<button class="btn btn-primary" type="button" id="emptyNew">' +
-            '<svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg> Write the first post' +
-          '</button>' +
-        '</div>';
-      var emptyNew = document.getElementById('emptyNew');
-      if (emptyNew) emptyNew.addEventListener('click', function () { location.hash = '#new'; });
-      return;
-    }
-
-    postsList.innerHTML = posts.map(function (p) {
-      var tags = (p.tags || []).map(function (t) {
-        return '<span class="tag">' + esc(t) + '</span>';
-      }).join('');
-      if (p.draft) tags += '<span class="tag tag--draft">Draft</span>';
-
-      return '' +
-        '<a class="post-card" href="#post/' + encodeURIComponent(p.slug) + '">' +
-          '<div class="post-meta">' +
-            '<span class="post-date">' + esc(formatDate(p.date)) + '</span>' +
-            '<span class="post-tags">' + tags + '</span>' +
-          '</div>' +
-          '<h2 class="post-title">' + esc(p.title) + '</h2>' +
-          '<p class="post-excerpt">' + esc(p.excerpt || '') + '</p>' +
-          '<div class="post-foot">Read the piece <svg class="icon" style="width:15px;height:15px" aria-hidden="true"><use href="#i-arrow"/></svg></div>' +
-        '</a>';
-    }).join('');
-  }
-
-  /* ==========================================================
-     RENDER: ARTICLE
-     ========================================================== */
-  function renderArticle(slug) {
-    var post = findPost(slug);
-    if (!post) { renderList(); return; }
-
-    artTitle.textContent = post.title;
-
-    var tags = (post.tags || []).map(function (t) {
-      return '<span class="tag">' + esc(t) + '</span>';
-    }).join('');
-    if (post.draft) tags += '<span class="tag tag--draft">Draft</span>';
-
-    artMeta.innerHTML =
-      '<span>' + esc(formatDate(post.date)) + '</span>' +
-      '<span>' + readMinutes(post.body) + ' min read</span>' +
-      '<span class="post-tags">' + tags + '</span>';
-
-    artBody.innerHTML = mdToHtml(post.body);
-
-    artActions.innerHTML = '';
-    if (post._local) {
-      var del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'btn btn-outline btn-sm';
-      del.innerHTML = '<svg class="icon" style="width:15px;height:15px" aria-hidden="true"><use href="#i-trash"/></svg> Delete this post';
-      del.addEventListener('click', function () {
-        if (!confirm('Delete “' + post.title + '”? This cannot be undone.')) return;
-        var next = loadLocal().filter(function (p) { return p.slug !== slug; });
-        saveLocal(next);
-        toast('Post deleted');
-        location.hash = '#writing';
-      });
-      artActions.appendChild(del);
-    }
-  }
-
-  /* ==========================================================
-     COMPOSE
-     ========================================================== */
-  function openCompose() {
-    composeForm.reset();
-    document.getElementById('fDate').value = new Date().toISOString().slice(0, 10);
-  }
-
-  composeForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-
-    var title = document.getElementById('fTitle').value.trim();
-    var date = document.getElementById('fDate').value;
-    var tagsRaw = document.getElementById('fTags').value.trim();
-    var excerpt = document.getElementById('fExcerpt').value.trim();
-    var body = document.getElementById('fBody').value.trim();
-    var draft = document.getElementById('fDraft').checked;
-
-    if (!title || !body) { toast('Title and body are required.'); return; }
-
-    var tags = tagsRaw ? tagsRaw.split(',').map(function (t) { return t.trim(); }).filter(Boolean) : [];
-    var slug = slugify(title);
-    var local = loadLocal();
-
-    var taken = local.map(function (p) { return p.slug; }).concat(SEED_POSTS.map(function (p) { return p.slug; }));
-    if (taken.indexOf(slug) !== -1) slug = slug + '-' + Date.now().toString(36);
-
-    local.push({
-      slug: slug, title: title, date: date, tags: tags,
-      excerpt: excerpt || body.slice(0, 160) + (body.length > 160 ? '…' : ''),
-      body: body, draft: draft
-    });
-
-    if (saveLocal(local)) {
-      toast('Post saved');
-      location.hash = '#post/' + encodeURIComponent(slug);
-    }
-  });
-
-  cancelCompose.addEventListener('click', function () { location.hash = '#writing'; });
-
-  exportBtn.addEventListener('click', function () {
-    var local = loadLocal();
-    if (!local.length) { toast('No saved posts to export yet.'); return; }
-
-    var blob = new Blob([JSON.stringify(local, null, 2)], { type: 'application/json' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url; a.download = 'posts.json';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-
-    toast('Downloaded posts.json — paste it into SEED_POSTS');
-  });
-
-  newPostBtn.addEventListener('click', function () { location.hash = '#new'; });
-
-  /* ==========================================================
-     ACTIVE NAV LINK
-     ========================================================== */
-  function setActiveLink() {
-    if (!writingView.hidden) {
-      navAnchors.forEach(function (a) {
-        a.classList.toggle('active', a.hasAttribute('data-writing-link'));
-      });
-      return;
-    }
-
-    var siteAnchors = navAnchors.filter(function (a) { return a.hasAttribute('data-site-link'); });
-    var sections = siteAnchors
-      .map(function (a) { return document.querySelector(a.getAttribute('href')); })
-      .filter(Boolean);
-
-    var pos = window.scrollY + 140;
-    var current = null;
-    sections.forEach(function (sec) { if (sec.offsetTop <= pos) current = sec; });
-    siteAnchors.forEach(function (a) {
-      a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id);
-    });
-  }
-
-  /* ==========================================================
-     ROUTER
-     ========================================================== */
-  function router() {
-    var hash = location.hash;
-
-    if (hash === '#writing') { showWriting('list'); return; }
-    if (hash.indexOf('#post/') === 0) { showWriting('post', decodeURIComponent(hash.slice(6))); return; }
-    if (hash === '#new') { showWriting('compose'); return; }
-
-    showSite();
-
-    if (!hash || hash === '#top') {
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      return;
-    }
-
-    var target = document.getElementById(hash.slice(1));
-    if (target && siteView.contains(target)) {
-      setTimeout(function () {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 30);
-    }
-  }
-
-  window.addEventListener('hashchange', router);
-
-  /* ==========================================================
-     SCROLL PROGRESS + NAV BG
-     ========================================================== */
   var progress = document.getElementById('progress');
+
   function onScrollProgress() {
     var h = document.documentElement;
     var max = h.scrollHeight - h.clientHeight;
@@ -1527,6 +1580,17 @@ a{color:inherit}
   }
   function onScrollNav() {
     nav.classList.toggle('scrolled', window.scrollY > 24);
+  }
+  function setActiveLink() {
+    var sections = navAnchors
+      .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+      .filter(Boolean);
+    var pos = window.scrollY + 140;
+    var current = null;
+    sections.forEach(function (sec) { if (sec.offsetTop <= pos) current = sec; });
+    navAnchors.forEach(function (a) {
+      a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id);
+    });
   }
 
   var ticking = false;
@@ -1540,79 +1604,47 @@ a{color:inherit}
   }, { passive: true });
   window.addEventListener('resize', setActiveLink);
 
-  /* ==========================================================
-     MOBILE MENU
-     ========================================================== */
-  hamburger.addEventListener('click', function () {
-    var open = navLinksEl.classList.toggle('open');
-    hamburger.classList.toggle('open', open);
-    hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  navLinksEl.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A') {
-      navLinksEl.classList.remove('open');
-      hamburger.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-    }
-  });
+  if (hamburger) {
+    hamburger.addEventListener('click', function () {
+      var open = navLinksEl.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    navLinksEl.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        navLinksEl.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
 
-  /* ==========================================================
-     REVEAL ANIMATIONS
-     ========================================================== */
   var revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduceMotion) {
     var revealObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry, i) {
         if (entry.isIntersecting) {
-          entry.target.style.transitionDelay = Math.min(i * 70, 280) + 'ms';
+          entry.target.style.transitionDelay = Math.min(i * 60, 240) + 'ms';
           entry.target.classList.add('is-visible');
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
     revealEls.forEach(function (el) { revealObserver.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
-  /* ==========================================================
-     LANGUAGE BARS
-     ========================================================== */
-  var bars = document.querySelectorAll('.bar > i');
-  function fillBars() {
-    bars.forEach(function (bar) { bar.style.width = (bar.getAttribute('data-width') || 0) + '%'; });
-  }
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    var barObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { fillBars(); barObserver.disconnect(); }
-      });
-    }, { threshold: 0.4 });
-    var langWrap = document.querySelector('.langs');
-    if (langWrap) barObserver.observe(langWrap);
-  } else {
-    fillBars();
-  }
-
-  /* ==========================================================
-     PRINT / SAVE AS PDF
-     ========================================================== */
+  var printBtn = document.getElementById('printBtn');
   if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
 
-  /* ==========================================================
-     YEAR
-     ========================================================== */
   document.querySelectorAll('.year').forEach(function (el) {
     el.textContent = new Date().getFullYear();
   });
 
-  /* ==========================================================
-     GO
-     ========================================================== */
   onScrollProgress();
   onScrollNav();
   setActiveLink();
-  router();
 })();
 </script>
 </body>
