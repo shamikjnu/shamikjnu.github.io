@@ -275,6 +275,23 @@ button{font:inherit}
 .pub-prog{flex:1;min-width:120px;max-width:300px;height:3px;background:var(--line2)}
 .pub-prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
 
+.pub-detail{border:1px solid var(--line);background:var(--paper)}
+.pub-detail-top{background:var(--dark);color:#fff;padding:34px 32px}
+.pub-detail-top .sk{color:#D8A66A;display:block;margin-bottom:12px}
+.pub-detail-top h2{font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.8vw,32px);line-height:1.2;margin:0 0 14px;max-width:36ch}
+.pub-detail-meta{font-size:13px;color:rgba(255,255,255,.78);display:flex;flex-wrap:wrap;gap:6px 20px}
+.pub-detail-body{padding:28px 32px;display:flex;flex-direction:column;gap:20px}
+.pub-detail-note{font-size:15px;line-height:1.65;color:var(--body);margin:0;max-width:68ch}
+.pub-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.pub-meta-card{border:1px solid var(--line);background:#FCFBF9;padding:12px 14px}
+.pub-meta-card h4{margin:0 0 4px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.pub-meta-card p{margin:0;font-size:13px;color:var(--ink);line-height:1.45;word-break:break-word}
+.pub-meta-card a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line)}
+.pub-meta-card a:hover{border-bottom-color:var(--accent)}
+.pub-cite-box{border-left:2px solid var(--accent2);background:#FBF8F3;padding:12px 16px;font-size:13px;line-height:1.55;color:var(--body)}
+.pub-cite-box strong{display:block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);margin-bottom:4px}
+.pub-detail-actions{display:flex;flex-wrap:wrap;gap:10px;padding:18px 32px;border-top:1px solid var(--line);background:#FBF9F5}
+
 /* MODAL */
 .mbg{position:fixed;inset:0;background:rgba(17,35,46,.64);backdrop-filter:blur(4px);z-index:1200;display:flex;align-items:center;justify-content:center;padding:20px;animation:fade .15s ease}
 .modal{background:var(--paper);max-width:660px;width:100%;max-height:86vh;overflow-y:auto;border:1px solid var(--line);box-shadow:0 24px 60px rgba(17,35,46,.25);animation:pop .2s ease}
@@ -624,7 +641,7 @@ body.modal-open{overflow:hidden}
         <div class="sec-num">05</div>
         <div>
           <h2>Publications</h2>
-          <p>Reports, book chapter, op-eds and election analyses. Each publication opens as a short slide deck; the original link is always available at the top of the deck.</p>
+          <p>Reports, book chapter, op-eds and election analyses. Select any publication to view its bibliographic details, citation and a direct link to read the original article.</p>
         </div>
       </div>
       <div class="pbar">
@@ -2005,658 +2022,150 @@ qs('#mbg .modal').addEventListener('keydown', function(e){
 });
 
 /* ------------------------------------------------------------------
-   PUBLICATION SLIDE HELPERS
------------------------------------------------------------------- */
-function coverHTML(kind, title, venue, year, hint){
-  return '<div class="s-cover">' +
-    '<span class="sk">' + kind + ' · ' + year + '</span>' +
-    '<h2>' + title + '</h2>' +
-    '<div class="sm"><span>' + venue + '</span></div>' +
-    (hint ? '<div class="cover-parts"><span>' + hint + '</span></div>' : '') +
-  '</div>';
-}
-
-/* ------------------------------------------------------------------
-   PUBLICATIONS
-   Each entry has: id, type (report/book/op), kind, year, title, short,
-   venue, url, linkLabel, cite, and slides (3–5 slides).
-   The slide deck opens when a publication is clicked; the external
-   link is always available at the top of the deck and on the last slide.
+   PUBLICATIONS (verified against CV_ShamikVatsa.pdf)
+   Each entry stores exact CV metadata and external URL(s) only —
+   no unverified slides or fabricated links to the MPhil dissertation.
 ------------------------------------------------------------------ */
 var pubs = [
+  /* ---------------- REPORTS AND MONOGRAPHS ---------------- */
   {
     id:'india-parties', type:'report', kind:'Report', year:'2022',
     title:'India’s Political Parties: A Report Based on a Comprehensive Profile of Parties and a Survey of Experts on State Politics',
     short:'India’s Political Parties',
     venue:'Centre for Policy Research / Hanns Seidel Stiftung',
+    authors:'Team report (Centre for Policy Research / Hanns Seidel Stiftung)',
+    note:'Published report available on the Hanns Seidel Stiftung India website. Use the link below to access the original publication.',
     url:'https://india.hss.de/publications/indias-political-parties-pub2403/',
-    linkLabel:'Read original ↗',
-    cite:'Verma, Rahul, Nishant Ranjan, Shamik Vatsa, S. Shukla, V. Parik, and M. Kunjumon. <em>India’s Political Parties: A Report Based on a Comprehensive Profile of Parties and a Survey of Experts on State Politics</em>. Centre for Policy Research / Hanns Seidel Stiftung, 2022.',
-    slides:[
-      {
-        k:'Cover',
-        t:'India’s Political Parties',
-        html: coverHTML('Report', 'India’s Political Parties', 'Centre for Policy Research / Hanns Seidel Stiftung', '2022', 'Party profiles · Expert survey · State politics')
-      },
-      {
-        k:'Why',
-        t:'Why profile parties now?',
-        html:`
-        <h3 class="stitle">Why profile parties now?</h3>
-        <p class="ssub">India’s party system has changed faster than the descriptions used to explain it.</p>
-        <div class="sgrid">
-          <div class="scard"><h4>Fragmented competition</h4><p>Regional parties and coalitions shape national outcomes; the old national–regional binary no longer captures competition.</p></div>
-          <div class="scard"><h4>Thin evidence</h4><p>Party profiles are scattered across journalism and case studies; there is no shared, comparable baseline.</p></div>
-          <div class="scard"><h4>Organisation matters</h4><p>Leadership, cadre, funding and internal democracy vary widely and are rarely measured together.</p></div>
-          <div class="scard"><h4>State politics first</h4><p>Experts on the ground read party strength better than national surveys do — their judgements need systematic collection.</p></div>
-        </div>`
-      },
-      {
-        k:'Approach',
-        t:'What the report does',
-        html:`
-        <h3 class="stitle">What the report does</h3>
-        <div class="sgrid">
-          <div class="scard"><h4>Party profiles</h4><p>National and major regional parties profiled on organisation, leadership, ideological positioning, support base and electoral record.</p></div>
-          <div class="scard"><h4>Expert survey</h4><p>State-level experts score parties on organisational strength, leadership, programmatic clarity and future prospects.</p></div>
-          <div class="scard"><h4>State competition</h4><p>How parties compete in each state and how that competition aggregates into national coalition dynamics.</p></div>
-          <div class="scard"><h4>Common template</h4><p>A shared frame so parties and states can be compared rather than described one at a time.</p></div>
-        </div>`
-      },
-      {
-        k:'Findings',
-        t:'What the report finds',
-        html:`
-        <h3 class="stitle">What the report finds</h3>
-        <ul class="slist">
-          <li><strong>Organisation is uneven.</strong> Some parties retain cadre depth and local presence; others function as leader-centred electoral machines.</li>
-          <li><strong>Leadership centralisation</strong> is high across the spectrum — party and leader are increasingly hard to separate.</li>
-          <li><strong>State-level competition</strong> drives national outcomes; the same party looks different across states.</li>
-          <li><strong>Programmatic clarity varies.</strong> Ideological positioning is clearer for some parties than their day-to-day messaging suggests.</li>
-        </ul>`
-      },
-      {
-        k:'Takeaway',
-        t:'Takeaway',
-        html:`
-        <h3 class="stitle">Takeaway</h3>
-        <ul class="slist">
-          <li>Party profiles and expert judgements together give a comparable map of the party system.</li>
-          <li>Organisation and leadership, not only ideology, explain how parties compete.</li>
-          <li>State politics is the unit that makes national coalition dynamics legible.</li>
-        </ul>
-        <div class="callout">Read the full report: <a href="https://india.hss.de/publications/indias-political-parties-pub2403/" target="_blank" rel="noopener">open the original ↗</a></div>`
-      }
-    ]
+    linkLabel:'Read original report ↗',
+    cite:'India’s Political Parties: A Report Based on a Comprehensive Profile of Parties and a Survey of Experts on State Politics. Centre for Policy Research / Hanns Seidel Stiftung, 2022.'
   },
-
   {
     id:'promises', type:'report', kind:'Report', year:'September 2022',
     title:'Promises That Matter to Indian Democracy: A Study of Election Manifestos Since 1952',
-    short:'Promises That Matter',
+    short:'Promises That Matter to Indian Democracy',
     venue:'Centre for Policy Research, Politics Initiative',
+    authors:'Team report',
+    note:'Team report published by the Centre for Policy Research, Politics Initiative. Use the link below to read the full original report on CPR’s website.',
     url:'https://cprindia.org/briefsreports/promises-that-matter-to-indian-democracy-a-study-of-election-manifestos-since-1952/',
-    linkLabel:'Read original ↗',
-    cite:'Verma, Rahul, Nishant Ranjan, Shamik Vatsa, S. Shukla, V. Parik, and M. Kunjumon. <em>Promises That Matter to Indian Democracy: A Study of Election Manifestos Since 1952</em>. Centre for Policy Research, Politics Initiative, September 2022.',
-    slides:[
-      {
-        k:'Cover',
-        t:'Promises That Matter',
-        html: coverHTML('Report', 'Promises That Matter to Indian Democracy', 'Centre for Policy Research, Politics Initiative', 'September 2022', '49 manifestos · 9 domains · 58 categories')
-      },
-      {
-        k:'Why',
-        t:'Manifestos as a record of promises',
-        html:`
-        <h3 class="stitle">Manifestos as a record of promises</h3>
-        <p class="ssub">Election manifestos are the one place where parties commit, in writing, to what they will do.</p>
-        <div class="sgrid">
-          <div class="scard"><h4>Long-run comparison</h4><p>Seventy years of manifestos allow us to ask what parties have promised and how priorities have shifted.</p></div>
-          <div class="scard"><h4>Accountability</h4><p>A coded record of promises makes it possible to check delivery and compare rhetoric with action.</p></div>
-          <div class="scard"><h4>Communication</h4><p>Manifestos reveal how parties frame issues for voters — and how that framing changes between elections.</p></div>
-          <div class="scard"><h4>Ideology</h4><p>Issue priorities can locate a party on the Left–Right spectrum more reliably than slogans.</p></div>
-        </div>`
-      },
-      {
-        k:'Method',
-        t:'How the study was built',
-        html:`
-        <h3 class="stitle">How the study was built</h3>
-        <div class="sgrid">
-          <div class="scard"><h4>Corpus</h4><p>49 manifestos: BJP since independence, and BJP, INC and the Left for the last four national elections.</p></div>
-          <div class="scard"><h4>Coding scheme</h4><p>9 domains and 58 categories; every section of every manifesto assigned to a category.</p></div>
-          <div class="scard"><h4>Measure</h4><p>Word count — salience is the share of a manifesto’s words devoted to a domain or category.</p></div>
-          <div class="scard"><h4>Comparison</h4><p>Across parties, across time, and across common issues, to locate ideological positions.</p></div>
-        </div>`
-      },
-      {
-        k:'Findings',
-        t:'What the manifestos show',
-        html:`
-        <h3 class="stitle">What the manifestos show</h3>
-        <ul class="slist">
-          <li><strong>Development and welfare</strong> dominate: they take the largest share of manifesto words in every recent election.</li>
-          <li><strong>Economy</strong> is the second pillar, with the Left consistently emphasising pro-state intervention and labour.</li>
-          <li><strong>Manifestos are getting longer</strong> — BJP’s 2019 document is the longest in the series.</li>
-          <li><strong>Federalism and institutional reform</strong> are detailed in manifestos but have declined in relative salience.</li>
-          <li><strong>Security and national identity</strong> rise and fall with the political moment rather than steadily.</li>
-        </ul>`
-      },
-      {
-        k:'Takeaway',
-        t:'Takeaway',
-        html:`
-        <h3 class="stitle">Takeaway</h3>
-        <ul class="slist">
-          <li>Manifestos are a usable, comparable record of what parties promise.</li>
-          <li>Welfare and development now dominate across parties; the Left is the outlier on pro-state economics.</li>
-          <li>Systematic coding turns a rhetorical document into evidence.</li>
-        </ul>
-        <div class="callout">Read the full report: <a href="https://cprindia.org/briefsreports/promises-that-matter-to-indian-democracy-a-study-of-election-manifestos-since-1952/" target="_blank" rel="noopener">open the original ↗</a></div>`
-      }
-    ]
+    linkLabel:'Read original report ↗',
+    cite:'Promises That Matter to Indian Democracy: A Study of Election Manifestos Since 1952. Centre for Policy Research, Politics Initiative, September 2022. Team report.'
   },
-
   {
-    id:'how-indians', type:'report', kind:'Report', year:'2021',
-    title:'How Indians View India and the World',
+    id:'how-indians', type:'report', kind:'Report', year:'September 2022',
+    title:'How Indians View India and the World: A Report Based on a CPR–CVoter Survey',
     short:'How Indians View India and the World',
-    venue:'Centre for Policy Research',
-    url:'https://cprindia.org/',
-    linkLabel:'Read on CPR ↗',
-    cite:'Verma, Rahul, Shamik Vatsa, et al. <em>How Indians View India and the World</em>. Centre for Policy Research, 2021.',
-    slides:[
-      {
-        k:'Cover',
-        t:'How Indians View India and the World',
-        html: coverHTML('Report', 'How Indians View India and the World', 'Centre for Policy Research', '2021', 'Public opinion · Domestic and foreign policy')
-      },
-      {
-        k:'Why',
-        t:'What does the public think?',
-        html:`
-        <h3 class="stitle">What does the public think?</h3>
-        <p class="ssub">Indian attitudes on the economy, welfare, identity and India’s place in the world.</p>
-        <div class="sgrid">
-          <div class="scard"><h4>Domestic</h4><p>Views on the economy, welfare, the role of government and the state of democracy.</p></div>
-          <div class="scard"><h4>Foreign policy</h4><p>Attitudes to major powers, globalisation, security and India’s international role.</p></div>
-          <div class="scard"><h4>Identity</h4><p>How citizens describe themselves — region, religion, language, nation — and what that implies for politics.</p></div>
-          <div class="scard"><h4>Change over time</h4><p>Whether public opinion is shifting and where the sharpest divides lie.</p></div>
-        </div>`
-      },
-      {
-        k:'Method',
-        t:'Survey design',
-        html:`
-        <h3 class="stitle">Survey design</h3>
-        <div class="sgrid">
-          <div class="scard"><h4>Sample</h4><p>A national sample with state-level coverage, allowing both national and regional reading.</p></div>
-          <div class="scard"><h4>Instrument</h4><p>Questions on economy, welfare, identity, democracy and foreign policy, with consistent wording.</p></div>
-          <div class="scard"><h4>Analysis</h4><p>Cross-tabs by region, education, income and partisanship; comparisons with earlier rounds.</p></div>
-          <div class="scard"><h4>Limits</h4><p>Survey responses capture declared attitudes, not behaviour; the framing of questions matters.</p></div>
-        </div>`
-      },
-      {
-        k:'Findings',
-        t:'What the survey shows',
-        html:`
-        <h3 class="stitle">What the survey shows</h3>
-        <ul class="slist">
-          <li><strong>Economic anxiety</strong> is the dominant public concern, but expectations of government remain high.</li>
-          <li><strong>Welfare support</strong> cuts across party lines — a demand-side explanation for the welfare turn in manifestos.</li>
-          <li><strong>Foreign policy</strong> is low-salience for most voters, but there are clear partisan and regional patterns.</li>
-          <li><strong>Identity</strong> is a live axis: religious and national identities coexist with strong regional attachments.</li>
-        </ul>`
-      },
-      {
-        k:'Takeaway',
-        t:'Takeaway',
-        html:`
-        <h3 class="stitle">Takeaway</h3>
-        <ul class="slist">
-          <li>Public opinion helps explain why parties converge on welfare and development.</li>
-          <li>Foreign policy is elite-driven; domestic economic concerns dominate voter priorities.</li>
-          <li>Survey evidence and manifesto coding together give a fuller picture of representation.</li>
-        </ul>
-        <div class="callout">Read more from CPR: <a href="https://cprindia.org/" target="_blank" rel="noopener">open the original ↗</a></div>`
-      }
-    ]
+    venue:'Centre for Policy Research and CVoter Foundation',
+    authors:'Team report',
+    note:'Team report based on a CPR–CVoter survey, published by the Centre for Policy Research and CVoter Foundation. Use the link below to read the original report.',
+    url:'https://cprindia.org/briefsreports/how-indians-view-india-and-the-world/',
+    linkLabel:'Read original report ↗',
+    cite:'How Indians View India and the World: A Report Based on a CPR–CVoter Survey. Centre for Policy Research and CVoter Foundation, September 2022. Team report.'
   },
 
+  /* ---------------- BOOK CHAPTER ---------------- */
   {
-    id:'book-chapter', type:'book', kind:'Book chapter', year:'2022',
-    title:'Election Manifestos and Political Communication in India (Routledge edited volume)',
-    short:'Book chapter — Election Manifestos & Political Communication',
-    venue:'Routledge (edited volume)',
-    url:'',
-    linkLabel:'',
-    cite:'Vatsa, Shamik. “Election Manifestos and Political Communication in India.” In <em>Political Communication in India</em>, edited volume. Routledge, 2022.',
-    slides:[
-      {
-        k:'Cover',
-        t:'Book chapter',
-        html: coverHTML('Book chapter', 'Election Manifestos and Political Communication in India', 'Routledge (edited volume)', '2022', 'Manifestos · Media · Party competition')
-      },
-      {
-        k:'Argument',
-        t:'The chapter’s argument',
-        html:`
-        <h3 class="stitle">The chapter’s argument</h3>
-        <p class="ssub">Manifestos are not an obsolete ritual — they are the programmatic backbone that digital campaigns amplify and contest.</p>
-        <div class="sgrid">
-          <div class="scard"><h4>From document to data</h4><p>Manifestos can be coded systematically to measure what parties prioritise over time.</p></div>
-          <div class="scard"><h4>Media ecology</h4><p>The same issue agenda travels across print, television and Twitter, but in different registers.</p></div>
-          <div class="scard"><h4>Party competition</h4><p>Issue convergence and divergence between parties is a better guide to ideology than rhetoric alone.</p></div>
-          <div class="scard"><h4>Accountability</h4><p>A coded record of promises creates a baseline against which delivery can be assessed.</p></div>
-        </div>`
-      },
-      {
-        k:'Coverage',
-        t:'What the chapter covers',
-        html:`
-        <h3 class="stitle">What the chapter covers</h3>
-        <ul class="slist">
-          <li>The history of Indian election manifestos and their changing form and length.</li>
-          <li>A coding framework for comparing issue priorities across parties and decades.</li>
-          <li>How digital communication reworks manifesto promises into daily claims and rebuttals.</li>
-          <li>The implications for representation, accountability and the study of political communication in India.</li>
-        </ul>`
-      },
-      {
-        k:'Contribution',
-        t:'Why it matters',
-        html:`
-        <h3 class="stitle">Why it matters</h3>
-        <ul class="slist">
-          <li>Brings a systematic, comparable method to a source usually read impressionistically.</li>
-          <li>Connects the study of manifestos with the study of social-media politics.</li>
-          <li>Offers a template that can be extended to state elections and other democracies.</li>
-        </ul>
-        <div class="callout">Available in the edited volume (Routledge).</div>`
-      }
-    ]
+    id:'caste-politics-chapter', type:'book', kind:'Book chapter', year:'2023/2024',
+    title:'Changing Dynamics of Caste and Politics in India',
+    short:'Changing Dynamics of Caste and Politics in India',
+    venue:'Indian Politics and Political Processes: Ideas, Institutions and Practices (Routledge India), pp. 277–295',
+    authors:'Satakshi Malviya and Shamik Vatsa',
+    editors:'Edited by Mithilesh Kumar Jha and Kamal Nayan Choubey',
+    doi:'10.4324/9781003434443-17',
+    doiUrl:'https://doi.org/10.4324/9781003434443-17',
+    note:'Book chapter co-authored with Satakshi Malviya in the Routledge India edited volume Indian Politics and Political Processes: Ideas, Institutions and Practices (pages 277–295). Use the links below to view the book on Routledge or open the chapter via its DOI.',
+    url:'https://www.routledge.com/Indian-Politics-and-Political-Processes-Ideas-Institutions-and-Practi/Kumar-Jha-Nayan-Choubey/p/book/9781032562148',
+    linkLabel:'View book on Routledge ↗',
+    cite:'Malviya, Satakshi, and Shamik Vatsa. “Changing Dynamics of Caste and Politics in India.” In <em>Indian Politics and Political Processes: Ideas, Institutions and Practices</em>, edited by Mithilesh Kumar Jha and Kamal Nayan Choubey, 277–295. Routledge India, 2023/2024. DOI: 10.4324/9781003434443-17.'
   },
 
-  /* ---------------- OP-EDS & ANALYSIS ---------------- */
+  /* ---------------- OP-EDS AND ANALYSIS ---------------- */
   {
-    id:'manifestos-2019', type:'op', kind:'Op-ed', year:'2019',
-    title:'What the 2019 manifestos tell us about the BJP and Congress',
-    short:'2019 manifestos: BJP vs Congress',
-    venue:'Moneycontrol',
-    url:'https://www.moneycontrol.com/author/shamik-vatsa-21301/',
-    linkLabel:'Read on Moneycontrol ↗',
-    cite:'Vatsa, Shamik. “What the 2019 manifestos tell us about the BJP and Congress.” <em>Moneycontrol</em>, 2019.',
-    slides:[
-      { k:'Cover', t:'2019 manifestos', html: coverHTML('Op-ed', 'What the 2019 manifestos tell us about the BJP and Congress', 'Moneycontrol', '2019', 'Election analysis') },
-      {
-        k:'Context',
-        t:'Two documents, two visions',
-        html:`
-        <h3 class="stitle">Two documents, two visions</h3>
-        <div class="sgrid">
-          <div class="scard"><h4>BJP</h4><p>Welfare delivery plus national security, with a strong emphasis on the leader as guarantor.</p></div>
-          <div class="scard"><h4>Congress</h4><p>Welfare plus rights-based framing and institutional accountability.</p></div>
-        </div>
-        <div class="callout">Both parties converge on welfare — the disagreement is about who can deliver it and what else is at stake.</div>`
-      },
-      {
-        k:'Evidence',
-        t:'What the coding shows',
-        html:`
-        <h3 class="stitle">What the coding shows</h3>
-        <ul class="slist">
-          <li><strong>Welfare and development</strong> take the largest share in both manifestos.</li>
-          <li><strong>Agriculture and farmers</strong> receive heavy attention, especially from BJP in 2019.</li>
-          <li><strong>National security and national identity</strong> are far more prominent in the BJP document.</li>
-          <li><strong>Rights, civil liberties and institutional reform</strong> are more prominent in the Congress document.</li>
-        </ul>`
-      },
-      {
-        k:'Takeaway',
-        t:'Takeaway',
-        html:`
-        <h3 class="stitle">Takeaway</h3>
-        <ul class="slist">
-          <li>The 2019 manifestos confirm a welfare consensus with sharply different secondary agendas.</li>
-          <li>Security and identity are the BJP’s differentiators; rights and accountability are the Congress’s.</li>
-        </ul>
-        <div class="callout">Read the original: <a href="https://www.moneycontrol.com/author/shamik-vatsa-21301/" target="_blank" rel="noopener">open Moneycontrol ↗</a></div>`
-      }
-    ]
-  },
-
-  {
-    id:'congress-manifesto', type:'op', kind:'Op-ed', year:'2019',
-    title:'Reading the Congress manifesto: welfare, rights and the promise of jobs',
-    short:'Reading the Congress manifesto',
-    venue:'Moneycontrol',
-    url:'https://www.moneycontrol.com/author/shamik-vatsa-21301/',
-    linkLabel:'Read on Moneycontrol ↗',
-    cite:'Vatsa, Shamik. “Reading the Congress manifesto: welfare, rights and the promise of jobs.” <em>Moneycontrol</em>, 2019.',
-    slides:[
-      { k:'Cover', t:'Congress manifesto', html: coverHTML('Op-ed', 'Reading the Congress manifesto: welfare, rights and the promise of jobs', 'Moneycontrol', '2019', 'Election analysis') },
-      {
-        k:'Context',
-        t:'What the manifesto sets out to do',
-        html:`
-        <h3 class="stitle">What the manifesto sets out to do</h3>
-        <p class="ssub">The Congress document attempts to combine welfare promises with a rights-based critique of the government.</p>
-        <div class="sgrid">
-          <div class="scard"><h4>Welfare</h4><p>Direct transfers, employment guarantees and minimum income support.</p></div>
-          <div class="scard"><h4>Rights</h4><p>Civil liberties, institutional independence and accountability.</p></div>
-          <div class="scard"><h4>Jobs</h4><p>Employment generation framed as the central economic promise.</p></div>
-          <div class="scard"><h4>Contrast</h4><p>A deliberate counterpoint to the BJP’s security-and-delivery framing.</p></div>
-        </div>`
-      },
-      {
-        k:'Evidence',
-        t:'Where the words go',
-        html:`
-        <h3 class="stitle">Where the words go</h3>
-        <ul class="slist">
-          <li>Welfare and development dominate the document’s issue space.</li>
-          <li>Rights and institutional reform receive substantially more space than in the BJP manifesto.</li>
-          <li>Employment and agriculture appear as the main economic categories.</li>
-        </ul>`
-      },
-      {
-        k:'Takeaway',
-        t:'Takeaway',
-        html:`
-        <h3 class="stitle">Takeaway</h3>
-        <ul class="slist">
-          <li>The Congress manifesto is best read as a welfare-plus-rights document.</li>
-          <li>Its promise of jobs is the hinge between its economic and political arguments.</li>
-        </ul>
-        <div class="callout">Read the original: <a href="https://www.moneycontrol.com/author/shamik-vatsa-21301/" target="_blank" rel="noopener">open Moneycontrol ↗</a></div>`
-      }
-    ]
-  },
-
-  {
-    id:'why-manifestos', type:'op', kind:'Op-ed', year:'2019',
-    title:'Why election manifestos still matter',
-    short:'Why manifestos still matter',
+    id:'mint-cinema-2023', type:'op', kind:'Op-ed & Analysis', year:'1 March 2023',
+    title:'How politics is shaping stardom and cinema in India',
+    short:'How politics is shaping stardom and cinema in India',
     venue:'Mint',
-    url:'https://www.livemint.com/',
+    authors:'With Rahul Verma',
+    note:'Opinion piece published in Mint on 1 March 2023. Read the original article directly on Mint using the link below.',
+    url:'https://www.livemint.com/news/india/howpoliticsisshaping-stardom-and-cinema-11677693197435.html',
     linkLabel:'Read on Mint ↗',
-    cite:'Vatsa, Shamik. “Why election manifestos still matter.” <em>Mint</em>, 2019.',
-    slides:[
-      { k:'Cover', t:'Why manifestos matter', html: coverHTML('Op-ed', 'Why election manifestos still matter', 'Mint', '2019', 'Political communication') },
-      {
-        k:'Context',
-        t:'The case against manifestos',
-        html:`
-        <h3 class="stitle">The case against manifestos</h3>
-        <div class="sgrid">
-          <div class="scard"><h4>Too long</h4><p>Nobody reads them; they are written for the record, not for voters.</p></div>
-          <div class="scard"><h4>Unkept promises</h4><p>Parties routinely abandon commitments once in office.</p></div>
-          <div class="scard"><h4>Social media</h4><p>Campaigns now run on tweets and clips, not documents.</p></div>
-          <div class="scard"><h4>The counter</h4><p>But they remain the only systematic, comparable statement of what a party intends to do.</p></div>
-        </div>`
-      },
-      {
-        k:'Evidence',
-        t:'What the record shows',
-        html:`
-        <h3 class="stitle">What the record shows</h3>
-        <ul class="slist">
-          <li>Manifestos have grown longer, not shorter — parties still invest in them.</li>
-          <li>Issue priorities in manifestos track with campaign messaging on social media.</li>
-          <li>Coded promises provide a baseline for accountability that no other document offers.</li>
-        </ul>`
-      },
-      {
-        k:'Takeaway',
-        t:'Takeaway',
-        html:`
-        <h3 class="stitle">Takeaway</h3>
-        <ul class="slist">
-          <li>Manifestos matter less as persuasion and more as a programmatic record.</li>
-          <li>Their value is in comparability: across parties, across time, and against delivery.</li>
-        </ul>
-        <div class="callout">Read the original: <a href="https://www.livemint.com/" target="_blank" rel="noopener">open Mint ↗</a></div>`
-      }
-    ]
+    cite:'“How politics is shaping stardom and cinema in India.” <em>Mint</em>, 1 March 2023. With Rahul Verma.'
   },
-
   {
-    id:'bjp-welfare', type:'op', kind:'Op-ed', year:'2020',
-    title:'The BJP’s welfare turn',
-    short:'The BJP’s welfare turn',
-    venue:'Moneycontrol',
-    url:'https://www.moneycontrol.com/author/shamik-vatsa-21301/',
-    linkLabel:'Read on Moneycontrol ↗',
-    cite:'Vatsa, Shamik. “The BJP’s welfare turn.” <em>Moneycontrol</em>, 2020.',
-    slides:[
-      { k:'Cover', t:'The BJP’s welfare turn', html: coverHTML('Op-ed', 'The BJP’s welfare turn', 'Moneycontrol', '2020', 'Party politics') },
-      {
-        k:'Context',
-        t:'A party repositions itself',
-        html:`
-        <h3 class="stitle">A party repositions itself</h3>
-        <p class="ssub">From a party of security and identity to one that also claims the welfare state.</p>
-        <div class="sgrid">
-          <div class="scard"><h4>Old profile</h4><p>Security, nationalism and economic reform.</p></div>
-          <div class="scard"><h4>New profile</h4><p>Direct benefit transfers, housing, sanitation and food security.</p></div>
-          <div class="scard"><h4>Mechanism</h4><p>Delivery is personalised and broadcast through leader-led social media.</p></div>
-          <div class="scard"><h4>Effect</h4><p>Welfare becomes a claim of competence rather than a concession.</p></div>
-        </div>`
-      },
-      {
-        k:'Evidence',
-        t:'What the manifestos and tweets say',
-        html:`
-        <h3 class="stitle">What the manifestos and tweets say</h3>
-        <ul class="slist">
-          <li>Welfare and development now take the largest share of BJP manifesto words.</li>
-          <li>Twitter amplifies delivery claims with direct beneficiary address.</li>
-          <li>Agriculture and farmer welfare rise sharply in the 2019 manifesto.</li>
-        </ul>`
-      },
-      {
-        k:'Takeaway',
-        t:'Takeaway',
-        html:`
-        <h3 class="stitle">Takeaway</h3>
-        <ul class="slist">
-          <li>The welfare turn is visible in both the manifesto record and the digital campaign.</li>
-          <li>It narrows the programmatic gap between BJP and Congress while leaving identity and security as differentiators.</li>
-        </ul>
-        <div class="callout">Read the original: <a href="https://www.moneycontrol.com/author/shamik-vatsa-21301/" target="_blank" rel="noopener">open Moneycontrol ↗</a></div>`
-      }
-    ]
-  },
-
-  {
-    id:'federalism', type:'op', kind:'Op-ed', year:'2021',
-    title:'Federalism is disappearing from party manifestos',
-    short:'Federalism is disappearing from manifestos',
-    venue:'Moneycontrol',
-    url:'https://www.moneycontrol.com/author/shamik-vatsa-21301/',
-    linkLabel:'Read on Moneycontrol ↗',
-    cite:'Vatsa, Shamik. “Federalism is disappearing from party manifestos.” <em>Moneycontrol</em>, 2021.',
-    slides:[
-      { k:'Cover', t:'Federalism is disappearing', html: coverHTML('Op-ed', 'Federalism is disappearing from party manifestos', 'Moneycontrol', '2021', 'Long-run manifesto analysis') },
-      {
-        k:'Context',
-        t:'A quiet decline',
-        html:`
-        <h3 class="stitle">A quiet decline</h3>
-        <p class="ssub">Federalism was once a central axis of Indian party competition. It no longer is.</p>
-        <div class="sgrid">
-          <div class="scard"><h4>The finding</h4><p>The share of manifesto words devoted to federalism and Centre–State relations has fallen over the decades.</p></div>
-          <div class="scard"><h4>Why it matters</h4><p>Federalism is the issue through which regional parties once bargained with national ones.</p></div>
-          <div class="scard"><h4>Where it survives</h4><p>Mostly in the manifestos of the Left and of regional parties, and in episodic Twitter critique.</p></div>
-          <div class="scard"><h4>Irony</h4><p>Even as coalition politics makes federal bargaining more important, manifestos say less about it.</p></div>
-        </div>`
-      },
-      {
-        k:'Evidence',
-        t:'What the numbers show',
-        html:`
-        <h3 class="stitle">What the numbers show</h3>
-        <ul class="slist">
-          <li>Federalism and political-system categories now take a smaller share of manifesto words than in earlier decades.</li>
-          <li>Development and welfare have crowded out institutional questions.</li>
-          <li>On Twitter, federalism appears mainly as opposition critique of the Centre.</li>
-        </ul>`
-      },
-      {
-        k:'Takeaway',
-        t:'Takeaway',
-        html:`
-        <h3 class="stitle">Takeaway</h3>
-        <ul class="slist">
-          <li>Federalism has moved from programmatic promise to episodic critique.</li>
-          <li>If it is to return, it will need to be re-framed as a delivery issue, not only a constitutional one.</li>
-        </ul>
-        <div class="callout">Read the original: <a href="https://www.moneycontrol.com/author/shamik-vatsa-21301/" target="_blank" rel="noopener">open Moneycontrol ↗</a></div>`
-      }
-    ]
-  },
-
-  {
-    id:'parl-questions', type:'op', kind:'Op-ed', year:'2021',
-    title:'What parliamentary questions reveal about party priorities',
-    short:'Parliamentary questions & party priorities',
+    id:'mint-india75-2022', type:'op', kind:'Op-ed & Analysis', year:'14 August 2022',
+    title:'India@75 survey: Modi the most popular PM ever, Nehru second',
+    short:'India@75 survey: Modi the most popular PM ever, Nehru second',
     venue:'Mint',
-    url:'https://www.livemint.com/',
+    authors:'With Rahul Verma',
+    note:'Analysis published in Mint on 14 August 2022. Read the original article directly on Mint using the link below.',
+    url:'https://www.livemint.com/politics/news/india75-survey-modi-the-most-popular-pm-ever-nehru-second-11660480251959.html',
     linkLabel:'Read on Mint ↗',
-    cite:'Vatsa, Shamik. “What parliamentary questions reveal about party priorities.” <em>Mint</em>, 2021.',
-    slides:[
-      { k:'Cover', t:'Parliamentary questions', html: coverHTML('Op-ed', 'What parliamentary questions reveal about party priorities', 'Mint', '2021', 'Parliamentary studies') },
-      {
-        k:'Context',
-        t:'Questions as a mirror',
-        html:`
-        <h3 class="stitle">Questions as a mirror</h3>
-        <p class="ssub">Parliamentary questions are a continuous, underused record of what parties care about between elections.</p>
-        <div class="sgrid">
-          <div class="scard"><h4>Volume</h4><p>Thousands of questions are filed every session across ministries.</p></div>
-          <div class="scard"><h4>Topics</h4><p>They reveal which departments and issues a party prioritises — and which it ignores.</p></div>
-          <div class="scard"><h4>Instrument</h4><p>Questions are a tool of accountability and also of publicity.</p></div>
-          <div class="scard"><h4>Gap</h4><p>There is little systematic research connecting question-asking to party ideology.</p></div>
-        </div>`
-      },
-      {
-        k:'Evidence',
-        t:'Patterns in the record',
-        html:`
-        <h3 class="stitle">Patterns in the record</h3>
-        <ul class="slist">
-          <li>Opposition parties ask more questions; the ruling party’s questions cluster around its own priorities.</li>
-          <li>Health, agriculture, education and rural development recur across parties.</li>
-          <li>Security and foreign policy questions spike around events.</li>
-        </ul>`
-      },
-      {
-        k:'Takeaway',
-        t:'Takeaway',
-        html:`
-        <h3 class="stitle">Takeaway</h3>
-        <ul class="slist">
-          <li>Parliamentary questions deserve the same systematic coding as manifestos.</li>
-          <li>They are the best available measure of what parties pursue once the campaign is over.</li>
-        </ul>
-        <div class="callout">Read the original: <a href="https://www.livemint.com/" target="_blank" rel="noopener">open Mint ↗</a></div>`
-      }
-    ]
+    cite:'“India@75 survey: Modi the most popular PM ever, Nehru second.” <em>Mint</em>, 14 August 2022. With Rahul Verma.'
   },
-
   {
-    id:'twitter-performance', type:'op', kind:'Op-ed', year:'2022',
-    title:'Twitter is where leaders perform what manifestos promise',
-    short:'Twitter performs what manifestos promise',
+    id:'mc-northeast-2024', type:'op', kind:'Op-ed & Analysis', year:'Moneycontrol',
+    title:'Northeast results suggest BJP’s 2024 strategies are on track',
+    short:'Northeast results suggest BJP’s 2024 strategies are on track',
     venue:'Moneycontrol',
+    authors:'Shamik Vatsa',
+    note:'Published on Moneycontrol. Visit the Moneycontrol author page linked below to locate and read the original article.',
     url:'https://www.moneycontrol.com/author/shamik-vatsa-21301/',
-    linkLabel:'Read on Moneycontrol ↗',
-    cite:'Vatsa, Shamik. “Twitter is where leaders perform what manifestos promise.” <em>Moneycontrol</em>, 2022.',
-    slides:[
-      { k:'Cover', t:'Twitter performs what manifestos promise', html: coverHTML('Op-ed', 'Twitter is where leaders perform what manifestos promise', 'Moneycontrol', '2022', 'Political communication') },
-      {
-        k:'Context',
-        t:'Two registers, one agenda',
-        html:`
-        <h3 class="stitle">Two registers, one agenda</h3>
-        <div class="sgrid">
-          <div class="scard"><h4>Manifesto</h4><p>Collective, programmatic, written — a durable record of promises.</p></div>
-          <div class="scard"><h4>Tweet</h4><p>Leader-led, affective, real-time — a performance of delivery and intent.</p></div>
-          <div class="scard"><h4>Convergence</h4><p>The issue agenda is largely shared: economy, welfare, security, identity.</p></div>
-          <div class="scard"><h4>Divergence</h4><p>Federalism and institutional reform are manifesto-heavy; rights and security spikes are Twitter-heavy.</p></div>
-        </div>`
-      },
-      {
-        k:'Evidence',
-        t:'What the data show',
-        html:`
-        <h3 class="stitle">What the data show</h3>
-        <ul class="slist">
-          <li>Leader accounts post more and attract far more engagement than party handles.</li>
-          <li>Welfare and development lead on both media, but Twitter adds direct beneficiary address.</li>
-          <li>Security salience on Twitter spikes around events; manifesto treatment is steady and programmatic.</li>
-        </ul>`
-      },
-      {
-        k:'Takeaway',
-        t:'Takeaway',
-        html:`
-        <h3 class="stitle">Takeaway</h3>
-        <ul class="slist">
-          <li>Twitter does not replace the manifesto; it performs its promises in a different register.</li>
-          <li>Congruence is real but qualified by form, rhythm and voice.</li>
-        </ul>
-        <div class="callout">Read the original: <a href="https://www.moneycontrol.com/author/shamik-vatsa-21301/" target="_blank" rel="noopener">open Moneycontrol ↗</a></div>`
-      }
-    ]
+    linkLabel:'Read on Moneycontrol (author page) ↗',
+    cite:'“Northeast results suggest BJP’s 2024 strategies are on track.” <em>Moneycontrol</em>. Author page: https://www.moneycontrol.com/author/shamik-vatsa-21301/.'
   },
-
   {
-    id:'delhi-covid', type:'op', kind:'Op-ed', year:'2020',
-    title:'Delhi’s COVID response and the case for grievance data',
-    short:'Delhi’s COVID response & grievance data',
+    id:'mc-goa-2022', type:'op', kind:'Op-ed & Analysis', year:'21 March 2022',
+    title:'Goa Polls Results: What truths are revealed about the electoral process?',
+    short:'Goa Polls Results: What truths are revealed about the electoral process?',
     venue:'Moneycontrol',
-    url:'https://www.moneycontrol.com/author/shamik-vatsa-21301/',
+    authors:'With Nishant Ranjan',
+    note:'Election analysis published in Moneycontrol on 21 March 2022. Read the original article directly on Moneycontrol using the link below.',
+    url:'https://www.moneycontrol.com/news/business/goa-polls-results-what-truths-are-revealed-about-the-electoral-process-8255301.html',
     linkLabel:'Read on Moneycontrol ↗',
-    cite:'Vatsa, Shamik. “Delhi’s COVID response and the case for grievance data.” <em>Moneycontrol</em>, 2020.',
-    slides:[
-      { k:'Cover', t:'Delhi’s COVID response', html: coverHTML('Op-ed', 'Delhi’s COVID response and the case for grievance data', 'Moneycontrol', '2020', 'Policy analysis') },
-      {
-        k:'Context',
-        t:'Grievances as data',
-        html:`
-        <h3 class="stitle">Grievances as data</h3>
-        <p class="ssub">During the pandemic, the Delhi government’s grievance system became an emergency information channel.</p>
-        <div class="sgrid">
-          <div class="scard"><h4>Volume</h4><p>Hundreds of citizen grievances were resolved in the first phase of the response.</p></div>
-          <div class="scard"><h4>Pattern</h4><p>Grievance clusters reveal where delivery systems break — food, medicine, transport, jobs.</p></div>
-          <div class="scard"><h4>Use</h4><p>Grievance data can feed policy: employment generation, e-Jobs, local delivery.</p></div>
-          <div class="scard"><h4>Limit</h4><p>Grievance systems capture the connected; the poorest often do not file complaints.</p></div>
-        </div>`
-      },
-      {
-        k:'Evidence',
-        t:'What the response showed',
-        html:`
-        <h3 class="stitle">What the response showed</h3>
-        <ul class="slist">
-          <li>Rapid triage is possible when grievance data is centralised and tracked.</li>
-          <li>Employment and livelihood grievances rose alongside health-related ones.</li>
-          <li>The e-Jobs portal was an attempt to convert grievances into policy.</li>
-        </ul>`
-      },
-      {
-        k:'Takeaway',
-        t:'Takeaway',
-        html:`
-        <h3 class="stitle">Takeaway</h3>
-        <ul class="slist">
-          <li>Grievance data is an underused instrument of policy learning.</li>
-          <li>Emergency systems built quickly can outlast the emergency — if they are institutionalised.</li>
-        </ul>
-        <div class="callout">Read the original: <a href="https://www.moneycontrol.com/author/shamik-vatsa-21301/" target="_blank" rel="noopener">open Moneycontrol ↗</a></div>`
-      }
-    ]
+    cite:'“Goa Polls Results: What truths are revealed about the electoral process?” <em>Moneycontrol</em>, 21 March 2022. With Nishant Ranjan.'
+  },
+  {
+    id:'mc-aap-punjab-2022', type:'op', kind:'Op-ed & Analysis', year:'14 March 2022',
+    title:'Will AAP’s historic win in Punjab Assembly Elections make it a national party, or break it?',
+    short:'Will AAP’s historic win in Punjab Assembly Elections make it a national party, or break it?',
+    venue:'Moneycontrol',
+    authors:'Shamik Vatsa',
+    note:'Election analysis published in Moneycontrol on 14 March 2022. Read the original article directly on Moneycontrol using the link below.',
+    url:'https://www.moneycontrol.com/news/politics/will-aaps-historic-win-in-punjab-assembly-elections-make-it-a-national-party-or-break-it-8221911.html',
+    linkLabel:'Read on Moneycontrol ↗',
+    cite:'“Will AAP’s historic win in Punjab Assembly Elections make it a national party, or break it?” <em>Moneycontrol</em>, 14 March 2022.'
+  },
+  {
+    id:'mc-exit-polls-2022', type:'op', kind:'Op-ed & Analysis', year:'10 March 2022',
+    title:'Assembly Elections 2022 | Why you should take Exit Polls with a pinch of salt',
+    short:'Assembly Elections 2022 | Why you should take Exit Polls with a pinch of salt',
+    venue:'Moneycontrol',
+    authors:'With Nishant Ranjan',
+    note:'Election analysis published in Moneycontrol on 10 March 2022. Read the original article directly on Moneycontrol using the link below.',
+    url:'https://www.moneycontrol.com/news/politics/assembly-elections-2022-why-you-should-take-exit-polls-with-a-pinch-of-salt-8212731.html',
+    linkLabel:'Read on Moneycontrol ↗',
+    cite:'“Assembly Elections 2022 | Why you should take Exit Polls with a pinch of salt.” <em>Moneycontrol</em>, 10 March 2022. With Nishant Ranjan.'
+  },
+  {
+    id:'mc-punjab-farmers-2022', type:'op', kind:'Op-ed & Analysis', year:'21 February 2022',
+    title:'Punjab elections 2022: Why haven’t strong parties emerged from farmers’ movements?',
+    short:'Punjab elections 2022: Why haven’t strong parties emerged from farmers’ movements?',
+    venue:'Moneycontrol',
+    authors:'With Vaibhav Parik',
+    note:'Election analysis published in Moneycontrol on 21 February 2022. Read the original article directly on Moneycontrol using the link below.',
+    url:'https://www.moneycontrol.com/news/politics/punjab-elections-2022-why-havent-strong-parties-emerged-from-farmers-movements-even-after-three-decades-8141661.html',
+    linkLabel:'Read on Moneycontrol ↗',
+    cite:'“Punjab elections 2022: Why haven’t strong parties emerged from farmers’ movements?” <em>Moneycontrol</em>, 21 February 2022. With Vaibhav Parik.'
+  },
+  {
+    id:'mc-uttarakhand-2022', type:'op', kind:'Op-ed & Analysis', year:'15 February 2022',
+    title:'Uttarakhand Assembly Elections 2022: Why is the CM’s seat so slippery?',
+    short:'Uttarakhand Assembly Elections 2022: Why is the CM’s seat so slippery?',
+    venue:'Moneycontrol',
+    authors:'With Vaibhav Parik',
+    note:'Election analysis published in Moneycontrol on 15 February 2022. Read the original article directly on Moneycontrol using the link below.',
+    url:'https://www.moneycontrol.com/news/politics/uttarakhand-assembly-elections-why-is-the-cms-seat-so-slippery-8098161.html',
+    linkLabel:'Read on Moneycontrol ↗',
+    cite:'“Uttarakhand Assembly Elections 2022: Why is the CM’s seat so slippery?” <em>Moneycontrol</em>, 15 February 2022. With Vaibhav Parik.'
   }
 ];
 
@@ -2679,13 +2188,13 @@ function renderPubs(){
   var list = pubs.filter(function(p){
     if(curType !== 'all' && p.type !== curType) return false;
     if(!term) return true;
-    return (p.title + ' ' + p.venue + ' ' + p.year + ' ' + p.kind).toLowerCase().indexOf(term) >= 0;
+    return (p.title + ' ' + p.venue + ' ' + p.year + ' ' + p.kind + ' ' + (p.authors || '')).toLowerCase().indexOf(term) >= 0;
   });
   plist.innerHTML = list.map(function(p){
     return '<a class="prow" href="#pub-' + p.id + '" data-id="' + p.id + '">' +
       '<div class="pkind">' + p.kind + '</div>' +
-      '<div class="pmain"><h3>' + p.title + '</h3><div class="pm">' + p.venue + ' · <b>' + p.year + '</b></div></div>' +
-      '<div class="parr">View slides →</div>' +
+      '<div class="pmain"><h3>' + p.title + '</h3><div class="pm">' + p.venue + ' · <b>' + p.year + '</b>' + (p.authors && p.authors !== 'Shamik Vatsa' ? ' · ' + p.authors : '') + '</div></div>' +
+      '<div class="parr">View details →</div>' +
     '</a>';
   }).join('') || '<div class="pempty">No publications match your search.</div>';
   pcount.textContent = 'Showing ' + list.length + ' of ' + pubs.length + ' publications';
@@ -2702,70 +2211,39 @@ psearch.addEventListener('input', renderPubs);
 renderPubs();
 
 /* ------------------------------------------------------------------
-   PUBLICATION DECK — OPEN / RENDER / NAVIGATE
+   PUBLICATION DETAIL PAGE — OPEN / CLOSE / ROUTE
 ------------------------------------------------------------------ */
-var pubIdx = 0;
 var currentPub = null;
 var origTop = qs('#origTop');
 var pubContent = qs('#pubContent');
 
-function buildPubDeck(p){
+function buildPubDetail(p){
+  var metaCards =
+    '<div class="pub-meta-card"><h4>Publication / Outlet</h4><p>' + p.venue + '</p></div>' +
+    '<div class="pub-meta-card"><h4>Date / Year</h4><p>' + p.year + '</p></div>' +
+    (p.authors ? '<div class="pub-meta-card"><h4>Authors</h4><p>' + p.authors + '</p></div>' : '') +
+    (p.editors ? '<div class="pub-meta-card"><h4>Editors</h4><p>' + p.editors + '</p></div>' : '') +
+    (p.doi ? '<div class="pub-meta-card"><h4>DOI</h4><p><a href="' + p.doiUrl + '" target="_blank" rel="noopener">' + p.doi + ' ↗</a></p></div>' : '');
+
+  var actions =
+    (p.url ? '<a class="btn" href="' + p.url + '" target="_blank" rel="noopener">' + (p.linkLabel || 'Read original ↗') + '</a>' : '') +
+    (p.doiUrl ? '<a class="btn btn-ghost" href="' + p.doiUrl + '" target="_blank" rel="noopener">Open DOI link ↗</a>' : '') +
+    '<a class="btn btn-ghost" href="#publications">← Back to publications</a>';
+
   pubContent.innerHTML =
-    '<div class="pubdeck">' +
-      '<div class="pub-head">' +
-        '<div class="pub-title"><h3>' + p.short + '</h3><p>' + p.kind + ' · ' + p.venue + ' · ' + p.year + '</p></div>' +
-        '<div class="dctrl">' +
-          '<button class="dbtn" id="pPrev" type="button">← Prev</button>' +
-          '<span class="dcount" id="pCount">1 / ' + p.slides.length + '</span>' +
-          '<button class="dbtn" id="pNext" type="button">Next →</button>' +
-        '</div>' +
+    '<article class="pub-detail">' +
+      '<div class="pub-detail-top">' +
+        '<span class="sk">' + p.kind + ' · ' + p.year + '</span>' +
+        '<h2>' + p.title + '</h2>' +
+        '<div class="pub-detail-meta"><span>' + p.venue + '</span>' + (p.authors ? '<span>' + p.authors + '</span>' : '') + '</div>' +
       '</div>' +
-      '<div class="pub-body"><div class="slide" id="pStage"></div></div>' +
-      '<div class="pub-foot">' +
-        '<div class="pub-dots" id="pDots"></div>' +
-        '<div class="pub-prog"><i id="pProg"></i></div>' +
-        (p.url ? '<a class="btn btn-sm" href="' + p.url + '" target="_blank" rel="noopener">' + (p.linkLabel || 'Read original ↗') + '</a>' : '') +
+      '<div class="pub-detail-body">' +
+        '<p class="pub-detail-note">' + p.note + '</p>' +
+        '<div class="pub-detail-grid">' + metaCards + '</div>' +
+        '<div class="pub-cite-box"><strong>Suggested Citation</strong>' + p.cite + '</div>' +
       '</div>' +
-    '</div>';
-
-  var dots = qs('#pDots');
-  dots.innerHTML = p.slides.map(function(s, i){
-    return '<button type="button" class="pdot" data-i="' + i + '" aria-label="Slide ' + (i + 1) + ': ' + s.t + '"></button>';
-  }).join('');
-  dots.addEventListener('click', function(e){
-    var b = e.target.closest('.pdot');
-    if(!b) return;
-    pubIdx = parseInt(b.dataset.i, 10);
-    renderPubSlide();
-  });
-  qs('#pPrev').addEventListener('click', function(){ pubGo(pubIdx - 1); });
-  qs('#pNext').addEventListener('click', function(){ pubGo(pubIdx + 1); });
-}
-
-function renderPubSlide(){
-  var p = currentPub;
-  if(!p) return;
-  var s = p.slides[pubIdx];
-  var st = qs('#pStage');
-  if(!st) return;
-  st.classList.remove('slide');
-  st.innerHTML = s.html;
-  void st.offsetWidth;
-  st.classList.add('slide');
-  var cnt = qs('#pCount');
-  if(cnt) cnt.textContent = (pubIdx + 1) + ' / ' + p.slides.length;
-  var pr = qs('#pProg');
-  if(pr) pr.style.width = ((pubIdx + 1) / p.slides.length * 100) + '%';
-  qsa('.pdot', qs('#pDots')).forEach(function(d, i){
-    d.classList.toggle('active', i === pubIdx);
-  });
-}
-
-function pubGo(i){
-  var p = currentPub;
-  if(!p) return;
-  pubIdx = (i + p.slides.length) % p.slides.length;
-  renderPubSlide();
+      '<div class="pub-detail-actions">' + actions + '</div>' +
+    '</article>';
 }
 
 function openPub(id){
@@ -2773,11 +2251,9 @@ function openPub(id){
   for(var i = 0; i < pubs.length; i++){ if(pubs[i].id === id){ p = pubs[i]; break; } }
   if(!p) return;
   currentPub = p;
-  pubIdx = 0;
   homeView.hidden = true;
   pubView.hidden = false;
-  buildPubDeck(p);
-  renderPubSlide();
+  buildPubDetail(p);
   if(p.url){
     origTop.href = p.url;
     origTop.hidden = false;
@@ -2834,11 +2310,7 @@ document.addEventListener('keydown', function(e){
     if(deck.classList.contains('ov-open')) toggleOverview(false);
     return;
   }
-  if(!pubView.hidden){
-    if(e.key === 'ArrowRight'){ e.preventDefault(); pubGo(pubIdx + 1); }
-    if(e.key === 'ArrowLeft'){ e.preventDefault(); pubGo(pubIdx - 1); }
-    return;
-  }
+  if(!pubView.hidden){ return; }
   if(inView(mphilEl)){
     if(e.key === 'ArrowRight'){ goTo(idx + 1); }
     if(e.key === 'ArrowLeft'){ goTo(idx - 1); }
