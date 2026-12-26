@@ -438,7 +438,7 @@ body.modal-open{overflow:hidden}
 .pf-cta{font-size:.79rem;font-weight:600;color:var(--accent);margin-top:4px}
 
 /* Interactive publication charts */
-.pub-viz{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 18px}
+.pub-viz{display:grid;grid-template-columns:1fr;gap:14px;margin:0 0 18px}
 .pv-card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 .pv-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
 .pv-h span{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
@@ -625,13 +625,6 @@ body.modal-open{overflow:hidden}
             <small>Click a bar to filter</small>
           </div>
           <div class="pv-bars" id="pvTypeBars"></div>
-        </div>
-        <div class="pv-card">
-          <div class="pv-h">
-            <span>Output by year</span>
-            <small id="pvYearHint">Click a year to filter</small>
-          </div>
-          <div class="pv-bars" id="pvYearBars"></div>
         </div>
       </div>
 
@@ -2535,17 +2528,9 @@ qsa('.pfbtn').forEach(function(b){
   b.innerHTML = b.dataset.label + ' <span class="n">' + n + '</span>';
 });
 
-var curYear = 'all';
-function pubYearBucket(p){
-  if(p.year.indexOf('2023/2024') >= 0) return '2023/24';
-  if(p.year.indexOf('2023') >= 0) return '2023';
-  if(p.year.indexOf('2022') >= 0) return '2022';
-  return p.year;
-}
 function renderPubViz(){
   var tBox = qs('#pvTypeBars');
-  var yBox = qs('#pvYearBars');
-  if(!tBox || !yBox) return;
+  if(!tBox) return;
   var total = pubs.length || 1;
   var typeDefs = [
     { key:'op', label:'Op-eds & Analysis', color:'var(--accent)' },
@@ -2561,19 +2546,6 @@ function renderPubViz(){
       '<span class="pv-num">' + c + '</span>' +
     '</button>';
   }).join('');
-  var yearDefs = ['2022','2023','2023/24'];
-  var yColors = { '2022':'var(--accent)', '2023':'var(--accent2)', '2023/24':'var(--dark)' };
-  yBox.innerHTML = yearDefs.map(function(yr){
-    var c = pubs.filter(function(p){ return pubYearBucket(p) === yr; }).length;
-    var pct = Math.round((c / total) * 100);
-    return '<button type="button" class="pv-row' + (curYear === yr ? ' active' : '') + '" data-vyear="' + yr + '">' +
-      '<span class="pv-name">' + yr + '</span>' +
-      '<span class="pv-track"><span class="pv-fill" style="width:' + pct + '%;background:' + (yColors[yr] || 'var(--accent)') + '"></span></span>' +
-      '<span class="pv-num">' + c + '</span>' +
-    '</button>';
-  }).join('');
-  var yh = qs('#pvYearHint');
-  if(yh) yh.textContent = curYear === 'all' ? 'Click a year to filter' : 'Filtered: ' + curYear + ' (click to clear)';
 }
 function syncTypeBtns(){
   qsa('#pfilters .pfbtn').forEach(function(x){
@@ -2590,20 +2562,10 @@ if(tBarsEl) tBarsEl.addEventListener('click', function(e){
   renderPubViz();
   renderPubs();
 });
-var yBarsEl = qs('#pvYearBars');
-if(yBarsEl) yBarsEl.addEventListener('click', function(e){
-  var btn = e.target.closest('[data-vyear]');
-  if(!btn) return;
-  var yr = btn.dataset.vyear;
-  curYear = (curYear === yr) ? 'all' : yr;
-  renderPubViz();
-  renderPubs();
-});
 function renderPubs(){
   var term = (psearch.value || '').toLowerCase().trim();
   var list = pubs.filter(function(p){
     if(curType !== 'all' && p.type !== curType) return false;
-    if(curYear !== 'all' && pubYearBucket(p) !== curYear) return false;
     if(!term) return true;
     var extra = getSavedBackup(p.id);
     return (p.title + ' ' + p.venue + ' ' + p.year + ' ' + p.kind + ' ' + (p.authors || '') + ' ' + (p.synopsis || '') + ' ' + extra).toLowerCase().indexOf(term) >= 0;
@@ -2619,15 +2581,14 @@ function renderPubs(){
       '<div class="parr">View details →</div>' +
     '</a>';
   }).join('') || '<div class="pempty">No publications match your search.</div>';
-  var yNote = curYear !== 'all' ? ' · Year: ' + curYear : '';
-  pcount.textContent = 'Showing ' + list.length + ' of ' + pubs.length + ' publications' + yNote;
+  pcount.textContent = 'Showing ' + list.length + ' of ' + pubs.length + ' publications';
   renderPubViz();
 }
 
 qs('#pfilters').addEventListener('click', function(e){
   var b = e.target.closest('.pfbtn');
   if(!b) return;
-  curType = b.dataset.type; if(curType === 'all') curYear = 'all';
+  curType = b.dataset.type;
   qsa('.pfbtn').forEach(function(x){ x.classList.toggle('active', x === b); });
   renderPubs();
 });
